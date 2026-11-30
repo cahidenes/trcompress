@@ -1,0 +1,127 @@
+"""Layer 3: run the real codec (compress + decompress + verify) and time it.
+
+For each (model, coder, dataset, chunk_len, batch) writes a row to results/codec.csv with the
+actual compressed size (with and without the file header), the ideal size predicted by the
+model's cross-entropy on the same chunking, compression/decompression throughput, and peak RAM.
+Each model runs in its own subprocess so peak memory is measured per model.
+
+Usage:
+  python bench/run.py --models TR-GPT2-124M Qwen2.5-0.5B --datasets wiki_tr flores_tr --kb 16
+  python bench/run.py --models TR-GPT2-124M --chunks 64 128 256 512 --coders ac     # ablation
+"""
+
+import argparse
+import json
+import resource
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+DATA, RESULTS = ROOT / "data", ROOT / "results"
+
+
+def load_text(name: str, kb: int) -> str:
+    t = (DATA / f"{name}.txt").read_text(encoding="utf-8")
+    if kb:
+        t = t.encode()[: kb * 1024].decode("utf-8", "ignore")
+    return t
+
+
+def single(args) -> None:
+    """Child process: one model, all requested configs. Prints one JSON row per config."""
+    from bench.registry import by_label
+    from trcompress.codec import RoundTripError, Stats, compress, decompress
+    from trcompress.model import LM, split_chunks, tokenize
+
+    e = by_label(args.models[0])
+    t0 = time.perf_counter()
+    lm = LM.load(e.hf_id, threads=args.threads)
+    load_s = time.perf_counter() - t0
+    for ds in args.datasets:
+        text = load_text(ds, args.kb)
+        ids = tokenize(lm.tok, text)
+        for L in args.chunks:
+            if L >= lm.max_context:
+                continue
+            chunks = split_chunks(ids, L)
+            ideal_bits = float(sum(b.sum() for b, _ in lm.chunk_logprobs(chunks))) if chunks else 0.0
+            for B in args.batches:
+                for coder in args.coders:
+                    st = Stats()
+                    try:
+                        blob = compress(lm, text, coder=coder, chunk_len=L, batch=B, stats=st)
+                    except RoundTripError:
+                        print(json.dumps({"model": e.label, "dataset": ds, "error": "tokenizer not lossless"}))
+                        break
+                    t = time.perf_counter()
+                    ok = decompress(lm, blob) == text
+                    dec_s = time.perf_counter() - t
+                    n = st.n_bytes
+                    row = {
+                        "model": e.label, "group": e.group, "params_m": e.params_m, "dataset": ds,
+                        "coder": coder, "chunk_len": L, "batch": B, "bytes": n, "tokens": st.n_tokens,
+                        "compressed": st.total_bytes, "payload": st.payload_bytes, "header": st.header_bytes,
+                        "bits_per_byte": 8 * st.total_bytes / n,
+                        "payload_bits_per_byte": 8 * st.payload_bytes / n,
+                        "ideal_bits_per_byte": ideal_bits / n,
+                        "coding_overhead_pct": 100 * (8 * st.payload_bytes / ideal_bits - 1) if ideal_bits else 0,
+                        "ratio": n / st.total_bytes,
+                        "compress_s": st.seconds, "decompress_s": dec_s,
+                        "compress_kBps": n / 1024 / st.seconds, "decompress_kBps": n / 1024 / dec_s,
+                        "tokens_per_s": st.n_tokens / st.seconds,
+                        "roundtrip_ok": ok, "load_s": load_s,
+                        "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
+                    }
+                    print(json.dumps(row), flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--models", nargs="+", required=True)
+    ap.add_argument("--datasets", nargs="+", default=["wiki_tr"])
+    ap.add_argument("--coders", nargs="+", default=["ac", "rank-zlib", "rank-xz"])
+    ap.add_argument("--chunks", type=int, nargs="+", default=[512])
+    ap.add_argument("--batches", type=int, nargs="+", default=[8])
+    ap.add_argument("--kb", type=int, default=16, help="KB of each dataset to compress (0 = all)")
+    ap.add_argument("--threads", type=int)
+    ap.add_argument("--single", action="store_true", help=argparse.SUPPRESS)
+    args = ap.parse_args()
+    if args.single:
+        return single(args)
+
+    RESULTS.mkdir(exist_ok=True)
+    out = RESULTS / "codec.csv"
+    for m in args.models:
+        cmd = [sys.executable, __file__, "--single", "--models", m, "--datasets", *args.datasets,
+               "--coders", *args.coders, "--chunks", *map(str, args.chunks),
+               "--batches", *map(str, args.batches), "--kb", str(args.kb)]
+        if args.threads:
+            cmd += ["--threads", str(args.threads)]
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        for line in proc.stdout:
+            row = json.loads(line)
+            if "error" in row:
+                print(f"!! {row}", flush=True)
+                continue
+            print(f"{row['model']:14s} {row['dataset']:11s} {row['coder']:9s} L={row['chunk_len']:4d} "
+                  f"B={row['batch']:2d}  {row['bits_per_byte']:.3f} bpb (ideal {row['ideal_bits_per_byte']:.3f}, "
+                  f"overhead {row['coding_overhead_pct']:+.2f}%)  enc {row['compress_kBps']:.2f} KB/s  "
+                  f"dec {row['decompress_kBps']:.2f} KB/s  ok={row['roundtrip_ok']}  "
+                  f"{row['peak_rss_mb']:.0f} MB", flush=True)
+            df = pd.DataFrame([row])
+            if out.exists():
+                df = pd.concat([pd.read_csv(out), df], ignore_index=True)
+                df = df.drop_duplicates(subset=["model", "dataset", "coder", "chunk_len", "batch"], keep="last")
+            df.to_csv(out, index=False)
+        if proc.wait() != 0:
+            print(f"!! {m} exited with code {proc.returncode}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
