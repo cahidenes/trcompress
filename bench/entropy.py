@@ -6,17 +6,20 @@ models far too big for the real codec on this laptop.
 
 For every (model, dataset, chunk length) it writes one row to results/entropy.csv:
   bits_per_byte, bits_per_char, bits_per_token, perplexity, theoretical compressed KB,
+  95% bootstrap CI of bits/byte (resampling chunks; chunks of one corpus are not fully
+  independent, so read it as the sampling noise of the text, not of the model),
   top-1 / top-10 / top-100 accuracy (rank of the true token; drives the rank+RLE coder),
   share of bits spent on word-initial vs. word-continuation (suffix) tokens, throughput.
 and per-position mean bits to results/entropy_positions.csv (how much context helps).
 
 Usage:
   python bench/entropy.py --models TR-GPT2-124M Qwen2.5-0.5B --datasets flores_tr flores_en
-  python bench/entropy.py --where big --dtype bfloat16       # on the larger machine
+  python bench/entropy.py --where big --dtype bfloat16 --device cuda --gpu-mem-gb 13   # GPU box
 """
 
 import argparse
 import gc
+import platform
 import re
 import sys
 import time
@@ -49,7 +52,18 @@ def token_kinds(text: str, spans) -> np.ndarray:
     return kinds
 
 
-def run_one(lm: LM, text: str, chunk_len: int, max_logit_bytes: float) -> dict:
+def bootstrap_bpb(chunk_bits: np.ndarray, chunk_bytes: np.ndarray, n: int = 2000, seed: int = 0):
+    """Percentile 95% CI and standard error of sum(bits)/sum(bytes), resampling whole chunks."""
+    k = len(chunk_bits)
+    if k < 2:
+        return float("nan"), float("nan"), float("nan")
+    idx = np.random.default_rng(seed).integers(0, k, size=(n, k))
+    est = chunk_bits[idx].sum(1) / chunk_bytes[idx].sum(1)
+    lo, hi = np.percentile(est, [2.5, 97.5])
+    return float(lo), float(hi), float(est.std(ddof=1))
+
+
+def run_one(lm: LM, text: str, chunk_len: int, batch: int = 4) -> dict:
     tok = lm.tok
     enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
     ids, spans = enc["input_ids"], enc["offset_mapping"]
@@ -57,7 +71,6 @@ def run_one(lm: LM, text: str, chunk_len: int, max_logit_bytes: float) -> dict:
     kinds = token_kinds(text, spans)
     chunks = split_chunks(ids, chunk_len)
 
-    batch = 4  # logits are computed in slices now, so memory is dominated by the model itself
     bits_l, ranks_l = [], []
     t0 = time.perf_counter()
     for i in range(0, len(chunks), batch):
@@ -68,6 +81,12 @@ def run_one(lm: LM, text: str, chunk_len: int, max_logit_bytes: float) -> dict:
     bits = np.concatenate(bits_l)
     ranks = np.concatenate(ranks_l)
     pos = np.concatenate([np.arange(len(c)) for c in chunks])
+    # bytes covered by each chunk: from its first token's start offset to the next chunk's
+    starts = [0] + [spans[i][0] for i in range(chunk_len, len(ids), chunk_len)] + [len(text)]
+    chunk_bytes = np.array([len(text[a:b].encode("utf-8")) for a, b in zip(starts[:-1], starts[1:])], float)
+    chunk_bits = np.array([b.sum() for b in bits_l])
+    ci_lo, ci_hi, se = bootstrap_bpb(chunk_bits, chunk_bytes)
+    chunk_bpb = chunk_bits / np.maximum(chunk_bytes, 1)
 
     n_bytes, n_chars, n_tok = len(text.encode("utf-8")), len(text), len(ids)
     total = float(bits.sum())
@@ -78,10 +97,19 @@ def run_one(lm: LM, text: str, chunk_len: int, max_logit_bytes: float) -> dict:
         "total_bits": total,
         "theoretical_kb": total / 8 / 1024,
         "bits_per_byte": total / n_bytes,
+        "bpb_ci95_lo": ci_lo,
+        "bpb_ci95_hi": ci_hi,
+        "bpb_se": se,
+        "n_chunks": len(chunks),
+        "chunk_bpb_std": float(chunk_bpb.std(ddof=1)) if len(chunks) > 1 else float("nan"),
+        "chunk_bpb_min": float(chunk_bpb.min()),
+        "chunk_bpb_max": float(chunk_bpb.max()),
         "bits_per_char": total / n_chars,
         "bits_per_token": total / n_tok,
         "perplexity": float(2 ** (total / n_tok)),
         "ratio": 8 * n_bytes / total,
+        "median_bits_per_token": float(np.median(bits)),
+        "p90_bits_per_token": float(np.percentile(bits, 90)),
         "top1_pct": 100 * float((ranks == 0).mean()),
         "top10_pct": 100 * float((ranks < 10).mean()),
         "top100_pct": 100 * float((ranks < 100).mean()),
@@ -110,7 +138,7 @@ def append_csv(path: Path, rows: list[dict]) -> None:
     df = pd.DataFrame(rows)
     if path.exists():
         df = pd.concat([pd.read_csv(path), df], ignore_index=True)
-        keys = [c for c in ["model", "dataset", "chunk_len", "pos_lo"] if c in df.columns]
+        keys = [c for c in ["model", "dataset", "chunk_len", "dtype", "pos_lo"] if c in df.columns]
         df = df.drop_duplicates(subset=keys, keep="last")
     df.to_csv(path, index=False)
 
@@ -121,10 +149,11 @@ def main():
     ap.add_argument("--where", choices=["local", "big", "all"], default="local")
     ap.add_argument("--datasets", nargs="*")
     ap.add_argument("--chunk", type=int, nargs="*", default=[512])
-    ap.add_argument("--dtype", default="float32", choices=["float32", "bfloat16", "float16"])
+    ap.add_argument("--dtype", default="float32", choices=["float32", "bfloat16", "float16", "nf4"])
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--gpu-mem-gb", type=float, help="GPU weight budget; the rest is CPU-offloaded")
+    ap.add_argument("--batch", type=int, help="chunks per forward pass (default: 4096 // chunk_len)")
     ap.add_argument("--max-kb", type=int, default=0, help="truncate each dataset (0 = full)")
-    ap.add_argument("--logit-mem-gb", type=float, default=1.5)
     ap.add_argument("--threads", type=int)
     args = ap.parse_args()
 
@@ -141,36 +170,60 @@ def main():
         texts[f.stem] = t
     RESULTS.mkdir(exist_ok=True)
 
+    cuda = args.device != "cpu"
+    hw = torch.cuda.get_device_name(0) if cuda else (platform.processor() or platform.machine())
+    failed = []
     for e in entries:
         t0 = time.time()
+        if cuda:
+            torch.cuda.empty_cache()
+            torch.cuda.reset_peak_memory_stats()
         try:
-            lm = LM.load(e.hf_id, threads=args.threads, dtype=getattr(torch, args.dtype))
-            if args.device != "cpu":
-                lm.model.to(args.device)
+            lm = LM.load(e.hf_id, threads=args.threads, dtype=args.dtype,
+                         device=args.device, gpu_mem_gb=args.gpu_mem_gb)
         except Exception as ex:
             print(f"!! {e.label}: {type(ex).__name__}: {ex}"[:300], flush=True)
+            failed.append(e.label)
             continue
+        load_s = time.time() - t0
+        dmap = getattr(lm.model, "hf_device_map", None) or {}
+        offloaded = sum(1 for d in dmap.values() if d in ("cpu", "disk"))
         diff = lm.check_sliced_head()
-        print(f"== {e.label} loaded in {time.time() - t0:.0f}s (sliced-head check: max diff {diff:.2e})", flush=True)
+        print(f"== {e.label} loaded in {load_s:.0f}s on {lm.device}"
+              f"{f' ({offloaded} modules CPU-offloaded)' if offloaded else ''} "
+              f"(sliced-head check: max diff {diff:.2e})", flush=True)
         if diff > 1e-3:
             print(f"!! {e.label}: sliced LM head disagrees with the model's forward; skipping", flush=True)
+            failed.append(e.label)
             continue
         for name, text in texts.items():
             for L in args.chunk:
                 if L >= lm.max_context:
                     continue
-                row, pos_rows = run_one(lm, text, L, args.logit_mem_gb * 2**30)
+                bs = args.batch or max(1, 4096 // L)
+                row, pos_rows = run_one(lm, text, L, bs)
                 meta = {"model": e.label, "hf_id": e.hf_id, "group": e.group, "params_m": e.params_m,
-                        "dataset": name, "chunk_len": L, "dtype": args.dtype}
+                        "dataset": name, "chunk_len": L, "dtype": args.dtype,
+                        "device": "cuda" if cuda else "cpu", "hardware": hw, "batch": bs,
+                        "offloaded_modules": offloaded, "sliced_head_diff": diff, "load_s": load_s,
+                        "peak_vram_gb": torch.cuda.max_memory_allocated() / 2**30 if cuda else 0.0,
+                        "torch": torch.__version__, "date": time.strftime("%Y-%m-%d")}
                 append_csv(RESULTS / "entropy.csv", [{**meta, **row}])
                 append_csv(RESULTS / "entropy_positions.csv",
-                           [{"model": e.label, "dataset": name, "chunk_len": L, **p} for p in pos_rows])
-                print(f"   {name:12s} L={L:5d}  {row['bits_per_byte']:.3f} bpb  "
+                           [{"model": e.label, "dataset": name, "chunk_len": L, "dtype": args.dtype, **p}
+                            for p in pos_rows])
+                print(f"   {name:12s} L={L:5d}  {row['bits_per_byte']:.3f} bpb "
+                      f"[{row['bpb_ci95_lo']:.3f}, {row['bpb_ci95_hi']:.3f}]  "
                       f"{row['bits_per_char']:.3f} bpc  top1={row['top1_pct']:.1f}%  "
                       f"cont-bits={row['cont_bits_pct']:.0f}%  ({row['tokens_per_sec']:.0f} tok/s)",
                       flush=True)
         del lm
         gc.collect()
+        if cuda:
+            torch.cuda.empty_cache()
+    if failed:  # non-zero so callers (big_machine.py) don't report a failed step as ok
+        print(f"!! failed: {' '.join(failed)}", flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

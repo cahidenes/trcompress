@@ -53,11 +53,19 @@ CC-BY-SA) is the parallel TR/EN set.
 
 ```bash
 uv sync --extra dev
-uv pip install --reinstall torch --index-url https://download.pytorch.org/whl/cu126   # CUDA build
-B="uv run --no-sync python bench/entropy.py --where big --dtype bfloat16 --device cuda"
-$B --datasets flores_tr flores_en                                 # FLORES in full, like the local runs
-$B --datasets wiki_tr wiki_tr_new lit_tr --max-kb 150             # domain sets: first 150 KB
+# CUDA build of the locked torch version (2.15.0 ships cu132/cu134; cu132 runs on driver >= 580).
+# Blackwell cards (RTX 50xx, sm_120) need cu128 or newer - the older cu126 builds do not run there.
+uv pip install --python .venv/bin/python --reinstall "torch==2.15.0" \
+    --index-url https://download.pytorch.org/whl/cu132 --extra-index-url https://pypi.org/simple
+# From now on use .venv/bin/python (or `uv run --no-sync`): plain `uv run` re-syncs the CPU build.
+TRC_TEST_DEVICE=cuda .venv/bin/python -m pytest -q
+.venv/bin/python bench/big_machine.py --offload-codec     # everything, one model at a time
 ```
 
-8–9B models need about 18 GB of VRAM in bf16. Copy `results/entropy.csv` back to the laptop;
-the script merges rows by (model, dataset, chunk length).
+`bench/big_machine.py` downloads each model, runs Layer 2 (bf16 on all datasets, a context-length
+sweep, fp32 for models up to 3.3B) and Layer 3 (the real codec on the GPU), then evicts models
+bigger than 2B from the Hugging Face cache (`bench/hf_cache.py`), so ~60 GB of free disk is enough.
+Models that do not fit in VRAM (7-9B in bf16 on a 16 GB card) run with `--gpu-mem-gb`: accelerate
+keeps the layers that do not fit in CPU RAM and streams them in - the same weights and dtype,
+just slower. Pass `--device cuda` to `trcompress compress/decompress` too, and decompress on the
+same kind of device: CPU and GPU produce different floats, which the CRC check reports.

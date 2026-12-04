@@ -1,6 +1,7 @@
 """Lossless round-trip tests for the codec.
 
-Fast by default (turkish-gpt2 124M). Set TRC_TEST_MODELS="id1,id2" to test other models, e.g.
+Fast by default (turkish-gpt2 124M, CPU). Set TRC_TEST_DEVICE=cuda to test on a GPU and
+TRC_TEST_MODELS="id1,id2" to test other models, e.g.
   TRC_TEST_MODELS=unsloth/gemma-3-270m,Qwen/Qwen2.5-0.5B pytest -q
 """
 
@@ -14,6 +15,7 @@ from trcompress.coders import CODERS, rle_pack, rle_unpack
 from trcompress.model import LM
 
 MODELS = os.environ.get("TRC_TEST_MODELS", "ytu-ce-cosmos/turkish-gpt2").split(",")
+DEVICE = os.environ.get("TRC_TEST_DEVICE", "cpu")  # e.g. TRC_TEST_DEVICE=cuda
 
 CASES = {
     "empty": "",
@@ -29,7 +31,7 @@ CASES = {
 
 @pytest.fixture(scope="module", params=MODELS)
 def lm(request):
-    return LM.load(request.param)
+    return LM.load(request.param, device=DEVICE)
 
 
 @pytest.mark.parametrize("coder", CODERS)

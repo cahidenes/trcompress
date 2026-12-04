@@ -132,8 +132,21 @@ class RankDecoder:
         n = probs.shape[0]
         r = self.ranks[self.pos : self.pos + n]
         self.pos += n
-        order = _order(probs)
-        return order[np.arange(n), r].astype(np.int64)
+        return np.array([token_at_rank(probs[i], k) for i, k in enumerate(r)], dtype=np.int64)
+
+
+def token_at_rank(p: np.ndarray, r: int) -> int:
+    """Token at position r of `_order(p)` (descending probability, ties by id) without a full
+    sort: O(V) selection instead of O(V log V). Exactly matches `_order(p)[r]`."""
+    if r == 0:
+        return int(np.argmax(p))  # first maximum = smallest id among ties
+    v = p[np.argpartition(-p, r)[r]]  # value of the (r+1)-th largest probability
+    above = np.flatnonzero(p > v)
+    if r < len(above):
+        # ranks below r are all strictly more probable than v: order them exactly
+        sub = above[np.lexsort((above, -p[above]))]
+        return int(sub[r])
+    return int(np.flatnonzero(p == v)[r - len(above)])  # ties at v, ordered by id
 
 
 def make_encoder(coder: str):

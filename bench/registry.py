@@ -22,7 +22,45 @@ class Entry:
     tiktoken: str | None = None    # tiktoken encoding name instead of an HF tokenizer
 
 
+# Current lineup (re-selected 2026-12-02: newest base checkpoints that fit a 16 GB GPU in 4-bit).
+# No new Turkish base LLM appeared in 2026, so the Turkish anchors are the 2024-25 ones.
 MODELS = [
+    # --- Turkish-specific
+    Entry("TR-GPT2-124M", "ytu-ce-cosmos/turkish-gpt2", "turkish", 124),
+    Entry("Kumru-2B", "vngrs/Kumru-2B-Base", "turkish", 2375, "big"),
+    Entry("TR-Llama-8B", "ytu-ce-cosmos/Turkish-Llama-8b-v0.1", "turkish", 8030, "big"),
+    Entry("TR-Gemma-9B", "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1", "turkish", 9242, "big"),
+    # --- multilingual (2025-26 base models)
+    Entry("LFM2.5-230M", "LiquidAI/LFM2.5-230M-Base", "multilingual", 230),
+    Entry("LFM2.5-350M", "LiquidAI/LFM2.5-350M-Base", "multilingual", 354),
+    Entry("Granite4.0-350M", "ibm-granite/granite-4.0-350m-base", "multilingual", 352),
+    Entry("Qwen3.5-0.8B", "Qwen/Qwen3.5-0.8B-Base", "multilingual", 873),
+    Entry("LFM2.5-1.2B", "LiquidAI/LFM2.5-1.2B-Base", "multilingual", 1170, "big"),
+    Entry("Granite4.0-1B", "ibm-granite/granite-4.0-1b-base", "multilingual", 1632, "big"),
+    Entry("LFM3-1.7B", "LiquidAI/LFM3-1.7B-Base", "multilingual", 1729, "big"),
+    Entry("Qwen3.5-2B", "Qwen/Qwen3.5-2B-Base", "multilingual", 2274, "big"),
+    Entry("LFM2.5-2.6B", "LiquidAI/LFM2.5-2.6B-Base", "multilingual", 2697, "big"),
+    Entry("Granite4.1-3B", "ibm-granite/granite-4.1-3b-base", "multilingual", 3403, "big"),
+    Entry("Ministral3-3B", "mistralai/Ministral-3-3B-Base-2512", "multilingual", 3849, "big"),
+    Entry("Qwen3.5-4B", "Qwen/Qwen3.5-4B-Base", "multilingual", 4660, "big"),
+    Entry("Gemma4-E2B", "google/gemma-4-E2B", "multilingual", 5123, "big"),
+    Entry("Gemma4-E4B", "google/gemma-4-E4B", "multilingual", 7996, "big"),
+    Entry("Granite4.1-8B", "ibm-granite/granite-4.1-8b-base", "multilingual", 8381, "big"),
+    # LFM2.5-8B-A1B excluded: 8.0 of its 8.7B params are fused 3-D MoE expert tensors, which
+    # bitsandbytes does not quantize, so "nf4" still needs ~14.6 GB and OOMs a 16 GB card.
+    # Entry("LFM2.5-8B-A1B", "LiquidAI/LFM2.5-8B-A1B-Base", "multilingual", 8468, "big"),
+    Entry("Ministral3-8B", "mistralai/Ministral-3-8B-Base-2512", "multilingual", 8918, "big"),
+    Entry("EuroLLM1.5-9B", "utter-project/EuroLLM1.5-9B-Base", "multilingual", 9152, "big"),
+    Entry("Qwen3.5-9B", "Qwen/Qwen3.5-9B-Base", "multilingual", 9653, "big"),
+    # --- English-centric controls
+    Entry("GPT2-124M", "openai-community/gpt2", "english", 124),
+    Entry("SmolLM3-3B", "HuggingFaceTB/SmolLM3-3B-Base", "english", 3075, "big"),
+    Entry("Olmo3-7B", "allenai/Olmo-3-1025-7B", "english", 7298, "big"),
+]
+
+# Previous lineup, measured in bf16 before the switch to 4-bit (results/*.csv rows with dtype
+# bfloat16/float32). Kept so those rows still resolve by label; not run by big_machine.py.
+PREVIOUS_GEN = [
     # --- Turkish-specific
     Entry("TR-GPT2-124M", "ytu-ce-cosmos/turkish-gpt2", "turkish", 124),
     Entry("TR-GPT2-355M", "ytu-ce-cosmos/turkish-gpt2-medium", "turkish", 355),
@@ -64,7 +102,7 @@ TOKENIZER_ONLY = [
     Entry("GPT-4 (cl100k)", "tiktoken:cl100k_base", "english", causal=False, tiktoken="cl100k_base"),
 ]
 
-ALL_TOKENIZERS = MODELS + TOKENIZER_ONLY
+ALL_TOKENIZERS = MODELS + [e for e in PREVIOUS_GEN if e.label not in {m.label for m in MODELS}] + TOKENIZER_ONLY
 
 
 def by_label(label: str) -> Entry:

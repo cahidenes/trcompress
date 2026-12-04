@@ -8,10 +8,12 @@ Each model runs in its own subprocess so peak memory is measured per model.
 Usage:
   python bench/run.py --models TR-GPT2-124M Qwen2.5-0.5B --datasets wiki_tr flores_tr --kb 16
   python bench/run.py --models TR-GPT2-124M --chunks 64 128 256 512 --coders ac     # ablation
+  python bench/run.py --models Qwen3-4B --device cuda --dtype bfloat16             # on a GPU
 """
 
 import argparse
 import json
+import platform
 import resource
 import subprocess
 import sys
@@ -35,14 +37,19 @@ def load_text(name: str, kb: int) -> str:
 
 def single(args) -> None:
     """Child process: one model, all requested configs. Prints one JSON row per config."""
+    import torch
+
     from bench.registry import by_label
     from trcompress.codec import RoundTripError, Stats, compress, decompress
     from trcompress.model import LM, split_chunks, tokenize
 
     e = by_label(args.models[0])
     t0 = time.perf_counter()
-    lm = LM.load(e.hf_id, threads=args.threads)
+    cuda = args.device != "cpu"
+    lm = LM.load(e.hf_id, threads=args.threads, dtype=args.dtype, device=args.device,
+                 gpu_mem_gb=args.gpu_mem_gb)
     load_s = time.perf_counter() - t0
+    hw = torch.cuda.get_device_name(0) if cuda else (platform.processor() or platform.machine())
     for ds in args.datasets:
         text = load_text(ds, args.kb)
         ids = tokenize(lm.tok, text)
@@ -50,9 +57,14 @@ def single(args) -> None:
             if L >= lm.max_context:
                 continue
             chunks = split_chunks(ids, L)
-            ideal_bits = float(sum(b.sum() for b, _ in lm.chunk_logprobs(chunks))) if chunks else 0.0
+            # In batches like the coder itself: all chunks in one forward pass OOMs 7-9B models.
+            sb = min(args.batches)
+            ideal_bits = float(sum(b.sum() for i in range(0, len(chunks), sb)
+                                   for b, _ in lm.chunk_logprobs(chunks[i : i + sb])))
             for B in args.batches:
                 for coder in args.coders:
+                    if cuda:
+                        torch.cuda.reset_peak_memory_stats()
                     st = Stats()
                     try:
                         blob = compress(lm, text, coder=coder, chunk_len=L, batch=B, stats=st)
@@ -65,6 +77,8 @@ def single(args) -> None:
                     n = st.n_bytes
                     row = {
                         "model": e.label, "group": e.group, "params_m": e.params_m, "dataset": ds,
+                        "device": "cuda" if cuda else "cpu", "dtype": args.dtype, "hardware": hw,
+                        "threads": torch.get_num_threads(), "gpu_mem_gb": args.gpu_mem_gb or 0,
                         "coder": coder, "chunk_len": L, "batch": B, "bytes": n, "tokens": st.n_tokens,
                         "compressed": st.total_bytes, "payload": st.payload_bytes, "header": st.header_bytes,
                         "bits_per_byte": 8 * st.total_bytes / n,
@@ -77,6 +91,8 @@ def single(args) -> None:
                         "tokens_per_s": st.n_tokens / st.seconds,
                         "roundtrip_ok": ok, "load_s": load_s,
                         "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
+                        "peak_vram_mb": torch.cuda.max_memory_allocated() / 2**20 if cuda else 0.0,
+                        "torch": torch.__version__, "date": time.strftime("%Y-%m-%d"),
                     }
                     print(json.dumps(row), flush=True)
 
@@ -90,6 +106,9 @@ def main():
     ap.add_argument("--batches", type=int, nargs="+", default=[8])
     ap.add_argument("--kb", type=int, default=16, help="KB of each dataset to compress (0 = all)")
     ap.add_argument("--threads", type=int)
+    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--gpu-mem-gb", type=float, help="GPU weight budget; the rest is CPU-offloaded")
+    ap.add_argument("--dtype", default="float32", choices=["float32", "bfloat16", "float16", "nf4"])
     ap.add_argument("--single", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
     if args.single:
@@ -97,19 +116,24 @@ def main():
 
     RESULTS.mkdir(exist_ok=True)
     out = RESULTS / "codec.csv"
+    failed = []
     for m in args.models:
         cmd = [sys.executable, __file__, "--single", "--models", m, "--datasets", *args.datasets,
                "--coders", *args.coders, "--chunks", *map(str, args.chunks),
-               "--batches", *map(str, args.batches), "--kb", str(args.kb)]
+               "--batches", *map(str, args.batches), "--kb", str(args.kb),
+               "--device", args.device, "--dtype", args.dtype]
+        if args.gpu_mem_gb:
+            cmd += ["--gpu-mem-gb", str(args.gpu_mem_gb)]
         if args.threads:
             cmd += ["--threads", str(args.threads)]
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         for line in proc.stdout:
             row = json.loads(line)
             if "error" in row:
                 print(f"!! {row}", flush=True)
+                failed.append(m)
                 continue
-            print(f"{row['model']:14s} {row['dataset']:11s} {row['coder']:9s} L={row['chunk_len']:4d} "
+            print(f"{row['model']:14s} {row['device']:4s} {row['dataset']:11s} {row['coder']:9s} L={row['chunk_len']:4d} "
                   f"B={row['batch']:2d}  {row['bits_per_byte']:.3f} bpb (ideal {row['ideal_bits_per_byte']:.3f}, "
                   f"overhead {row['coding_overhead_pct']:+.2f}%)  enc {row['compress_kBps']:.2f} KB/s  "
                   f"dec {row['decompress_kBps']:.2f} KB/s  ok={row['roundtrip_ok']}  "
@@ -117,10 +141,16 @@ def main():
             df = pd.DataFrame([row])
             if out.exists():
                 df = pd.concat([pd.read_csv(out), df], ignore_index=True)
-                df = df.drop_duplicates(subset=["model", "dataset", "coder", "chunk_len", "batch"], keep="last")
+                keys = ["model", "dataset", "coder", "chunk_len", "batch", "device", "dtype"]
+                df = df.drop_duplicates(subset=[k for k in keys if k in df.columns], keep="last")
             df.to_csv(out, index=False)
+        err = proc.stderr.read()
         if proc.wait() != 0:
-            print(f"!! {m} exited with code {proc.returncode}", flush=True)
+            print(f"!! {m} exited with code {proc.returncode}: {err.strip()[-500:]}", flush=True)
+            failed.append(m)
+    if failed:  # non-zero so callers (big_machine.py) don't report a failed step as ok
+        print(f"!! failed: {' '.join(dict.fromkeys(failed))}", flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

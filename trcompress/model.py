@@ -18,6 +18,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # deterministic cuBLAS (codec needs it)
 SLICE = 64  # positions per LM-head slice in chunk_logprobs (bounds memory to SLICE x vocab floats)
 
 
@@ -53,14 +54,51 @@ class LM:
     prefix: list[int]  # tokens fed before every chunk; empty -> first token coded uniformly
 
     @classmethod
-    def load(cls, name: str, threads: int | None = None, dtype=torch.float32) -> "LM":
+    def load(cls, name: str, threads: int | None = None, dtype=torch.float32, device: str = "cpu",
+             gpu_mem_gb: float | None = None) -> "LM":
+        """`device="cuda"` puts the whole model on the GPU. With `gpu_mem_gb`, layers that do not
+        fit in that budget are kept in CPU RAM and streamed in by accelerate (same weights, same
+        dtype: slower, but numerically the same model - used for 7-9B models on a 16 GB card).
+        `dtype` is a torch dtype or its name; "nf4" loads 4-bit NF4 weights (bitsandbytes, bf16
+        compute, CUDA only). bitsandbytes keeps the LM head in bf16."""
         if threads:
             torch.set_num_threads(threads)
         torch.use_deterministic_algorithms(True)
         tok = load_tokenizer(name)
-        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype)
+        kw = {}
+        if dtype == "nf4":
+            if device == "cpu":
+                raise ValueError("nf4 needs a CUDA device")
+            from transformers import BitsAndBytesConfig
+            kw = {"quantization_config": BitsAndBytesConfig(
+                      load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                      bnb_4bit_compute_dtype=torch.bfloat16),
+                  "device_map": {"": device}}
+            dtype = torch.bfloat16
+        elif isinstance(dtype, str):
+            dtype = getattr(torch, dtype)
+        if gpu_mem_gb and device != "cpu" and not kw:
+            kw = {"device_map": "auto", "max_memory": {0: f"{gpu_mem_gb}GiB", "cpu": "56GiB"}}
+        try:
+            model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, **kw)
+        except ValueError as ex:  # e.g. mistral3: text LM only exists inside an image-text model
+            if "Unrecognized configuration class" not in str(ex):
+                raise
+            from transformers import AutoModelForImageTextToText
+            model = AutoModelForImageTextToText.from_pretrained(name, dtype=dtype, **kw)
+        if not kw and device != "cpu":
+            model.to(device)
         model.eval()
         return cls(name, tok, model, default_prefix(tok))
+
+    @property
+    def device(self) -> torch.device:
+        """Where inputs go (with CPU offload, accelerate executes everything on the GPU)."""
+        dmap = getattr(self.model, "hf_device_map", None) or {}
+        gpus = [d for d in dmap.values() if isinstance(d, int) or str(d).startswith("cuda")]
+        if gpus:
+            return torch.device("cuda", gpus[0]) if isinstance(gpus[0], int) else torch.device(gpus[0])
+        return self.model.get_input_embeddings().weight.device
 
     @property
     def filler_id(self) -> int:
@@ -101,43 +139,51 @@ class LM:
         lengths_np = np.asarray(lengths)
         V = self.vocab_size
         past = None
-        inp = torch.tensor([self.prefix] * B, dtype=torch.long) if self.prefix else None
+        dev = self.device
+        inp = torch.tensor([self.prefix] * B, dtype=torch.long, device=dev) if self.prefix else None
         for t in range(T):
             if inp is None:  # no prefix: first token of every chunk uses a uniform distribution
                 probs = np.full((B, V), 1.0 / V, dtype=np.float32)
             else:
                 out = self.model(input_ids=inp, past_key_values=past, use_cache=True)
                 past = out.past_key_values
-                probs = torch.softmax(out.logits[:, -1, :].float(), dim=-1).numpy()
+                probs = torch.softmax(out.logits[:, -1, :].float(), dim=-1).cpu().numpy()
             active = np.nonzero(lengths_np > t)[0]
             nxt = callback(t, active, probs[active])
             feed = np.full(B, self.filler_id, dtype=np.int64)
             feed[active] = nxt
-            inp = torch.from_numpy(feed).view(B, 1)
+            inp = torch.from_numpy(feed).view(B, 1).to(dev)
 
     def _hidden(self, inp, mask):
         """Final hidden states of the model body (no LM head, so no [B, L, V] logits tensor)."""
         body = self.model.get_decoder() if hasattr(self.model, "get_decoder") else self.model.base_model
-        dev = self.model.device
+        dev = self.device
         return body(input_ids=inp.to(dev), attention_mask=mask.to(dev)).last_hidden_state
 
     def _logits(self, h):
-        """LM head on a slice of hidden states, replicating the CausalLM post-processing."""
-        logits = self.model.get_output_embeddings()(h).float()
-        cap = getattr(self.model.config, "final_logit_softcapping", None)
-        if cap is None and hasattr(self.model.config, "get_text_config"):
-            cap = getattr(self.model.config.get_text_config(), "final_logit_softcapping", None)
+        """LM head on a slice of hidden states, replicating the CausalLM post-processing
+        (Granite's logits_scaling, Gemma's final softcap) in the head's own dtype, in the same
+        order as transformers, so the result matches the model's forward bit for bit."""
+        logits = self.model.get_output_embeddings()(h)
+        cfg = self.model.config
+        tcfg = cfg.get_text_config() if hasattr(cfg, "get_text_config") else cfg
+        scale = getattr(cfg, "logits_scaling", None) or getattr(tcfg, "logits_scaling", None)
+        if scale:
+            logits = logits / scale
+        cap = getattr(cfg, "final_logit_softcapping", None) or getattr(tcfg, "final_logit_softcapping", None)
         if cap:
-            logits = torch.tanh(logits / cap) * cap
-        return logits
+            logits = logits / cap
+            logits = torch.tanh(logits)
+            logits = logits * cap
+        return logits.float()
 
     @torch.no_grad()
     def check_sliced_head(self, n: int = 12) -> float:
         """Max |difference| between the sliced path and the model's own forward (should be ~0)."""
         inp = torch.tensor([(self.prefix + list(range(100, 100 + n)))[:n]])
         mask = torch.ones_like(inp)
-        ref = self.model(input_ids=inp.to(self.model.device), attention_mask=mask.to(self.model.device)).logits.float()[0]
-        got = self._logits(self._hidden(inp, mask)[0])
+        ref = self.model(input_ids=inp.to(self.device), attention_mask=mask.to(self.device)).logits.float()[0]
+        got = self._logits(self._hidden(inp, mask)[0]).to(ref.device)
         return float((torch.log_softmax(ref, -1) - torch.log_softmax(got, -1)).abs().max())
 
     @torch.no_grad()
