@@ -114,7 +114,8 @@ class LM:
 
     @property
     def max_context(self) -> int:
-        cfg = self.model.config
+        # Multimodal configs (gemma4, mistral3) keep the LM's limits in text_config.
+        cfg = self.model.config.get_text_config()
         for attr in ("max_position_embeddings", "n_positions", "n_ctx"):
             v = getattr(cfg, attr, None)
             if v:

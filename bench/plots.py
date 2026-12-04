@@ -34,6 +34,25 @@ plt.rcParams.update({
 
 tables: list[str] = []
 
+# One precision per model, so figures/tables never mix or average dtypes: the 4-bit run where
+# there is one (the current lineup), else bf16, else fp32 (the previous lineup).
+DTYPE_PREF = ["nf4", "bfloat16", "float32"]
+# nf4 measurably breaks these (Gemma4-E4B: 1.30 vs 0.77 bits/byte on wiki_tr in bf16), so their
+# bf16 rows are the ones reported; their nf4 rows stay in the CSVs for the record.
+NF4_BROKEN = {"Gemma4-E4B"}
+
+
+def primary(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep each model's rows in its reported dtype only."""
+    if df.empty or "dtype" not in df:
+        return df
+    have = df.groupby("model").dtype.agg(set)
+    pick = {}
+    for model, ds in have.items():
+        order = [d for d in DTYPE_PREF if not (d == "nf4" and model in NF4_BROKEN)]
+        pick[model] = next((d for d in order if d in ds), None)
+    return df[df.dtype == df.model.map(pick)]
+
 
 def save(fig, name):
     FIG.mkdir(parents=True, exist_ok=True)
@@ -123,7 +142,7 @@ def entropy_figs():
     p = RES / "entropy.csv"
     if not p.exists():
         return
-    e = pd.read_csv(p)
+    e = primary(pd.read_csv(p))
     e512 = e[e.chunk_len == 512]
 
     # scaling: bits/byte vs parameters, one panel per Turkish dataset present
@@ -189,7 +208,7 @@ def entropy_figs():
     # top-1 accuracy vs bits/byte
     sub = e512[e512.dataset.isin(["flores_tr", "wiki_tr"])]
     if len(sub):
-        md_cols = ["model", "group", "params_m", "dataset", "bits_per_byte", "bits_per_char", "bits_per_token",
+        md_cols = ["model", "group", "params_m", "dtype", "dataset", "bits_per_byte", "bits_per_char", "bits_per_token",
                    "perplexity", "top1_pct", "top10_pct", "initial_bits_per_tok", "cont_bits_per_tok",
                    "cont_bits_pct", "lossless_tokenizer", "tokens_per_sec"]
         md_table("Layer 2 - model statistics (chunk 512)",
@@ -218,15 +237,17 @@ def entropy_figs():
 
     # contamination gap
     if {"wiki_tr", "wiki_tr_new"} <= set(e512.dataset):
-        piv = e512.pivot_table(index=["model", "group"], columns="dataset", values="bits_per_byte").reset_index()
+        piv = e512.pivot_table(index=["model", "group", "dtype"], columns="dataset",
+                               values="bits_per_byte").reset_index()
         piv["gap_pct"] = 100 * (piv.wiki_tr_new / piv.wiki_tr - 1)
         md_table("Contamination check - old vs. newly created Turkish Wikipedia articles (bits/byte)",
-                 piv[["model", "group", "wiki_tr", "wiki_tr_new", "gap_pct"]].sort_values("wiki_tr"), ".3f")
+                 piv[["model", "group", "dtype", "wiki_tr", "wiki_tr_new", "gap_pct"]].sort_values("wiki_tr"), ".3f")
 
     # chunk length ablation
     if e.chunk_len.nunique() > 1:
         fig, ax = plt.subplots(figsize=(5.5, 3.6))
-        for model, s in e[e.dataset == e.dataset.iloc[0]].groupby("model"):
+        sweep_ds = "wiki_tr" if "wiki_tr" in set(e.dataset) else e.dataset.iloc[0]
+        for model, s in e[e.dataset == sweep_ds].groupby("model"):
             if s.chunk_len.nunique() < 2:
                 continue
             s = s.sort_values("chunk_len")
@@ -237,7 +258,7 @@ def entropy_figs():
         ax.set_xscale("log", base=2)
         ax.set_xlabel("chunk length (tokens of context)")
         ax.set_ylabel("bits per byte")
-        ax.set_title("More context, fewer bits", loc="left")
+        ax.set_title(f"More context, fewer bits ({sweep_ds})", loc="left")
         save(fig, "lm_chunk_length")
 
 
@@ -248,6 +269,9 @@ def codec_figs():
         return
     b = pd.read_csv(pb)
     c = pd.read_csv(pc) if pc.exists() else pd.DataFrame()
+    # NF4_BROKEN models have no codec rows in their reported dtype, so they drop out here.
+    c = c[~c.model.isin(NF4_BROKEN) | (c.dtype != "nf4")] if len(c) else c
+    c = primary(c)
 
     for ds in sorted(set(c.dataset)) if len(c) else []:
         cc = c[(c.dataset == ds)]
