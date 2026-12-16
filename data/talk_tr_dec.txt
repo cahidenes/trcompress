@@ -1,0 +1,608 @@
+Kürse, Altıeylül – bekleyen değişikliklerin kontrolü
+Merhaba Madrox, Kürse, Altıeylül maddesinde 15 Ekim ve 8 Aralık 2026'da yaptığım düzenlemeler hâlâ kontrol bekliyor. Bu düzenlemelerde DİE/TÜİK nüfus verilerini ve Tebliğler Dergisi kaynaklı bilgileri ekledim. Ayrıca resmî olmayan köy sitesini bilgi kutusundan çıkarıp dış bağlantılarda bıraktım. Maddenin son onaylı sürümü sizin düzenlemeniz olduğu için size yazmak istedim. Uygun bir zamanınızda göz atabilirseniz çok sevinirim. Düzeltilmesi gereken bir şey görürseniz yönlendirmelerinize de açığım. Teşekkürler,
+
+Selamlar futsal ligi statü açıklandı bilginiz olsun
+https://www.tff.org/default.aspx?pageID=687&ftxtID=52177
+
+Hayalim.1233 adlı kullanıcıdan soru (14.59, 11 Aralık 2026)
+Not: Hayalim.1233 kullanıcısının danışmanı [ Kayra] uzakta.
+kendi biyografimi eklemek istiyorum lütfen yardımcı olurmusunuz
+Merhaba, hoş geldiniz! Otobiyografi yazımı yanlılık unsurları içerebileceğinden ötürü Vikipedi’de hoş karşılanmaz ve yazmanız önerilmez. Kayda değerlik kriterlerini karşılıyorsa açılmasının önünde herhangi bir engel yoktur ama yazmadan evvel Jimmy Wales’in Kendiniz hakkında yazmanız toplumsal bir gaftır. sözü hatırlanmalıdır. Bilgilerinize sunarım.
+Valid Mürsəl adlı kullanıcıdan Kullanıcı:Valid Mürsəl/deneme tahtası hakkında soru (02.36, 14 Aralık 2026)
+Not: Valid Mürsəl kullanıcısının danışmanı [ Beyoglou] uzakta.
+Merhaba, deneme tahtamdaki taslağın konusu benim. Bu nedenle çıkar çatışmam olduğunu belirtmek isterim. Taslağı madde alanına taşımadan önce kaynaklar konusunda görüşünüzü rica ediyorum. Kaynaklar arasında benimle yapılan röportajlar, şirketin sicil kaydı ve bir proje haberi var. Bunların kişisel kayda değerliği göstermek için yeterli olmayabileceğinin farkındayım. Taslağı inceleyip hangi tür bağımsız kaynaklara ihtiyaç olduğunu söyleyebilir misiniz? Teşekkür ederim.
+@Valid Mürsəl Ben de VP:Kayda değerlik ve Vikipedi:Kayda değerlik (kişiler) politikalarının gerekliliklerini karşıladığını düşünmüyorum. Buradan hangi kaynaklara ihtiyacınız olduğunu inceleyebilirsiniz.
+Beratosencis adlı kullanıcıdan soru (16.53, 14 Aralık 2026)
+Merhaba, Türkiye Türkçesi adlı dildeki Vikipedi'de sayfa düzenlerken veya yeni bir sayfa eklerken sürekli olarak sayfa düzenleme veya yeni sayfa ekleme işlemi sırasında dil modeli kullanmamama ve tüm metni kendim yazmama rağmen "insan kontrolü olmaksızın yapay zekâ kullanımı" sebebi ile sayfa düzenleme veya yeni bir sayfa ekleme işlemim reddediliyor. Bunun sebebini bana açıklayabilir misiniz?
+@Beratosencis Türkiye Türkçesi adlı bir Vikipedi sürümü bulunmamaktadır. Yeni kullanıcı olduğunuz için çok büyük değişiklikler engellenmektedir. Yeterince değişiklik yapıp Beyaz liste başvurusu yapabilirsiniz.
+Here's your quick overview of what has been happening around Wikidata in theweek leading up to 2026-12-14. Missed the previous one? See issue #761.
+Voices of the North and Beyond: My Experience at the Ghanaian Languages Wikimedia Meetup 2026 in Tamale
+What Remains After the Certificate: One Fellowship, Many Hats and Lasting Impact
+WCI2026 Day 1 — Demonstrating WikiLinkua: a tool that brings Wikimedia projects for language learning
+A practical introduction to using Wikidata Lexemes in Bangla by Muhammad Yahya at Bangla WikiConference 2026
+Why Wikipedia needed Wikidata, explained by Denny Vrandečić
+(Spanish) Latinoamérica en Wikidata 2026: Quickstatemens 3.0 con ACorrêa (WMB)
+PanoramaxTagger is a web app for discovering, exploring, and collecting interesting photos from Panoramax, an open-source, collaborative platform for sharing geolocated street-level imagery. Users can also tag photos with Wikidata items to link real-world places and objects to structured knowledge.
+Newest properties and property proposals to review
+ethnobotanical use (category of traditional use of a plant taxon by an ethnic group)
+External identifiers: TTC stop ID, Taiwan Government Certification Authority object identifier, LINE Manga ID, LGD Ward Code, Hypotheses ID, Hungarian Cave Register ID, ‎ArtBiogs person ID, 7summits.com climber ID, ‎Zine Subject Thesaurus ID, Natural Perfume Ingredients ID, MAPSEM composition ID, MAPSEM person ID, MAPSEM publisher ID, Lideranças Políticas NEAMP organization ID, Lideranças Políticas NEAMP person ID, Czech dubbing database person ID, Annuario cattolico person ID, Eysses person ID, Lombard Families Enciclopedia ID, TIMS Dictionary of Molinology ID, ‎metroidvania.gg game ID, ISDN ID, FAFSA Code, WDIC ID, LINE TV ID, Dictionary of the Serbo-Croatian Literary Language entry ID, National Library of Latvia (LNB) Kopkatalogs bibliographic ID
+Norwegian Register level (level of a scientific journal, series or publisher in the Norwegian Register for Scientific Journals, Series and Publishers (0, 1, 2 or X))
+External identifiers: identifiant d'un(e) auteurice sur OpenEdition (nouvelle version), Shironet foreign artist ID, altinget.dk person ID, SDHK ID, Mark My Professor teacher ID, National Assembly of Cameroon ID, Sputnikmusic artist ID, Sputnikmusic album ID, identifiant d'une personne médaillée de la Résistance, Edice E author ID, Spine Index film ID, identifiant 10e édition du Dictionnaire de l'Académie française, Kent Historic Environment Record Monument ID, Kent Historic Environment Record Designation ID, Kent Historic Environment Record Source ID, Histories ID, Fotoshi-Bild-ID, Movieplayer program ID, NAKED(X-DIABLO) actress ID 2, KMRB work ID
+You can comment on all open property proposals!
+Query examples: People connected to the UNESCO Memory of the World International Register (with links to the register)
+Schema examples: Kakapo (Kākāpō) (E33): schema for a species of critically endangered flightless (and heaviest) parrot native to New Zealand.
+The Intangible Heritage Project added many subpages to its Ghanaian Folk Data Mapping sub-project.
+Patagonian Archaeology project added subpages for publications, papers and articles.
+We continued adding hCaptcha support to Special:NewEntitySchema, Special:SetEntitySchemaLabelDescriptionAliases, Special:RedirectEntity, and Special:MergeItems.
+We fixed an issue with hCaptcha when adding new language links.
+We are continuing to work on adding support for modifying a Lexeme.
+We are sorting out how to support maxlag for the Wikibase REST API.
+Wikidata integration in Wikipedia and co:
+We added the new 'Language Links in other Wikis' filter to Special:RecentChanges and Special:Watchlist so you can filter out changes to language links coming from Wikidata if you are not interested in them.
+We are working on a bug where the new filter deployment causes Wikidata-edits to display even if toggled off, due to how filter parameters are stored in the URL line. This can be manually resolved at a user level by recreating and re-saving the filter (phab:T447666)
+You can see all open tickets related to Wikidata here. If you want to help, you can also have a look at the tasks needing a volunteer.
+Add labels, in your own language(s), for the new properties listed above.
+Contribute to the showcase Item and Lexeme above.
+Summarize your WikiProject's ongoing activities in one or two sentences.
+Help translate or proofread the interface and documentation pages, in your own language!
+Help merge identical items across Wikimedia projects.
+· Previous issue · Full report · Unsubscribe . JosefAnthony talk ·
+Çeviri bildirimi: Template:EducationNewsletter/Article
+Bu e-postayı Meta-Wiki sitesinde Türkçe çevirmen olarak kaydolduğunuz için alıyorsunuz.
+Template:EducationNewsletter/Article sayfası çeviri için kullanılabilir. Buradan çevirebilirsiniz:
+Yardımınız için çok minnettarız. Sizin gibi çevirmenler Meta-Wiki sitesinin gerçekten çokdilli bir topluluk
+Aboneliğinizi iptal etmek veya çevirilere ilişkin bildirim tercihlerinizi değiştirmek için lütfen Special:TranslatorSignup sayfasını ziyaret edin.
+
+Çok özür dilerim mesajınızı 7 yıl sonra görüyorum. Sanırım musur adının değiştirilmesi ile ilgili bir düzeltme idi. Sayısız kaynak gösterebilirim ancak kontrol ettiğimde mutur olarak sayfa düzeltilmiş. Musurgiller ise halen duruyor.
+https://www.tudav.org/calismalar/turkiyenin-deniz-memelileri
+Öztürk 1996 Balinalar ve Yunuslar, Setelojiye Giriş, Anahtar Yayınları
+https://accobams.org/wp-content/uploads/2022/03/ACCOBAMS_ConservingWDP_web_2022.pdf
+
+50px|left|alt=|link= Oluşturduğunuz :Sekiz edirne sayfası hızlı silme kriterlerinden "Madde 6: Kayda değerlik ölçütlerini sağlamayan konuya sahip madde gerekçesiyle sayfanın hızlı silinmesi talep ediliyor." kriteriyle silinmesi için işaretlendi. Lütfen ilgili politika ve yönergeleri okumadan sayfayı tekrardan oluşturmayınız. Eğer bir hata yaptığımı düşünüyorsanız ya da herhangi bir sorunuz varsa
+
+Erkan Sevimli ve Yapım kordinatörü olduğu TÜRKİYE’nin ilk uzun metrajlı UFO belgeseli TEMAS Belgeseli Hakkında Basında Çıkan Haberler taslağı için bağımsız inceleme talebi
+Kendim, Erkan Sevimli ve Temas belgeseli hakkında kullanıcı deneme tahtamda bağımsız medya ve haber kaynaklarına dayalı bir bilgi taslağı hazırladım.
+Taslağın doğrudan konusu olduğum için çıkar çatışması bulunduğunu açıkça belirtmek isterim. Bu nedenle taslağı kendim ana madde alanına taşımak yerine bağımsız Vikipedi editörlerinin değerlendirmesine sunuyorum.
+https://tr.wikipedia.org/w/index.php?title=Kullan%C4%B1c%C4%B1%3AErkufo%2Fdeneme_tahtas%C4%B1&wvprov=sticky-header
+Taslağın bağımsız kaynakların yeterliliği, kayda değerlik, tarafsız anlatım ve yaşayan kişilerin biyografilerine ilişkin kurallar açısından incelenmesini rica ediyorum.
+Eksik veya düzeltilmesi gereken noktalar varsa geri bildirimler doğrultusunda düzenlemeye hazırım. Uygun bulunması hâlinde ana madde alanına taşınması konusunda da yardımcı olunmasını rica ederim.
+Kullanıcının yukarıdaki talebi incelenip kapatıldıktan sonra uyarılara rağmen oluşturma, şikayet ve sair yollarla yalnızca otobiyografi oluşturma amacıyla burada olduğunu ortaya koyması nedeniyle VP:ÇÇTEKAMAÇ dayanağıyla süresiz engellendiği gözetilerek başlık, arşivlenmek üzere kapatıldı.
+Cemal Deniz biyografi taslağı için bağımsız inceleme ve ana madde alanına taşıma talebi
+Eski AK Parti Adıyaman Gerger İlçe Başkanı Cemal Deniz hakkında bir biyografi taslağı hazırladım. Taslakta hayatı, siyasi kariyeri, ilçedeki çalışmaları, özel hayatı ve ölümü hakkında bilgiler ile haber kaynakları ve fotoğrafı bulunmaktadır.
+Kendisi babam olduğu için çıkar çatışması konusunda şeffaf olmak istiyorum. Hazırladığım taslağın Vikipedi’nin kayda değerlik, tarafsızlık ve güvenilir kaynak kriterleri doğrultusunda bağımsız editörler tarafından incelenmesini rica ediyorum.
+Uygun bulunması halinde taslağın ana madde alanına taşınmasını, eksiklikler bulunması halinde ise tarafıma bilgi verilmesini rica ederim.
+https://tr.wikipedia.org/wiki/Kullanıcı:Bertan02/Cemal_Deniz
+İlginiz ve yardımlarınız için teşekkür ederim.
+Söz konusu madde incelenerek kayda değer olduğuna ve potansiyel olarak kd olduğuna dair kanaat getirilmediğinden silindi.
+Kullanıcı:Razisko/Ahmet Kambur taslağının incelenmesi
+Merhaba, Türk judo antrenörü ve eski millî takım teknik direktörü Ahmet Kambur hakkında hazırladığım madde daha önce G13 gerekçesiyle silindi ve mesaj sayfama çıkar çatışması (VP:ÇÇ) bilgilendirmesi bırakıldı. Kendisiyle herhangi bir ticari veya ücretli bağım bulunmamaktadır; yalnızca spor camiasındaki tanışıklığım ve araştırmalarım nedeniyle güvenilir ikincil kaynaklara dayanarak katkı sunmak istedim. Kılavuz gereği metni ana ad alanında yeniden açmak yerine
+İncelendi, silindi, çıkar çatışması uyarısını dikkate almayan kullanıcı VP:ÇÇTEKAMAÇ kapsamında engellendi.
+Kullanıcı:Mykoios/Cem Tuncer taslağının incelenmesi
+"Cem Tuncer" maddesi 2024'te kayda değerlik gerekçesiyle silinmişti. Maddeyi sıfırdan, bağımsız kaynaklarla yeniden yazdım ve kullanıcı alt sayfamda taslak olarak hazırladım: Kullanıcı:Mykoios/Cem Tuncer
+Cem Tuncer 2023'ten bu yana TRT İstanbul Radyosu Caz Orkestrası'nın (TRT Big Band) şefi. Dilber'in Sekiz Günü filmiyle 20. Ankara Uluslararası Film Festivali'nde en iyi özgün müzik ödülünü paylaştı ve Vikipedi'de maddesi bulunan pek çok dizinin (Kalpazan, Delikanlı, Maral: En Güzel Hikayem vb.) bilgi kutusunda besteci olarak adı geçiyor. Taslakta Jazz dergisi, Milliyet, Gazete Duvar, Habertürk ve Kültür ve Turizm Bakanlığı gibi kaynaklar var.
+Açıklık açısından belirteyim: Cem Tuncer ile iş ilişkim var, yani çıkar çatışmam bulunuyor. Bu yüzden taslağı kendim ana ad alanına taşımak yerine deneyimli kullanıcıların görüşünü almak istiyorum. Taslak kayda değerlik ölçütlerini karşılıyor mu, taşınmadan önce düzeltilmesi gereken bir şey var mı? Uygun görülürse taşıma işlemini de bir başka kullanıcının yapmasını tercih ederim.
+Yapay zekâ "bağımsız kaynak" konusunu tam anlayamamış sanırım. Röportajlar, kişinin kendi ağzından çıkan ifadeler bağımsız değil. K:Dr. Coal ilgilenebilir misin?
+Haklısınız, teşekkür ederim. Taslağı hazırlarken yapay zekâdan yardım aldım ve röportajları bağımsız kaynak olarak değerlendirmişim. Cem Tuncer hakkında röportaj dışındaki bağımsız kaynakları (haberler, eleştiriler, ödül duyuruları) araştırıp taslağı buna göre düzelteceğim. Dr. Coal'un görüşlerini de memnuniyetle beklerim.
+Mehmet Sinan Ersoy – Biyografi taslağının değerlendirilmesi
+Türkiye ve Rusya'da mesleki çalışmalar yürüten mimar Mehmet Sinan Ersoy hakkında bir biyografi taslağı hazırladım.
+Taslakta Dokuz Eylül Üniversitesi akademik tez kaydı, AMMA Development kurumsal kaynakları ve AVIAPARK'ın Kasım 2024 tarihli yayınında yer alan röportaj kaynak olarak kullanılmıştır.
+Madde konusu benim. Bu nedenle çıkar çatışması konusunda şeffaf olmak ve taslağın bağımsız editörler tarafından değerlendirilmesini sağlamak istiyorum.
+Taslağın kayda değerlik, tarafsızlık ve kaynak yeterliliği açısından değerlendirilmesini rica ederim.
+İncelendi, silindi, ilişkili konularda reklam amaçlı değişiklik örüntüsü gözlenerek çıkar çatışması uyarısında bulunuldu.
+İrfan Celalettin Meral biyografi taslağı için bağımsız değerlendirme talebi
+Kendim hakkında, yayımlanmış sektörel haberler ve üniversite faaliyet raporlarından yararlanarak bir biyografi taslağı hazırladım.
+Çıkar çatışması ve otobiyografi konusundaki Vikipedi ilkelerini dikkate alarak doğrudan madde oluşturmak yerine bağımsız editörlerin görüşlerine başvurmak istiyorum.
+Hazırladığım taslağın kayda değerlik, tarafsızlık ve kaynak yeterliliği açısından değerlendirilmesini rica ederim.
+Kullanıcı:TurizmGezgini51/İrfan Celalettin Meral
+Görüş ve önerileriniz için şimdiden teşekkür ederim.
+
+25px|alt=Information icon Merhaba, Mykoios. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+kendiniz, aileniz, arkadaşlarınız, iş arkadaşlarınız, şirket, organizasyon, müşteri veya rakipleriniz ile ilgili madde düzenlemek veya oluşturmaktan kaçınmanız,
+bu konudan etkilenen maddelerin tartışma sayfalarında düzenleme önermeniz (bunu şablonu ile yapabilirsiniz),
+çıkar çatışması yaşadığınız maddeler hakkında tartışırken çıkar çatışmanızı açıkça belirtmeniz,
+maddelerde kendi şirketinizin bağlantılarını eklemekten kaçınmanız (bakınız VP:ARTSPAM),
+Vikipedi:Beş temel taş politikasına uygun hareket etmeniz.
+Bunların yanı sıra Wikimedia Vakfı kuralları gereği; ücretli katkı sağladığınız işlerle ilgili işveren, müşteri ve bağlantılarınızın tamamını açıkça belirtmeniz gerekmektedir. Bakınız: Vikipedi:Ücretli editörlük.
+Ayrıca; reklam, tanıtım veya benzeri çalışmaların Vikipedi'de yapılmasına izin verilmemektedir. Teşekkür ederiz.
+Bilgilendirme için teşekkür ederim. Cem Tuncer'in kurucusu olduğu Alright Music bünyesinde çalışıyorum. Bu nedenle Cem Tuncer hakkında hazırladığım taslağa yönelik katkımın ücretli katkı ve çıkar çatışması kapsamında olduğunu açıkça belirtmek isterim.
+Amacım tanıtım veya reklam yapmak değil, bağımsız ve güvenilir kaynaklara dayanan, ansiklopedik nitelikte bir biyografi oluşturulmasına katkı sağlamaktır.
+Vikipedi'nin ilgili politika ve yönergelerine uygun olarak taslağı kendim madde alanına taşımayacağım. Taslağın değerlendirilmesini ve yayımlanmasına ilişkin kararı Vikipedi topluluğuna bırakıyorum.
+Bilgilendirmeniz için tekrar teşekkür ederim. Cem Tuncer hakkında kullanıcı alanımda hazırladığım taslağın “Genel 8: Temizlik işlemi” gerekçesiyle silindiğini gördüm.
+Vikipedi'nin çıkar çatışması ve ücretli katkı konusundaki kurallarına uygun hareket etmek istiyorum. Bu nedenle taslağın silinmesinin gerekçesini daha ayrıntılı öğrenebilir miyim?
+Bağımsız ve güvenilir kaynaklarla desteklenen taslağın, tarafsız bir editör tarafından değerlendirilebilmesi için izlemem gereken yöntem konusunda yönlendirmenizi rica ederim.
+Mümkünse taslağın bu amaçla geri getirilmesini de rica ederim.
+
+25px|alt=Bilgilendirme simgesi Merhaba, Vikipedi'ye hoş geldiniz. Katkılarınızı takdir ediyoruz, ancak kendinizle ilgili bir Vikipedi maddesi yazmış gibi görünüyorsunuz. Vikipedi'de bir otobiyografi oluşturmak kesinlikle tavsiye edilmez ve oluşturursanız silinebilir. Lütfen bu konudaki rehberimize göz atın. Hayatta yaptığınız şey gerçekten dikkate değerse ve yaşayan insanlarla ilgili maddeler için belirlenen politikamız uyarınca doğrulanabiliyorsa, muhtemelen başka biri er ya da geç sizin hakkınızda bir madde oluşturacaktır. Kendinizle ilgili mevcut bir maddede değişiklik yapmak isterseniz, maddenin tartışma sayfasında bu değişiklikleri önerebilirsiniz. Lütfen Vikipedi'nin kişisel bir web alanı veya sosyal ağ sitesi değil, bir ansiklopedi olduğunu unutmayın. Maddeniz zaten silinmişse ve silme işleminin hatalı olduğunu düşünüyorsanız lütfen bunu silme işlemini yapan hizmetli ile görüşün. Teşekkürler.
+Lütfen yukarıda yazılanları tekrar okuyunuz; ayrıca kayda değerlik yönergesi, çıkar çatışması yönergesi (özellikle VP:ÇÇTEKAMAÇ başlığı) ve otobiyografi yönergesini inceleyiniz. Israrınızı sürdürmeniz durumunda daha fazla uyarılmadan engellenebilirsiniz. Bilginize,
+50px|left|alt=|link= Oluşturduğunuz :Taslak:Tuba Elver sayfası hızlı silme kriterlerinden "Madde 6: Kayda değerlik ölçütlerini sağlamayan konuya sahip madde gerekçesiyle sayfanın hızlı silinmesi talep ediliyor." kriteriyle silinmesi için işaretlendi. Lütfen ilgili politika ve yönergeleri okumadan sayfayı tekrardan oluşturmayınız. Eğer bir hata yaptığımı düşünüyorsanız ya da herhangi bir sorunuz varsa
+40px|sol|alt=Dur ikonu Uyarıya rağmen sürdürülen VP:ÇÇTEKAMAÇ kapsamındaki değişiklikleriniz nedeniyle değişiklik yapmanız süresiz olarak engellenmiştir.
+Engelinizin kaldırılması için geçerli nedenlerinizin olduğunu düşünüyorsanız, lütfen engel itiraz rehberini okuyun ve ardından aşağıdaki metni mesaj sayfanızdaki engelleme bildiriminin altına ekleyin: . &nbsp;
+Bilgi referanslı, referans veriliyor, niye engelli. Panorama Yayınevinde yazarın kitabı satılıyor
+Kuralları bilmiyordum, hata yaptiysam özür dilerim
+kuralları bilmiyordum, özür dilerim. Engeli kaldırın, teşekkürler
+https://www.pandora.com.tr/Yazar/tuba-elver/38090 ..
+
+Merhaba. 6 Aralık'taki bu talep henüz yanıtlanmadı. En öncelikli nokta 1. madde: 2019 ceza cümlesi kaynağıyla uyuşmuyor; CNN Türk haberine göre dava 2019'da düştü. Yaşayan bir kişiyle ilgili olduğu için bağımsız bir kullanıcının bakmasını rica ederim.
+Daha önce yukarıda aynı kullanıcı tarafından aynı konuda başlık oluşturulmuş, içerik incelenip silinerek başvuru arşivlenmek üzere kapatılmıştı. Kullanıcı, beni "bağımsız bir editör" olarak görmemiş ki oluşturmayı sürdürdü. tarafından silme uygulandı, görünen o ki Wooze da bağımsız bir editör değilmiş. Anlaşılan o ki, 'in nezdinde bağımsız editör bulmakta zorlanıyoruz. Şimdiye kadarki bilgilendirme ve silme işlemlerinin açıklayıcı olması umuduyla bu başvuruyu da arşivlenmek üzere kapatırken kullanıcıya son bir VP:ÇÇTEKAMAÇ hatırlatması yapmayı gerekli görüyorum.
+Unity (şirket) taslağı için bağımsız inceleme talebi (çıkar çatışması beyanıyla)
+Merhaba. Unity Production'ın (Unity Prodüksiyon Hizmetleri Ltd. Şti.) kurucu ortağıyım; bu nedenle şirketle ilgili konularda çıkar çatışmam bulunuyor. Şirket hakkında Kullanıcı:Selman Ecirli/Unity sayfasında bir taslak hazırladım. Metni tarafsız tutmaya ve bilgileri bağımsız kaynaklara (Anadolu Ajansı, MediaCat, Marketing Türkiye, Pazarlamasyon, Esportimes) dayandırmaya çalıştım.
+Taslağı ana alana kendim taşımak istemiyorum. Bağımsız bir editörün incelemesini, uygun bulunursa "Unity (şirket)" başlığıyla yayına almasını ve gerekli gördüğü düzeltmeleri yapmasını rica ederim. Eksik ya da yetersiz bulunan kısımlar olursa belirtirseniz kaynak eklemeye hazırım. Şirketin Vikiveri ögesi: d:Q142555684. Teşekkürler.
+Yapay zekanın matbu başvuru metni de herkese aynı şeyi söyletiyor sanırım: "Bağımsız bir editör" olarak inceledim, madde ad alanında oluşturulması hâlinde VP:HS#M6 dayanağıyla silinmesi gerektiğini görerek VP:HS#G8 (temizlik) gerekçesiyle sildim. İyi çalışmalar.
+Ben Muammer Yilmaz. Çıkar çatışmamı beyan ediyorum: bu madde benim hakkımda ve kendim oluşturmak ya da düzenlemek istemiyorum. Beyanım kullanıcı sayfamda yer alıyor.
+Türkçe Vikipedi'de henüz adıma bir madde yok; İngilizce Vikipedi'de bir madde mevcut. Kaynaklı bir taslak hazırladım: Kullanıcı:Muammer.fr/Taslak
+Bağımsız bir kullanıcının incelemesini, özgürce düzeltmesini ya da konunun kayda değerlik ölçütlerini karşılayıp karşılamadığını belirtmesini rica ediyorum. Maddeyi doğrudan düzenlemeyeceğimi taahhüt ediyorum. Zamanınız ve incelemeniz için şimdiden teşekkür ederim.
+Emir Murat Özdilek taslağı için bağımsız inceleme talebi
+Özdilek Holding Yönetim Kurulu Başkanı Emir Murat Özdilek hakkında hazırladığım biyografi taslağının bağımsız editörler tarafından incelenmesini rica ediyorum.
+Kullanıcı:Özdilek_Holding/Emir_Murat_Özdilek
+Özdilek Holding bünyesinde çalışmam nedeniyle konu hakkında mesleki bağlantım bulunmaktadır. Bu durumu çıkar çatışması kapsamında açıkça beyan ediyorum.
+Taslağın özellikle Vikipedi'nin kayda değerlik kriterleri, kaynakların güvenilirliği ve bağımsızlığı, tarafsız bakış açısı ve yaşayan kişilerin biyografilerine ilişkin kurallar açısından değerlendirilmesini rica ediyorum.
+Eksik veya uygun bulunmayan bölümler hakkında geri bildirim verilmesini ve uygun görülmesi hâlinde taslağın ana madde alanına taşınması konusunda yönlendirme yapılmasını rica ederim.
+
+20. yüzyılda yeniden canlandırma ve ideolojik dönüşüm (1911-1917)
+Mûsikî-i Osmanî Mektebi kayda değer değil mi? Kırmızı bağlantı?
+1917 talimatnamesi ve ordu içi eğitim reformu
+"şifahi meşk usulü" nedir? Bir notla açıklanmalı veya modern Türkçedeki anlamı verilmeli
+"saf harp ile manga kolu" burada ne anlatıldığını anlamak çok güç
+TBMM ve Genelkurmay ATASE nedir, kayda değerse kırmızı bağlantı değilse yönlendirme gerek
+Müşir Arif Mehmed Paşa kayda değer gibi duruyor.
+Diğer mehter takımlarının kuruluşu ve yaygınlaşması
+"komalı mikrotonal perde aralıklarına" iç bağlantılar verilmeli burada: Koma, mikrotonal, perde
+Beylerbeyiler - kırmızı bağlantı ya da yönlendirme
+Kaptanpaşalar - kırmızı bağlantı ya da yönlendirme
+"meşk çalışmaları" yine meşkle alakalı bir tamlama geçiyor burada. Toplu müzik provasından/çalışmasından bahsediliyor. Bunlara ya iç bağlantı verelim ya da kayda değer değilse not ekleyelim, okurlar anlasın
+Esnaf mehterlerinin ne olduğu havada kalmış biraz. Detayına girilmeli mi onu da bilmiyorum gerçi.
+çiftenara - kırmızı bağlantı ya da yönlendirme
+daire - kırmızı bağlantı ya da yönlendirme
+özengi ağası - kırmızı bağlantı ya da yönlendirme
+İlk paragrafta verilen bilginin kaynağı yok mu?
+"Nefesli saz" böyle bir şeyi ilk defa duyuyorum. Saz, bağlama grubu çalgıların genel adı değil miydi? Nefesli çalgıların sazla ne alakası var anlayamadım. Bilmediğim bir şey var herhalde.
+Yine burada "davul mehterin baş sazı" diye bir ifade geçiyor. Herhalde o dönemde saz sözcüğü çalgı anlamına geliyor. Ya da kaynakta nedense öyle bir kullanım var. Eğer durum ilki gibiyse bir not ekleyelim yok değilse bu sazları çalgı olarak değiştirelim kafalar karışmasın benim karıştı mesela.
+Kösçülerin davulcularla aynı birlikte olduğu hemen yukarıda geçiyor zaten, burada tekrarlamaya gerek yok bence.
+Tablo: "Saray çalıcı mehteri" modern bir ifade mi çok eğreti duruyor ondan soruyorum. Eğer modern bir ifadeyse biz onu "sarayda çalan mehteran/mehter takımı" falan yapalım bence.
+Aynî Ali Risalesi - kırmızı bağlantı ya da yönlendirme
+serzurnâî - not, kırmızı bağlantı ya da yönlendirme veya modern Türkçeleştirme
+Kösler gerçekten fille mi taşınıyor? Pek gerçekçi gelmedi bu bilgi, deve tamam da fil? Kaynağı kontrol edelim bence.
+Temcîd faslı- not, kırmızı bağlantı ya da yönlendirme
+Savaş ve sefer dönemlerinde kadro genişlemesi
+"...gibi saz yapımcılarının" burada çalgıcılar mı denmek isteniyor yoksa bu kişilerden burada "zanaatkar" olarak mı bahsediliyor? Yani bu çalgıları imal eden kişiler mi çalan kişiler mi, ikisi de mi? Bu sorun yukarıda bahsettiğim "saz" ile dolaylı yoldan bağlantılı bir sorun, çözülmesi lazım netlik kazandırmak için.
+Nevşehir-i Dilara Kalesi - kırmızı bağlantı ya da yönlendirme
+Bor Mukataası- not, kırmızı bağlantı ya da yönlendirme
+Demir Kapı- not, kırmızı bağlantı ya da yönlendirme
+Bu kadar semt adını saymaya gerek var mı acaba metin içinde, çok gerekli bir bilgi mi? Not olarak verilebilir.
+ser mehterân-ı şehriyârîye- not, kırmızı bağlantı ya da yönlendirme
+Demirkapı bir ayrı bir bitişik yazılıyor, kontrol edebilir misin?
+Donanma-yı Hümâyûn böyle mi yazılıyor "-yı" doğru mu?
+Burada kalın yazılmış ifadeleri normal yaptım ve iç bağlantı ekledim.
+Saraybosna ve Bosna kaleleri - Kontrol edebilir misin bunlar hangi kaleler? Ben bağlantı vermedim sen bir baksan iyi olur bence.
+gedik tımarları- not, kırmızı bağlantı ya da yönlendirme
+müstahfızlar- not, kırmızı bağlantı ya da yönlendirme
+Mevâcip- not, kırmızı bağlantı ya da yönlendirme
+
+Mustafa Onur Bozkurter sayfasının silinmesi hakkında
+Merhabalar, kaynaklardan da görülebilecek şekilde referansı bulunmayan tek bir cümle bulunmamaktadır. Neden kaydırıldığını anlamadım. Referans gösterilmeyen bir bilgi var da o yüzden mi kaldırıldı?
+Merhaba, yardımınız için tekrar teşekkürler; önerdiğiniz düzeltmeyle taslağı sorunsuz ekleyebildim:
+, üniversitenin ilgili bölümü kayda değerlik yönergesi gerekliliklerini müstakilen karşılamadığından silindi. İyi çalışmalar.
+Merhaba, Kullanıcı:Yunusugur/Marmara Üniversitesi Tarih Bölümü taslağımı sildiğinizi ve bölümün kayda değerlik yönergesini müstakilen karşılamadığını belirttiğinizi gördüm. Açıklamanız için teşekkür ederim. Birkaç konuda görüşünüzü almak isterim:
+1) Sayfa ana alanda değil, kullanıcı alt sayfamda hazırlanan bir taslaktı. Sayfayı oluştururken çıkan uyarı da madde taslaklarının kullanıcı alt sayfasında hazırlanmasını öneriyordu. Taslak üzerinde çalışmaya devam edebilmem için sayfayı kullanıcı alanıma geri yükleyebilir misiniz?
+2) Türkçe Vikipedi'de İstanbul Üniversitesi Tarih Bölümü gibi benzer maddeler bulunuyor. Bir üniversite bölümünün ayrı madde olabilmesi için hangi ölçütleri karşılaması gerektiğini ve bu maddeyi kayda değer kılan unsurları öğrenirsem taslağı buna göre geliştirmek isterim.
+3) Bölümü konu alan bağımsız kaynaklar (akademik yayınlar, haberler) eklersem taslağın ana alana taşınması mümkün olur mu?
+Bölümün öğretim üyesi olduğumu ve bu bağı kullanıcı sayfamda belirttiğimi de eklemek isterim. Saygılarımla,
+
+40px|sol|alt=Dur ikonu Uygunsuz kukla kullanımı nedeniyle değişiklik yapmanız süresiz olarak engellenmiştir.
+
+40px|sol|alt=Dur ikonu irden çok hesabı kötüye kullandığınız için değişiklik yapmanız süresiz olarak engellenmiştir.
+
+Merhaba İmmortalance, yaptığım değişikliklerin hepsi belirtilen kaynaklarda geçiyor ve hepsini kontrol ediyorum. Hangi içeriğin kaynaklarda geçmediğini tespit edip yapay zeka ürünü olduğu kanısına vardınız?
+Öncelikle konu sadece kaynak değil daha oraya gelmeden bir çok kaynaklı bilgiyi silerek baştan tek kalemde sayfa oluşturmuşsunuz yapay zeka ile. Mevcut bilgi veya kaynaklar silinmemeli. Bu bile başlı başına bir sorun.
+Ayrıca kaynaklar da doğrulanabilir olmalı. Şimdi net hatırlamasam da bir kaç kaynağı sadece yazar ismi ve sayfa şeklinde vermiş. Bu şekilde kaynağı doğrulamak mümkün değil. Daha doğrulanabilir yapılarda olmalı. Kâbe maddesinde bahsettiklerimin hepsi var.
+Ayrıca sizeden bir ricam da bu şekildeki düzenlemelerinizi mümkünse kendiniz geri almanız olacak. Ciddi bir iş yükü oluşturmuş oluyor. :)
+Yapay zeka kullanımıyla ilgili aslında bir sorunumuz yok fakat yapay zekanın kullanım şekliyle ilgili ne kadar son yıllarda gelişse de ciddi eksiklikleri olması hasebiyle bu şekilde değişiklikler kabul edilebilir değiller.
+Silinen kaynaklar Vikipedi kaynakça yönergelerine uymayan kaynaklardı. Yine silinen içerikler ya uygun şekilde kaynaklandırılmamış ya da kaynaksız. Tabi ki bir bilgi sadece kaynaksız diye silinemez ancak ne madde ile ilgisi var ne de Tarafsız bir bakış açısına uygun şekilde yazılmış. Pek çok sorun barındıran içeriklerdi bunlar. Ayrıca düzenlediğim maddeler zaman içerisinde bazı kullanıcıların ki bunlar daha sonra kuklacılık veya Vikipedi politikalarının ısrarla ihlal edilmesinden dolayı kalıcı engellenmiş hesaplar. Ama maalesef bana gösterilen geri alma işlemi, Vikipedi kurallarını ihlal eden hesapların yaptığı değişikliklere uygulanmamış (hala iyi niyet varsayımımı korumaya çalışıyorum bu durumda). Verdiğim kaynaklar doğrulanabilirlik açısından nasıl uygun değil bilmek istiyorum açıkçası çünkü sayfasına kadar verdiğim kaynakları daha ne kadar belirtebilirim açıkçası bilmiyorum. Kaynaklarımın çoğu zaten internet arşivinde bulunuyor. Bunun yanı sıra konu olan maddelerdeki kaynakça kısmına bakarsaniz bırakın sayfa numarasını direk kitap adı yazılıp geçilmiş haber kaynaklarının sadece başlıkları var bağlantısı olmaması gibi pek çok geçersiz kaynaklardan oluşuyordu. İngilizce vikipediden çeviri yoluyla geçmiş kaynakçaları saymıyorum bile bunları ne maddeyi çeviren ne de maddeyi okuyan birinin kaynağa ulaştığını veya ulaşabileceğini düşünmüyorum. Bu arada isim ve sayfa numarasından kastınızı şuan doğru anladıysam zaten genel kaynaklar kısmında belitiliyordu o kısmı gormediniz sanırım. Yaptığım değişiklikler zaten geri alındı başka da yok belki fazlası bile geri alınmıştır incelemedim. Tek üzüldüğüm nokta 11 yıldır burada bulunmama rağmen (evet pek bir şey ifade etmeyebilir belki) tek bir durumdan devriyelik hakkımın alınması ve bunun dakikalar için yapılıp konunun hemen arşivlenmesidir. Oysa benimle iletişime geçilse zaten anlayışla karşılayacağım, bu güne kadar da hep böyle yaptım.
+@Refrenantem, böyle bir durumda hızlı aksiyon alınmadığı taktirde durum daha yıkıcı olabiliyor. Zaten bunu mesajla da tartışabileceğimizi belirtmiştim kapama kısmında. Şu anda da öyle yapıyoruz. Devriyelik yetkisini almak 5sn ise geri vermek de 5sn. :)
+Ben genel olarak bu sorunları gördüm ama konuyu biraz daha detaylıca elbette görüşelim. Eğer kaynaklar arşivlerden ulaşılabiliyorsa o arşivlerin linkini eklemek sorunu çözecektir. Şikayeti oluşturan @
+Yani bu durum tartışılacak, konuşulması gereken bir durum dahi değil bence. "Bilmiyordum, öğrenmiş oldum" demek bu kadar zor olmamalı. Yapay zekâ ile seri bir şekilde yazdırılmış silbaştan.
+Seri bir şekilde yapılan bir şey varsa o da yaptığım değişikliklerin @Nanahuatl tarafından geri alınması. Petra maddesinin tartışma sayfasında belirttiğim husus gerekçesinde sildiğim içeriği bile "yapay zeka" denilip geri alınmış. Oluşturduğum Kıyam maddesi TDV İslam Ansiklopedisi kaynak alınarak taslak seviyesinde yayınladım ama "İnsan kontrolü olmaksızın yapay zekâ (YZ) ile oluşturulan sayfa" denilerek silinmiş. Kontrol edilmemiş YZ içeriklerinde kaynaklarda bulunmayan ifadeler, yapay zekanın uydurduğu bilgiler olur. Nanahualt, anladığım kadarıyla bunların hiçbirini tespit etmeden şikayette bulunmuş görünüyor. Eğer kontrol dahi edilse yapay zekaya başvurmak politika ihlaliyse bunu anlayışla karşılarım, bilmiyordum diyememek gibi bir durumum yok.
+Bir şeyin farkında olmak lazım. Kimse, başka kullanıcının uygunsuz davranışlarını tek tek incelemek zorunda değil. O değişiklikleri yapanların sorumluluğu bu. "Ben seri hata yapacağım ama siz incelersiniz" yaklaşımı burada yoktur. Israrcı olmayın lütfen, ben daha fazla vakit ayırmak istemiyorum. , siz de bakın lütfen.
+dün oluşturduğum "Bilar" madde taslağı silinmiş, telif sorunu olmaması gerek, kaynaklar verilmişti?
+Dün oluşturduğum "Bilar" maddesine şimdilik sadece 1 paragraf yazmıştım, taslak olarak. Bugün maddenin silindiğini gördüm. Oysa maddede teliflik bir sorun olmamalı, referanslar verilmişti, hiçbir görsel kullanımı yok vs. Tam olarak ne oldu? Silen kişilerden biri "Immortalance" (Yunus Emre") kullanıcı adlı kişi. Kendisine eposta atmak istedim ama olmadı. Eposta atabilmem için oturumu açmam isteniyor oysa zaten açmış haldeyim.? Yardımcı olabilir misiniz?
+[Bu mesajı Gökhan Can'a yollamıştım, size doğrudan nasıl yazabileceğimin yolunu bulamamıştım.]
+Cemal Deniz – Silinen biyografi taslağının yeniden değerlendirilmesi talebi
+Cemal Deniz hakkında hazırladığım biyografi taslağının kayda değerlik gerekçesiyle silindiğini gördüm.
+Vikipedi’nin kurallarına ve kararınıza saygı duyuyorum. Ancak taslağın hangi açılardan yetersiz bulunduğunu daha ayrıntılı öğrenmek istiyorum.
+Kendisinin siyasi kariyeri, Gerger ilçesindeki faaliyetleri ve Gerger-Nissibi yol projesine ilişkin basında yayımlanmış haberler bulunmaktadır.
+Eksik kaynakları tamamlamak ve içeriği Vikipedi kriterlerine uygun şekilde düzenlemek istiyorum. Bu amaçla silinen taslağın kullanıcı çalışma alanıma geri getirilmesinin mümkün olup olmadığını sormak istiyorum.
+Kayda değerlik kriterlerini karşılamak için ne tür ek kaynaklar sunmam gerektiği konusunda yönlendirmenizi rica ederim.
+Merhaba, taslak ile ilgili eksiklik yok fakat VP:KD kreiterlerine uymamaktadır.
+Ermenistan (gemi) Merhaba maddesinde ki bilgileri niye sildiğinizi anlamıyorum maddeyi düzgünce çevirmiştim
+
+Maddeye yeni kaynaklar ekledim ve gerekli düzeltmeleri yaptım onaylayabilir misiniz?
+Merhaba @Nushirevan11, öncelikle umarım iyisinizdir. enwiki'deki mesaj kutuma şöyle bir mesaj bırakılmış. Sare Netanyahu maddesinde geçmişte bir taşıma gerçekleştirmişsiniz. Konuyla ilgili bir fikrim olamamakla birlikte eğer bu durumdan eminseniz, ki öyle olduğunuzu düşünüyorum, bu isteği göz ardı edeceğim. Teşekkürler.
+
+"Sezon listeleri" için uygun içerik olmadığı kanaatindeyim, ayrı birer alt madde olabilecek farklılıktalar.
+Bu durumda ana maddeye aktarılmaları gerekli. Bu sezon maddelerinin tek başlarına kayda değer bir yönleri yok. Ayrıca yorumuna katılmıyorum, pekala sezon listeleri olabilir, olması uygun değilse ana maddeye aktarılmalılar.@
+Sizin katılmama hakkınız olduğu gibi benim de katılmama hakkım var diye düşünüyorum :) Benim ikna çabam yok, görüşümü belirttim sadece.
+
+Samet bakır (mesaj • katkılar) ([ süzgeç günlüğü])
+Merhaba, "Chef's Table Mutfak Akademisi" adlı yeni bir madde oluşturmaya çalışırken "Beyaz liste ve devriye olmayanların büyük içerik girişinin önlenmesi" süzgecine takıldım. Madde, İstanbul Maslak'ta 2011'den beri faaliyet gösteren ve MEB'e bağlı özel bir aşçılık okulunu anlatıyor. Ekonomim, Fortune Turkey ve Time Out İstanbul gibi kaynaklarla desteklenmiş. Taslağı şu sayfada bulabilirsiniz: Kullanıcı:Samet bakır. Uygun görülürse ana ad alanına taşınması için yardımınızı rica ederim. Okulla bir bağlantım var/yok. Teşekkürler.
+Arguney (mesaj • katkılar) ([ süzgeç günlüğü])
+~2026-64955-68 (mesaj • katkılar) ([ süzgeç günlüğü])
+Merhaba, ben Özlem Kaymaz, ilgili maddenin konusuyum. Maddeyi doğrudan değiştirmeden, tartışma sayfasına kaynaklı bir biyografi güncellemesi önermek istedim. Kayıt sırasında “Beyaz liste ve devriye olmayanların büyük içerik girişinin önlenmesi” süzgeci gönderimi engelledi. Süzgeç kaydını inceleyip önerimi bağımsız editörlere nasıl iletebileceğimi belirtir misiniz? Teşekkür ederim.
+Behlulomer (mesaj • katkılar) ([ süzgeç günlüğü])
+Merhaba, üniversite projesi kapsamında Fransızca, İngilizce ve diğer 19 dilde bulunan Enrico Ferri (İtalyan kriminolog) maddesinin Türkçesini kaynaklı olarak hazırladım:
+~2026-65155-79 (mesaj • katkılar) ([ süzgeç günlüğü])
+Defalarca düzelttim doğum tarihim gün ay yıl hepsi yanlış kaç yıldır düzeltme yapıyorum olmuyor doğrusu 24 nişan 1979 bunun düzeltilmesini istiyorum
+
+'nın mesaj sayfasındaki değişikliğiniz üzerine yukarıda yer verdiğim açıklamalar dolayısıyla bu mesajımın süresiz engelleme öncesi son uyarı niteliğinde olduğunu bildiririm.
+@Dr. Coal @Kadı nin sayfasında cevapladigim üzere bu üzerinde calisilan uygulamanın amacı herhangi bir reklam çalışması olmayıp Eskişehir'e değer katan, ulaşımdan etkinliğe eczaneden bilgi kaynaklarına, bir kişinin hayatını kolaylaştırabilmek adına kullanabilecegi araç niteliginde olan bir sosyal şehir platform uygulamasidir.
+Ansiklopedi de yer alabilmesi için gerekli olan kayda değerlik hususunda açıklamada yer alan: doğrulanabilir bir maddeye sahip olabilmek için, konunun bağımsız, güvenilir kaynaklardaki yayınlar aracılığıyla araştırıldığında, kontrol edildiğinde ve değerlendirildiğinde bilgiye ulaşılabilecek kadar kayda değer olması durumunu ziyadesi ile karşılıyor olup kontrol ve teyit edilebilir. Konuyu ilgilerinize arz eder destekleriniz için teşekkür ederim.
+
+40px|sol|alt=|link=Şu sorun nedeniyle değişiklik yapmanız süresiz olarak engellendi: hesabınız, Vikipedi'nin amacına aykırı olarak reklam veya tanıtım için kullanıldı ve kullanıcı adınız; kullanıcı adı politikasına aykırı bir şekilde hesabın bir işletmeyi, başka bir kuruluşu, grubu veya bir web sitesini temsil ettiğini gösteriyor.
+İşletmenizi veya kuruluşunuzu tanıtmak dışında yararlı katkılar yapmayı planlıyorsanız, kullanıcı adınızı değiştirebilir ve engelinizi kaldırtabilirsiniz. Bunu yapmak için öncelikle kullanıcı adı politikasına uygun olarak seçeneğiniz kullanıcı adının başka birine ait olup olmadığını öğrenmek için bu listeye göz atın.
+Kabul edilebilir bir kullanıcı adı bulduğunuzda, metnini mesaj sayfasının altına ekleyin. Gerekçenizde şunları yapmalısınız:
+Engelin nedenini anladığınıza ve engellenmenize neden olan değişiklikleri tekrar etmeyeceğinize bizi ikna edin.
+Engeliniz kaldırılırsa yapmayı düşündüğünüz katkıları genel olarak açıklayın.
+İtirazlar: Engel itiraz rehberini okuduktan sonra hâlâ bir hata yapıldığını düşünüyorsanız mesaj sayfanızın altına ekleyerek engele itiraz edebilirsiniz.
+
+Madde oluşturamıyorum. Bari öneride bulunayım Kadı bey?
+Merhaba, açmış olduğum başlık Eskişehire değer katan ve söylemiş olduğum gibi halın ihtiyaçlarına cevap veren ücretsiz bir uygulamadır. Açılma nedeni reklam değil kullanıcıların bilgiye rahat erişebilmesi amaçlıdır. Bu sebeple silinmemesi gerektiğini düşünüyorum. Tekrar incelenmesi hususunda desteklerinizi rica ederim.
+Teatro Grottesco adlı kullanıcıdan soru (12.50, 13 Aralık 2026)
+Türkçe Vikipedi'nın Mantık/Sembolik Mantık alanında oldukça eksik(Categorical Proposition, Square of opposition, Disjunctive Syllogism) gibi önemli sayfaların Türkçe Çevirisi yok. Sylloigsm'in Türkçe versiyonu olan Tasım sayfası ise Büyük/Küçük Terim ile Büyük/Küçük öncülün birbirine karıştırılıp eş anlamlı gibi kullanılması gibi büyük hatalar içeriyor. Heasbımı bu alanda düzenlemeler ve eklemeler yapmak için açtım.
+Ege Üniversitesinde Felsefe okumaktayım, kendi notlarımı konu çerçevesi olarak kullanıp akademik kitaplar ve güvenilir başvuru kaynaklarıyla doğruyarak eklemeyi planlıyorum.
+Yeni bir kullanıcı olarak yeni bir madde eklerken veya mevcut bir maddede kapsamlı bir düzenleme yaparken dikkat etmem gerekenler konusunda önerilerinizi paylaşabilir misiniz? Teşekkürler.
+Merhaba, Vikipedi'deki maddeler politikalar ve yönergeler doğrultusunda kabul edilir, yeni bir madde oluşturmadan önce lütfen VP:Kayda değerlik politikamızı inceleyiniz. VP:Madde sihirbazı yardımı ile ya da yukarıdaki arama kutucuğuna oluşturmak istediğiniz maddenin adını yazıp aşağıdaki kırmızı bağlantıya tıkladıktan sonra maddenizi oluşturabilirsiniz. Madde içeriğinizin özgün araştırma olmamasına dikkat edin, ayrıca bir başka web sitesinden ya da kaynaktan doğrudan Vikipedi:Kopyala-yapıştır ile alınmadığından emin olunuz, bu durum Vikipedi'nin Vikipedi:Telif hakları politikasının ihlali olarak değerlendirilir ve maddeniz silinebilir.
+Aliaslanaslan adlı kullanıcıdan Vladimir Makarov hakkında soru (17.19, 13 Aralık 2026)
+Shampuan adlı kullanıcıdan soru (19.54, 13 Aralık 2026)
+size bir soru soracağım. Türkiye Asya ve Avrupa'da toprağı var. Onu Avrupa olarak mı kaydetmeliyim Asya olarak mı? Rahatsız ettiğim için özür dilerim. İyi günler.
+Merhaba @Shampuan, Türkiye kıtalararası bir ülkedir. Hem Asya'da hem de Avrupa'da diyebilirsiniz, bütünleyici bir şekilde ifade etmek isterseniz Avrasya'yı da kullanabilirsiniz.
+Kategorik Önerme G13 Hızlı silme talebi hakkında
+Kategorik önerme maddem "Genel 13: İnsan kontrolü olmaksızın yapay zekâ (YZ) ile oluşturulan sayfa gerekçesiyle sayfanın hızlı silinmesi talep ediliyor." kategorisine alınmış. Önceki Mesajımda da belirttiğim gibi Maddeyi kendi ders notlarımın düzenlenmesi ile yazdım. Formatlamada ve bazı İngilizce notların Türkçeye çevrilmesinde YZ kullanıyorum ama Tüm terimler, kaynaklar ve içerkler benim tarafımdam kontrol edildi ve kaynakçalar doğru. Okumayı kolaylaştırmak ve önemli gördüğüm şeyleri ekleyip çıakrmak için YZ ile formatladıktan sonra bir tur daha kendim de düzenlemeler yaptım.
+Maddede kullanılan tüm kaynaklar doğrudan doğrulanabilir akademik eserlerdir ve sayfa aralıkları bizzat kontrol edilmiştir:
+Necati Öner, Klasik Mantık (1991), s. 46–55 (AEIO tablosu s. 51-52)
+Doğan Özlem, Mantık (7. baskı, 2004), s. 152–158 (ör. "affirmo/nego" açıklaması s. 153)
+Teo Grünberg & Adnan Onart, TDK "Mantık Terimleri Sözlüğü" (1976), s. 86, 107–108, 132, 137
+Irving M. Copi, Carl Cohen & Kenneth McMahon, "Introduction to Logic" (14. baskı, 2014), s. 167–210 (ör. "affirmo/nego" s. 174, Tümdemgelin bağlantısı s. 168, Venn Diagramı ile Gösterilebilme s. 170, Dağıtılmışlık s.174-177)
+"Stanford Encyclopedia of Philosophy" ("Aristotle's Logic" ve "The Traditional Square of Opposition")
+Bu nedenle maddenin "insan kontrolü olmaksızın" üretilmiş G13 kapsamına girmediğini düşünüyorum. Üslup veya yapı açısından düzeltilmesi gereken yerler varsa belirtmenizi, gerekirse maddenin silinmek yerine deneme tahtama taşınmasını rica ederim.
+G13 hızlı silme işaretlemesine itiraz – Ali Rıza Efendi (Biga mebusu)
+Ali Rıza Efendi (Biga mebusu) maddesinin G13 gerekçesiyle hızlı silinmeye aday gösterilmesine itiraz ediyorum.
+
+50px|left|alt=|link= Oluşturduğunuz :Ahmet Kambur (judo) sayfası hızlı silme kriterlerinden "Genel 13: İnsan kontrolü olmaksızın yapay zekâ (YZ) ile oluşturulan sayfa gerekçesiyle sayfanın hızlı silinmesi talep ediliyor." kriteriyle silinmesi için işaretlendi. Lütfen ilgili politika ve yönergeleri okumadan sayfayı tekrardan oluşturmayınız. Eğer bir hata yaptığımı düşünüyorsanız ya da herhangi bir sorunuz varsa
+Merhaba Kadı, uyarınız için teşekkür ederim. Maddeyi Anadolu Ajansı, Türk Japon Vakfı ve Türkiye Judo Federasyonu kaynaklarından kendim derledim; yalnızca Vikipedi şablon sözdizimi ve bilgi kutusu biçimlendirmesinde teknik destek aldım. Kaynaklarda birebir yer almayan ifadeleri ve yoruma açık cümleleri çıkararak metni tamamen kaynaklara sadık kalacak şekilde düzenledim. İnceleyip değerlendirebilirseniz çok sevinirim.
+25px|alt=Information icon Merhaba, Razisko. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+40px|sol|alt=Dur ikonu Uyarıya rağmen sürdürülen VP:ÇÇTEKAMAÇ kapsamındaki değişiklikler nedeniyle değişiklik yapmanız süresiz olarak engellenmiştir.
+
+Müsteşar Arapça kökenli bir kelime olup genel anlam dışında bakan yardımcısı yada büyükelçi yardımcısı olarak tanımlanmaktadır. 2018 yılında ise müsteşarlık makamı kaldırılıp yerine Bakan yardımcısı kadrosu getirilmiştir. Şimdi bu maddede müsteşarın ülkelerdeki durumu diye başlık var. Ama müsteşarlık çok spesifik bir tanım olduğu için bunu başka ülkelerle değerlendirmek pek doğru olmaz. Çünkü geçmişe baktığımızda vezirlik de bir nevi müsteşarlık olarak düşünülebilir. Kapsamı çok geniş olabileceğinden maddede diğer ülkelerde ki müsteşarlık mevzusuna yer vermenin gerek olmadığı kanaatindeyim. Sebebi müsteşarın en genel anlamda yardımcı, akıl danışılan kişi anlamına gelmesi. Bakıldığında kurmay kelimesi de benzer bir kelime olabilir. Saygılarımla.
+
+25px|alt=Bilgi simgesi Merhaba, ben Dr. Coal. Yakın zamanda yaptığınız bir değişiklik ; büyük dil modeli ("Yapay zekâ sohbet botu" veya bu teknolojiyi kullanan başka bir uygulama) kullanılarak oluşturulmuş gibi görünüyor. Bu uygulamalar tarafından üretilen metinler ansiklopedi için uygun olmayabilir, ve çıktılar dikkatle kontrol edilmelidir. Değişikliğinizi geri aldım. Düzenleme yapmak istiyorsanız, lütfen
+Yapay zeka ile seri ve kontrolsüz biçimde içerik oluşturmayı sürdürürseniz, daha fazla uyarılmadan engellenebilirsiniz. Bilginize,
+40px|sol|alt=Saatli dur ikonu Uyarıya rağmen yapay zeka ile seri ve kontrolsüz biçimde içerik oluşturmayı sürdürmeniz nedeniyle değişiklik yapmanız 24 saat süreyle engellenmiştir. Engelin süresi bittiğinde yararlı katkılarda bulunabilirsiniz.
+Merhaba Dr. Coal. Aslen Doğu Türkistanlı biri olarak, Vikipedi'de Türkçe'nin bu kadar az yer almasından utandim. Ben bir Doğu Türkistanlıyım ve tarihte yaşanan acıların, haksız yere hapsedilen ve katledilen insanların anısının Türkçe wikide yeterince yer almaması beni derin bir sorumluluk ve üzüntüyle katkıda bulunmaya itti. Doğu Türkistan'ın tarihi ve kültürel ifadeleriyle günümüz Türkçesi arasındaki farklar nedeniyle çeviri ve yazım sürecinde destek araçlarından yararlandım; ancak her satırı kontrol ederek ve anlam doğruluğunu gözeterek paylaştım. Yine de seri eklemeler yapmamam gerektiğini anladım. Bundan sonraki katkılarımı daha dikkatli, bağımsız ve güvenilir kaynaklara dayalı şekilde, önce deneme tahtasında hazırlayıp inceledikten sonra sürdüreceğim. Anlayışınız için teşekkür ederim.
+Kendin bir satır bile üretmeye acizken, başkalarının emek verip getirdiği içeriği düzeltmek yerine tek tuşla silmek nasıl bir art niyet, nasıl bir aşağılık ve kıskanç zihniyettir? Türkçe Vikipedi'nin bu kadar fakir, sığ ve çöplük gibi kalmasının tek sebebi senin gibi içi boş, egosu şişmiş, hiçbir boka yaramayan işgüzar bürokratlardır. Katkı sunmak isteyen insanları küstürüp kaçırmaktan başka bir vasfın yok. Al o kıytırık yetkini ve bomboş Vikipedi'ni başına çal. Böyle rezil ve düşmanca bir ortamda harcayacak tek saniyem bile yok, Kendilerini Osmanlı kralı sanan WIKI sultanları tarafından aşağılanan bu mehzun Türkçe wiki hesabımı bıraktim. Kendi çöplüğünüzde tepinmeye devam edin
+40px|sol|alt=Saatli dur ikonu iğer kullanıcılara karşı kişisel saldırılar yapmanız nedeniyle değişiklik yapmanız 24 saat süreyle engellenmiştir. Engelin süresi bittiğinde yararlı katkılarda bulunabilirsiniz. Ayrıca, mesaj sayfanızda değişiklik yapma olanağınız da iptal edildi.
+Engelinizin kaldırılması için geçerli nedenlerinizin olduğunu düşünüyorsanız, lütfen engel itiraz rehberini okuyun ve ardından sizi engelleyen hizmetliye Özel:EpostaGönder sayfasından veya Gönüllü İletişim Ekibine info-tr@wikimedia.org adresinden gerekçeleriniz ile birlikte e-posta atarak engelinize itiraz edin. &nbsp;
+
+İlgili sayfada talepte bulunmuşsunuz zaten. Beyaz liste haklarınızın daha önce tarafından kaldırılmış olması da dikkate alınarak katkı örüntünüzün incelenmesi gerektiğinden, talebinizi gören ve vakti, fırsatı olan bir hizmetli değerlendirecektir.
+Hello @Dr. Coal. An account you blocked,
+
+40px|alt=|link=Değişiklik yaptığınız bir sayfa (Aykut Şahin) Vikipedi:Silinmeye aday sayfalar/Aykut Şahin sayfasında silinmeye aday gösterildi. Bir fikir birliği oluşana dek tartışma sayfası açık kalacaktır. Tartışmaya herkesin katılımını bekliyoruz.
+Maddede düzenlemeler yapabilirsiniz, ancak sayfanın üst kısmındaki silinmeye adaylık etiketini çıkarmayın. Teşekkürler.
+
+Bildiğiniz üzere CHP 38. Olağan Kurultayı mutlak butlan kararıyla yok hükmünde sayıldı. Bu durumda 2027'deki olası kurultayın bilgilerini mevcut sayfada mı vermeliyiz, yoksa kurultayın arka planı, adaylar, siyasi süreç tamamen farklı olduğu için anlam ayrımı ile yeni sayfa mı oluşturmalıyız, mesela Cumhuriyet Halk Partisi 38. Olağan Kurultayı (2023) ve Cumhuriyet Halk Partisi 38. Olağan Kurultayı (2027) gibi.
+@Ataozzy merhaba. Vikipedi'deki maddelerin konularının resmiyette ne olup ne olmaması önemli değil. Bir konu kaynaklarda yeterince incelenmişse kayda değerdir. İşbu konu da incelenmiş. Kayda değer. Dolayısıyla başka kayda değer kurultay varsa onun maddesi ayrı oluşturulabilir. Madde adlarına gelirsek de parantez içinde "iptal edilen" denebilir sanki.
+
+dün oluşturduğum "Bilar" madde taslağı silinmiş, telif sorunu olmaması gerek, kaynaklar verilmişti
+Dün oluşturduğum "Bilar" maddesine şimdilik sadece 1 paragraf yazmıştım, taslak olarak. Bugün maddenin silindiğini gördüm. Oysa maddede teliflik bir sorun olmamalı, referanslar verilmişti, hiçbir görsel kullanımı yok vs. Tam olarak ne oldu? Silen kişilerden biri "Immortalance" (Yunus Emre") kullanıcı adlı kişi. Kendisine eposta atmak istedim ama olmadı. Eposta atabilmem için oturumu açmam isteniyor oysa zaten açmış haldeyim.?
+KelamYolcusu adlı kullanıcıdan soru (18.39, 12 Aralık 2026)
+Merhaba, bir çeviri yapmıştım yalnızca deneyimli kullanıcılar yayınlayabilir diyor.
+Ben deneme tahtasında yayınlamak istedim ama ona da izin vermedi
+TOPPRAK adlı kullanıcıdan Uluslararası Telekomünikasyon Birliği hakkında soru (15.38, 14 Aralık 2026)
+ETAERQ3DTWEE5S4YTW46H5; ÇOK SEVİYORUM İLE ÇOK SEVİYORUM ÇOK SEVİYORUM ÇOK SEVİYORUM İLE ÇOK SEVİYORUM
+Naibtorunu adlı kullanıcıdan soru (19.05, 14 Aralık 2026)
+Merhaba atalarımızdan Seyyid Ali Rıza Efendi için sayfasını hazırlardık fakat silindi ne yapmamız lazım kendisi 3. Meclisi mebusan da mebusluk yapmış ve daha öncesinde naiblik(kadılık) yapmıştır çeşitli yerlerde. Bunlara ilgili gerekli evrakları belgeleri araştırıp bulduk kurumlardan talep edip aldık elimizde var .
+
+Mehmetito adlı kullanıcıdan soru (17.04, 13 Aralık 2026)
+Not: Mehmetito kullanıcısının danışmanı [ Buzuldiyar] uzakta.
+Merhabalar. Spinosaurudae maddesinde bir değişiklik yaptım. Kontrol edip yorumlayabilir misiniz? Bana nelerin eksik olduğunu anlayabilir misiniz?
+Amine Aygistova taslağının ana alana taşınması
+Merhaba Kurmanbek, ben Fraktallaşma. Piyanist Amine Aygistova hakkında Kullanıcı:Fraktallaşma/Amine Aygistova adresinde bir taslak hazırladım. Ana alana kaydetmek istediğimde büyük içerik girişini önleyen filtreye takıldım.
+Konuyla bağlantım var: Aygistova'nın hazırladığı bir nota kitabının redaktörüyüm. Bunu taslağın tartışma sayfasında beyan ettim. Maddedeki fotoğraf Commons'a fotoğrafçının izniyle yüklendi; izin e-postası gönderilecek.
+Uygun görürseniz taslağı inceleyip ana alana taşıyabilir misiniz? Kayda değerlik ya da kaynaklarla ilgili düzeltmem gereken bir şey varsa memnuniyetle düzeltirim. Teşekkür ederim.
+
+İki kişinin burada öğrenim görmesinin kayda değerliğe bir etkisi olmamalı. Keza "başarı" da sübjektif bir kavram. Okulla ilgili kaynak yok ama burada öğrenim görüldü ya da kayda değer olmayan sportif başarı geldi diye kurum kayda değer olmamalı. , müsait olduğunuzda görüş belirtebilmeniz mümkün müdür?
+Henüz detaylı bir tarama için vaktim yok fakat senin bu bağlamdaki görüşüne katılıyorum . Gelgelelim, 'ı da anlıyorum zira atıfta bulunduğu yönerge bilgilendirme sayfasında yazana göre de karşılıyor olması beklenir. Gördüğüm haberlerdeki PR kokusu ve ansiklopedik bir içerik oluşturmadaki elverişsizliği gözeterek kayda değer olmadığı görüşüne daha yakın olsam da dediğim gibi tam bir tarama yapamadığımdan güçlü bir biçimde görüş belirtmekten imtina ediyorum şu aşamada.
+Yönergelere göre 2. ve 4. kısmı net olarak karşıladığına göre kalmasında bir sakınca yok. 2 kişi birden fazlaya tekamül ettiğinden dolayı da 2 olmasına bir şey diyemiyoruz fakat bu sınırın artırılması teklifi olursa desteklerim. Mevcut metin üzerinden ilerlememiz gerekiyor şu anda.
+
+Birtakım kaynaklar ekledim, dahası da var gözüküyor. Kayda değerliğin ispatı için yeterli oldukları kanaatindeyim.
+Görevine son verildi, şunu yaptı bunu yaptı haberlerinin doğrudan kayda değerliğe etkili olduğunu düşünmüyorum.
+
+Maddesini düzenledim ve doğrulanan kaynaklardan yeni bilgiler ekledim. Şu anda onay bekleyen 19 adet değişikliğim bulunmaktadır. Müsait olan bir devriye arkadaşımız sürüm kontrolü yaparak değişiklikleri inceleyebilirse çok sevinirim.
+
+Levent Alpöge’nin en zor matematik işlemlerini çözdüğünü açıkladığı gün, Wikipedia sayfasındaki Türk ibaresi aynı gün 10 defa silindi. Her ne kadar şikayet edilsede sahte bir objektiflikle O bir Amerikan vatandaşı deniyor. (...)
+İngilizce Vikipedi'de sıradan bir gün... Maddenin İngilizcesinde dönen eşi benzeri görülmemiş ve bana göre son derece anlamsız olan tartışmada Türk ibaresinin de geçirilmesi için yılmadan - resmen - mücadele eden @
+
+Parıltı Görmeyen Çocuklara Destek Derneği
+Parıltı Görmeyen Çocuklara Destek Derneği, görmeyen, az gören ve görme yetersizliğine eşlik eden başka engelleri bulunan çocukların eğitim, gelişim ve toplumsal yaşama katılım süreçlerini desteklemek amacıyla 2003 yılında İstanbul'da kurulmuş bir sivil toplum kuruluşudur.
+Dernek, çocukların doğumlarından eğitim hayatlarının tamamlanmasına kadar geçen süreçte nitelikli eğitime erişimini, gören akranlarıyla birlikte eğitim almalarını ve bağımsız yaşam becerileri geliştirmelerini desteklemektedir. Çalışmalarını çocukların yanı sıra aileleri, eğitimcileri ve ilgili kurumları da kapsayan bütüncül bir yaklaşımla yürütmektedir.
+Parıltı Görmeyen Çocuklara Destek Derneği, 26 Şubat 2003 tarihinde İstanbul'da, görmeyen, az gören ve birden fazla engeli bulunan çocukların aileleri tarafından, Psikolog Dr. Ayşe Hale Bacakoğlu'nun öncülüğünde kurulmuştur. Derneğin kuruluşunda sekiz aile kurucu üye olarak yer almıştır.
+Derneğin kuruluş sürecinde, görme yetersizliği bulunan çocukların erken çocukluk döneminden itibaren eğitim ve gelişim desteğine erişiminde yaşanan güçlükler belirleyici olmuştur. Ailelerin çocuklarının gelişimlerini desteklemek, özel eğitim olanaklarından yararlanabilmek, yasal hakları konusunda bilgi edinmek ve benzer deneyimler yaşayan ailelerle dayanışma kurmak amacıyla bir araya gelmesi kuruluşun temelini oluşturmuştur.
+Derneğin ilk dönem çalışmalarında görmeyen ve az gören çocukların erken eğitimine, ailelerin bilgilendirilmesine ve çocukların gelişimsel ihtiyaçlarına uygun eğitim yaklaşımlarının yaygınlaştırılmasına odaklanılmıştır.
+10 Kasım 2003 tarihinde Apaçık Radyo'da yayımlanan bir söyleşide, dernek temsilcileri kuruluş gerekçelerini, erken eğitim ihtiyacını ve ailelerin bir araya gelerek oluşturduğu dayanışma modelini kamuoyuyla paylaşmıştır.
+Derneğin temel faaliyet alanlarından biri görmeyen ve az gören çocukların erken çocukluk döneminden başlayarak eğitim hayatları boyunca desteklenmesidir.
+Bu kapsamda erken eğitim, okul öncesi eğitim, kaynaştırma yoluyla eğitim, özel eğitim ve destekleyici eğitim uygulamalarına yönelik çalışmalar yürütülmektedir. Çocukların bireysel gelişim özellikleri ve ihtiyaçları doğrultusunda eğitim desteğine erişmeleri ve akranlarıyla eşit koşullarda eğitim alabilmeleri derneğin çalışmalarının temel yaklaşımını oluşturmaktadır.
+Derneğin eğitim alanındaki faaliyetleri şu başlıklarda toplanmaktadır:
+Erken çocukluk ve okul öncesi dönem eğitim desteği
+Görmeyen ve az gören çocuklara yönelik özel eğitim
+Kaynaştırma ve kapsayıcı eğitim uygulamalarının desteklenmesi
+Braille alfabesiyle okuma ve yazma eğitimi
+Matematik, bilişsel, sosyal ve psikomotor becerilerin geliştirilmesi
+Günlük yaşam ve bağımsız hareket becerilerinin desteklenmesi
+Yardımcı teknolojilerin eğitim süreçlerinde kullanımının yaygınlaştırılması
+Özel Kabartma Düşler Eğitim ve Rehabilitasyon Merkezi
+Dernek, 2008 yılında Özel Kabartma Düşler Eğitim ve Rehabilitasyon Merkezi'ni hayata geçirerek eğitim çalışmalarını kurumsal bir eğitim hizmeti yapısıyla genişletmiştir.
+Merkez, görme yetersizliği bulunan çocuklara yönelik eğitim ve rehabilitasyon hizmetlerinin yürütüldüğü yapılardan biridir. Çocukların bireysel ihtiyaçlarına göre eğitim desteği almaları, akademik ve günlük yaşam becerilerini geliştirmeleri hedeflenmektedir.
+Parıltı'nın faaliyetlerinde aileler önemli bir yere sahiptir. Dernek, görme yetersizliği bulunan bir çocuğun gelişiminde ailelerin bilgiye, rehberliğe ve dayanışmaya erişiminin öneminden hareketle ailelere yönelik destek çalışmaları yürütmektedir.
+Bu çalışmalar kapsamında çocukların gelişim dönemleri, eğitim süreçleri, kaynaştırma uygulamaları, görmeyen ve az gören bireylerin hakları ve günlük yaşam becerileri gibi konularda bilgilendirme faaliyetleri gerçekleştirilmektedir.
+Benzer deneyimlere sahip ailelerin bir araya geldiği paylaşım grupları, uzman görüşmeleri ve rehberlik çalışmaları da derneğin aile destek yaklaşımının parçalarıdır.
+Parıltı Görmeyen Çocuklara Destek Derneği, yıllar içerisinde eğitim, teknolojiye erişim, toplumsal farkındalık ve bağımsız yaşam alanlarında çeşitli projeler geliştirmiştir.
+Derneğin internet sitesinde yer alan proje kayıtlarında öne çıkan çalışmalar arasında şunlar bulunmaktadır:
+49 Engelsiz Tarif Projesi (2017–2018): Görme engelli bireylerin yemek hazırlama süreçlerine ve mutfak becerilerine yönelik çalışmalardan biridir.
+Parıltı Çantaları Projesi (2019): Derneğin çocuklara ve eğitim süreçlerine yönelik çalışmalarından biridir.
+Farkındalık Ajandası (2021–): Görme engellilik konusunda toplumsal farkındalık oluşturmayı amaçlayan çalışmalardan biridir.
+Beylikdüzü Rotary Global Grant Orbit Projesi (2021–2023): Görme engelli öğrencilerin teknolojiye erişimini destekleyen projeler arasında yer almaktadır.
+Teknolojiye Dokunuyorum Dünyaya Erişiyorum (2022–): Görme engelli ortaokul, lise ve üniversite öğrencilerinin bilgisayar ve yardımcı teknolojilere erişimini, bu araçları etkin kullanabilmeleri için eğitim almalarını ve psikolojik destek hizmetlerinden yararlanmalarını hedefleyen projedir. Proje kapsamında bilgisayar, yazılım ve Orbit Reader gibi yardımcı teknoloji araçlarıyla destek sağlanmıştır.
+Dernek ayrıca kurumlarla iş birlikleri geliştirerek eğitim, erişilebilirlik, teknoloji kullanımı ve görme engellilik konusunda farkındalık çalışmalarını sürdürmektedir.
+Erişilebilirlik ve toplumsal farkındalık
+Parıltı'nın faaliyetleri yalnızca doğrudan eğitim hizmetleriyle sınırlı değildir. Dernek, görme engelli çocukların ve gençlerin eğitim kurumlarında, sosyal yaşamda ve farklı toplumsal alanlarda eşit koşullarda yer alabilmelerini desteklemeye yönelik çalışmalar da yürütmektedir.
+Bu doğrultuda kamu kurumları, özel sektör kuruluşları, eğitim kurumları ve sivil toplum kuruluşlarıyla iş birlikleri geliştirilmektedir. Görme engelli bireylerle doğru iletişim, erişilebilirlik ve kapsayıcı yaklaşım konularında farkındalık faaliyetleri gerçekleştirilmektedir.
+Apaçık Radyo – Parıltıyı Görenler, 10 Kasım 2003
+Parıltı Görmeyen Çocuklara Destek Derneği – Kurumsal Hikâyemiz
+Parıltı Görmeyen Çocuklara Destek Derneği – Amacımız
+Parıltı Görmeyen Çocuklara Destek Derneği – Faaliyet Raporları
+Parıltı Görmeyen Çocuklara Destek Derneği – Projeler
+Açık Açık – Parıltı Görmeyen Çocuklara Destek Derneği
+Dış bağlantı: Parıltı Görmeyen Çocuklara Destek Derneği resmî internet sitesi
+
+Selamlar tekrar. Burayı mesajlaşma uygulaması formatında kullanmaya devam ediyorum izninle.
+Bir kaç kısımda seri madde açmam gereken durumlar oluyor ama bunları tek tek yazmak bana yapabileceğim şeyler arasında oldukça zaman kaybettirici/verimsiz gelmekte. Onun yerine yapılabilecek çok daha fazla şey bulabilirim kendime.
+Bu sebeple bunları en seri şekilde oluşturma yöntemi ne olabilir? :)
+Selam . Bunu benden daha iyi biliyorsun:) Seri maddeden kastın benzer maddelerse dağları çok kısa sürede açtığını düşünüyorum, daha hızlısı herhalde daha hızlı bir bot olur, awb olur, benzeri olur. Ben biraz klasik takılıyorum ama bana da öğretebilirsen:) bende aşka şeylere de vakit ayırabilirim belki.
+Awb ile hızlıca açılıyor ama ona da itiraz geldi geçenlerde dolayısıyla pas geçiyorum awb kısmını. Klasik şekilde açmak da çok fazla bilgiyle pek de mümkün değil. Kaynak kodunu önden hazırla, sayfayı aç, tıkla vs. olacak gibi değil. Bir arayüz aracı yazmak lazım fakat AWB'den teknik olarak farkı olmuyor. Dolayısıyla o da aynı itiraza muhattap ve biraz bir şeyleri aşmaya çalışmak oluyor. Dolayısıyla şu anda kendimi frenlenmiş hissediyorum. Tek düze kalıpla tarayıcıda onlarca sekme açıp içini doldurmak ziyadesiyle kolay oluyor. Zaten viki kendi içinde pagename gibi değişkenleri otomatikleştiren fonksiyonlar barındırmakta.
+Bilgi çoğalınca veya adlandırma, şablonlama vs. farklılaşınca yavaşlıyor evet, Fransa'dan Meksika'ya döndüğümde yine çok yavaş ilerleyecek, kontrol edilecek daha çok parametre oluyor. Bot konusunda biliyorsun görüşlerimi, karşı değilim. Acaba daha az sayıyla mı başvurulsaydı, sayı biraz ürküttü galiba. Ben de araştırmaya çalışayım, frenlenme hissini daha önce yaşamadım değil, aşağı yukarı anlayabiliyorum. Bakalım, aklıma bir şey gelirse ve/veya öğrenirsem yazarım.
+, bu kurbağalar:) yeni mi, eski usul mü?
+İyi bakalım:) BU intervikiyi sonradan toplu halletme konusunda yardım isteyebilirim. İnaktif sayılırım şimdi, onu hızlandırmam lazım, kapını çalacağım ileride.
+CatCheck versiyon 2 ile çözdüm onu ben :) Ama birebir tutması lazım vikiverideki isimle.
+mw.loader.load('/w/index.php?title=Kullanıcı:İmmortalance/js/CatCheck2.js&action=raw&ctype=text/javascript');
+Commons'taki catcheck kodunu bununla değiştirebilirsin. Biraz karışık ama anasayfada vikvieri kısmı
+
+Vikipedi:Huggle aracı etkin değil, güncel değil, herhangi bir zaman kullanıldı mı bilmiyorum. Bir sürü kullanılmayan şablon var, bakın sayfalarını anlamsız yere de işgal ediyorlar. K:Doğu, bu aracı ne yapalım? Silelim mi sayfalarını kafa karıştırmaması açısından? Başka düşüncesi olan?
+@Nanahuatl Bu araç aslında kullanışlı olsa da uyarlanması konusunda sanırım sıkıntılı. Bir süre kullandım fakat çok da fazla verim alamadım. Bazı çalışmayan, aksayan fonksiyonları da var. Mantık olarak son değişiklik devriyeliğinde oldukça verimli bir araç fakat bizde onu kullanmak isteyecek devriye sayısı oldukça az.
+
+. Dayanılan "...bakan olduğunu da sanmıyorum", "...tek bir kişi olduğunu sanmıyorum" tarzı ana argümanın ikna edici olduğunu düşünmüyorum. Vakit kaybettirdiğini düşündürecek bir sebep de görmüyorum, ki zaten atıl ve ıssız olduğundan bahsediliyor yani aslında kimsenin pek vakit geçirmediği yerler. Şahsen ,belki de biraz marjinal bir oğlan olarak, acaba "Az önemli başlangıç seviyesindeki falanca konu" maddeleri nelerdir diye gerçekten defaaten baktım, "acaba hangi konu ne kadar çalışılmış", "ansiklopedinin eksikleri nelerdir" ve "genel olarak hangi maddeler nasıldır, vaziyet nedir" diye sorguladım ve kurcaladım ki bu bakımdan en azından kendimde halen fonksiyonel olduğunu iddia edebilirim. Bir kollektif çalışma olan bu projede bir maddelerin kalite bakımından derecelendirildiği bir yerin varlığının önemli ve faydalı olduğuna da inandığımı söylemeliyim. Ve B sınıfı, C sınıfı gibi derecelendirme ve kategorilendirmeler belki alışmamış gözler için başta anlaşılmaz olsa da en azından benim 10 yaşındaki halimdeyken dahi tabloya bakarak anlayıp kavrayabildiğim basitlikteydi. Ama ismini güncelleyebiliriz belki de...
+Günümüzde aşağı yukarı tamamen botlarla eklenen, yani pek de vakit kaybı yaratmayan, ve renkli şablon ve kutucukları ile tıklama isteğini tetikleyen, yani okuyucaların maddeleri keşfetmesine yardımcı olan(en azından genç okuyucular için), ve hatta nostalji de yaşatan bu kategori ve kategorilendirmelerin korunması gerektiğine inanıyorum diyim, bir kontr argüman olarak da.
+Teklif olarak hiçbir vikiprojenin kaldırılmamasını ve artık fonksiyonel olmayan sayfalara Tarihsel şablonunun eklenmesini öneriyorum.
+Çeşme başında çok fazla aksiyon yok bugünlerde, o yüzden konuyu olabildiğince özet hâlde aktaracağım.
+Mayıs - Temmuz 2025 arasında gerçekleşen bir tartışmada, özgür lisansla serbest bırakılmış "Türk Söylence Sözlüğü" adlı çalışmanın kişisel promosyon ve özgün araştırma ürünü olduğu gerekçesiyle kaynak olarak maddelerden çıkarılması ve bir maddedenin metni tamamen buradan geliyorsa o maddenin silinmesi öneriliyor ve karara bağlanıyor. Önerinin sahibi K:Kadı, bu doğrultuda maddelerde bir temizlik gerçekleştirip kaynak kullanımlarını siliyor.
+Dün K:Buzancar çok sayıda maddeye tek içerik kaynağı bu sözlük olduğu için telif hakkı ihlali gerekçesiyle hızlı sil şablonu yerleştiriyor, şu anda da bu kategori diğer maddelerle birlikte 200 sayfayı bulmuş durumda.
+Sonrasındaki mesajlaşmamız burada. Herhangi bir şeyi yanlış anlamadığım varsayımıyla, bu kitaptan alınma içeriği hâlen barındırmaktayız, içerik aslında özgür lisanslı, ama kaynak gösterimi artık gerçekleşmediği için lisansın koşulunu ihlâl eder konumdayız. Diğer yandan 1,5 yıl önceki tartışmadan çıkan karar da sanırım tam uygulanamamış ve silinmesi önerilen içerikler tam temizlenmemiş.
+Bu noktada telif hakkı ihlali nedenli bir temizlik bana pek makul görünmüyor, çünkü an itibarıyla gösterilmeyen kaynağı yerine koyarak bu sorunu gidermek teknik olarak daha basit ve hızlı olan çözüm, özgür içerik anlayışıyla da daha tutarlı olan yaklaşım. Ancak ilk tartışmadaki endişeler bu konudan elbette bağımsız. Bu noktada, kaynak gösteriminin düzeltildiği bir senaryonun yine de sorunlu olacağı düşüncesindeysek, taze bir topluluk kararını belki de SAS süreciyle almak daha sağlıklı olacaktır görüşündeyim. Hızlı silme ise bu noktada bana pek sağlıklı görünmüyor.
+@Buzancar, seri bir şekilde hızlı silmeye aday gösterdiğiniz bazı maddelerde ben bu yukarıda adı geçen kaynağı göremedim. Örneğin: İye. O serilikte de bence kaynaklardaki bilgilerle vikideki metni karşılaştırmış olma ihtimaliniz çok düşük. Ben de maddeleri kontrol etmedim, sadece katkı geçmişinize ve maddelere baktım üstünkörü. Bir açıklama yapabilirseniz sevinirim çünkü bu durumdan ötürü ben de silinmeye aday sayfalara gidilmesi taraftarıyım. Normalde bir karar almışız uygulayalım derdim ama kaynakları tam incelemeden seri hızlı sil şablonu koyduysanız o maddelerin incelenmesi veya şablonun kaldırılması gerekir.
+maddelerin tamamına hakim durumdayım. herhangi bir sorun olmadığından emin olabilirsiniz. o sayfaları ilk oluşturan kişi benim çünkü. tamamının geçmişine bakabilirsiniz. aldığınız karara uygun davranalım diyorum bu kez de itiraz ediliyor. o zaman kaynakçalar geri eklensin ama başka birisinin eserinden doğrudan alınmış cümleler kaynakçasız kullanılamaz. üstelik 6 aydan fazla bir süredir de tam olarak böyle olmuş. farketmesem öyle kalmaya da devam edecekmiş. tek tek kontrol edin, hepsinin doğrudan alıntı olduğunu göreceksiniz. özel olarak İye maddesi için öne sürdüğünüz şeyi birkaç madde için genelleyerek şöyle bir açıklama yapayım. sadece birkaç madde belki sonradan genişletilmeye müsait olduğu için değişiklikler yapılmış olabilir başka kullanıcılar tarafından (İye maddesi dahil) ama onlarda bile doğrudan alıntı oranı sayfanın yarısından fazla. tekrar belirtiyorum, o sayfaları oluşturan kişi benim. aksi olanlara zaten silme talebi eklemedim. ve dediğim gibi olduğunu kitapla karşılaştırma yaparsanız göreceksiniz. Bu konuda herhangi bir tereddütüm yok yani o kadar eminim. burada seri bir biçimde yaptığım söylenen şey çok daha seri bir biçimde daha önce yapılmış zaten, botlarla tüm kaynakçalar arasından çıkartılması sağlanmış. şu durumda o maddeleri kaynakçasız korumanız mümkün değil. kitabı açıp kontrol edin, söylediğimin doğru olduğunu göreceksiniz. Belki şöyle küçük bir esneklik payı bırakabiliriz İye maddesinde olduğu gibi itiraz ettiğiniz geniş hacimli birkaç madde varsa onları erteleyebiliriz. Onlara da doğrudan alıntılar içerdiği için kaynakçanın kesinlikle eklenmesi konusunda ısrarcı olurum. Bunu da belirteyim. Özetle bir şeyleri düzelteceğiz iddiasıyla alelacele çok yanlış bir iş yapılmış. Üstelik o yanlış yapılan işte yarım bırakılmış. Bulunabilecek en mantıklı yolu uygulamaya çalışıyorum.
+yukarıya yazmış olduğum diğer cevapla birlikte değerlendirilebilmesi için, kendi sayfamda başlayan konuşmada yaptığım açıklamayı buraya da aktarıyorum:
+yazarın eserindeki giriş sayfasında yazdığı koşul mutlaka kaynak belirtilmesidir. buna da hakkı olduğu muhakkak. köy çeşmesi sayfasında tartışma açtım ama daha önce pek çok sayfayı ve kitabı kaynakçalar arasından silen hiç kimseden yanıt gelmedi. öyle görülüyor ki, eseri açıp kontrol dahi edilmeden yapılmış bu işlemler. çünkü bu sayfalar eserden doğrudan alıntılarla oluşturulmuş durumda. kitap kontrol edilerek vikipedi sayfaları ile karşılaştırılsa idi bu durum hemen görülürdü. dolayısıyla kaynakçalar arasından çıkarınca birebir alınmış cümleler dayanaksız kalmış. bu da telif sorunu oluşturur. ayrıca ilk yazarı bilinen herhangi bir yerden birebir alınmış cümlelerde açık kaynak söz konusu olamaz, iyi-niyete aykırıdır; kaldı ki en önemlisi söylediğim üzere kitapta kaynak gösterme şartı açıkça yazılı. üstelik hem kaynağa güvenmiyoruz diyerek vikipediden tamamen kazımaya çalışmak ama o eserden alınan cümleleri de tutmak büyük bir çelişki olur. güvenilmiyorsa tamamen silinir. aksi bir durum hem mantıksızdır hem de etik değildir. zaten pek çok maddeyi silmişler. geri kalanları kurtarmaya çalışmak yerine, tamamını temizlemek daha mantıklı. atıf yapılmadan kullanım durumunu ben e-posta atarak yazara ilettim. muhtemelen kendisi de telif nedeniyle vikipediye atıfsız maddelerin kaldırılması için başvuruda bulunacaktır. bu tür sıkıntılarla daha fazla uğraşmaya gerek yok.
+artık iş işten geçmiş ama bilinsin diye söylüyorum. Kazan Üniversitesinde 14 profesörün denetiminden geçmiş bir çalışmada, Türk mitolojisinde sistematik tasnif problemine çözüm üreten 3 kişiden biri olarak kabul edilmiş durumda. yazarın kişisel internet sitesini bulup "hakkımda" sekmesinin en altındaki "international" bölümüne bakılırsa bu konudaki belgeler ekli olarak görünüyor. öne sürülen iddiaların yetersizliği açıkça anlaşılmakta. vikipedi atlama tahtası olarak kullanılıyormuş falan diye öne sürülen ilk e-kitap sürümü geride kalalı 15 yıl olmuş. onun üzerine kitap 5 kere güncellenmiş. ama artık bu tartışmalarla uğraşmaya gerek olmadığı kanaatindeyim. tüm meseleyi başa sıfırlamak daha doğru olacaktır. ileride Türk mitolojisini baştan ben kendim yeniden oluşturacağım burada.
+@Buzancar: sizin adınızı ben Türk Söylence Sözlüğü ile hatırlıyorum. Tartışmalara çok fazla katılım sağlamıyorsunuz ancak işbu konu açıldığında sizin isminizi görmekteyim. VP:ÇÇ kapsamında sormak isterim: Sözlüğün yazarıyla herhangi bir bağınız bulunuyor muydu?
+@Vito Genovese: Seslenme için teşekkür ederim. Ben ilgili sözlüğün güvenilir bir kaynak olduğunu düşünmüyorum. Nitekim, bu konuda alınmış bir topluluk kararımız da mevcut. Ben elimden geldiğince temizlik yapmaya çalıştım, gözümden kaçanlar olmuş olabilir. Bu itibarla sadece ilgili sözlüğe dayanan maddelerin silinmeli, varsa maddelerden kaynağa atıf yapılarak eklenmiş bölümler çıkartılmalı. Kesinlikle Vikipedi'de kullanılmaması gereken bir kaynak.
+seri olarak eklendiği zamanlardan beri bu içeriğin vikipedi'de bulunmaması gerektiğini düşündüm ve söyledim. gelinen durumda ise
+İyi günler. Burada kapsamlı açıklama ve çözüm önerisi diye bir şey imkanı yok şu aşamada. Çok basit iki seçenek var. 200 kadar maddeyi hızlı silinsin diye etiketledim doğru buluyor musunuz? Aksi takdirde maddeler telifli duruma düşüyor kaynakçanın geri eklenmesi gerekiyor. saygılarımla.
+kaynakçanın geri eklenmesini aba altından göstermenizi anlıyorum. :) bu linki daha çok geçmişi bilmeyen arkadaşlara bilgi olsun diye ekledim. şunları da aynı kapsamda buraya bırakayım da içerik eksiltmeyelim benzeri yorumlarla yorulmayalım artık. Vikipedi:Silinmeye aday sayfalar/Türk Söylence Sözlüğü, Vikipedi:Silinmeye aday sayfalar/Bükrek ve Sangal..
+konuşma tarzınızda o günlerden bu yana hiçbir değişiklik olmadığını göstermek içindi galiba. aba altından sopa falan gösterdiğim yok. maddeleri silinsin diye etiketleyen benim. tam olarak bunu söylüyorum: "içerik eksiltmeyelim benzeri yorumlarla yorulmayalım artık." ilk defa hemfikiriz bu konuda galiba. Türk mitolojisindeki içerik zaten yangından mal kaçırır gibi yarıdan fazla eksiltilmiş. bu duruma dair geniş bir yelpazede pek çok yorum geliştirilebilir. ama sizin zannettiğinizin aksine bu içeriğin buradan kaldırılması "pek çok açıdan" olumlu sonuçlar ortaya çıkaracak. fakat bunların ötesinde vikipedinin kesin kuralı telif haklarına özen gösterilmesidir. şu aşamadan sonra geriye kalan tek seçenek, kalan içeriğin de silinmesidir bence.
+Şu noktada kanımca en sağlıklı adım, HS etiketiyle bekleyen bu maddeleri dolaşıp hepsini Kadı'nın temizliği öncesi, yani 1,5 yıl önceki sürüme geri getirmek. Bu ilk aşamada telif konusundaki sorunu çözecektir. Sonrasında bu maddeleri listeleyip sorunu her neyse, kayda değerlik, özgün araştırma veya başka bir nedenle toplu SAS veya SAS'lar açmak mantıklı olur diye düşünüyorum. İlk aşamada HS sürecindeki blokajın önüne geçmiş oluruz, sonrasında da özgün araştırma veya kayda değerlik temizliğini sakin kafayla gerçekleştirebiliriz. Çünkü maddelerin söz konusu kaynaktan gelen metinlerden temizlenmesi noktasında bile yine tekil incelemeye mecburuz.
+Atfı kaldırarak telif ihlaline düşmüş oluyoruz (metni tamamen silmediğimiz durumlar özelinde). Lisansta sorun yok, bizim kullanımımızda sorun var. Buzancar'ın iddiası da bu doğrultuda diye anlıyorum hatta?
+Aceleye gerek yok, şimdi kaynak gösterimlerini geri getirip alt sayfada öngördüğüm üzere yavaş yavaş temizleyebiliriz. Belki bir iş birliği projesi gibi planlanabilir. Yalnız bir noktayı netleştirmek lazım diye düşünüyorum. Karakurt’un kişisel sitesinde şu anda sözlüğün CC BY ND lisanslı olduğu yazılı. Bu bizim CC BY SA lisansımızdan daha kısıtlayıcı ve kabul edemeyeceğimiz bir lisans. Tartışma sayfalarında OTRS izninin CC BY SA olarak alındığı ifade edilmiş. İşlem yapmadan gönüllülerden biri geriye dönük olarak 2011 yılında verilen iznin açıkça ve spesifik olarak CC BY SA olduğunu kontrol edebilir mi lütfen? Yalnızca “Creative Commons lisansı” falan yazılmışsa bu yeterli değil.
+@Seksen iki yüz kırk beş: VRT üzerinden yaptığım sorgulama neticesinde hak sahibinin her türlü kullanıma ve eserinin CC-BY-SA lisansıyla lisanslanmasına onay verdiği tespit edilmiştir.
+İlgi: 2011111010017145, 2011111410003394, 2011111410003671, 2011111410003769 nolu VRT biletleri
+
+Lütfen ilk mesajdaki yer alan bağlantıları inceleyiniz. VP:ÇÇTEKAMAÇ kapsamındaki değişikliklerinizi sürdürürseniz, hesabınız, yeni bir uyarıda bulunulmaksızın süresiz engellenebilir.
+Madem tarafınızca engellendim Danışma masası inceleme masasında ki inceleme talebimi ve yüklediğim resim ile tüm bilgileri silmenizi istiyorum. Ben engellendiğimden yapamıyorum bu tarihten sonra tarafım hakkında hiç bir bilgi yada resmin vikipedi de yayınlanmasını istemiyorum ömrüm boyunca vikipedi ye tek bir harf bile yazıp katkıda bulunmayacağımdan emin olabilirsiniz.
+Madem tarafınızca engellendim Danışma masası inceleme masasında ki inceleme talebimi ve yüklediğim resim ile tüm bilgileri silmenizi istiyorum. Ben engellendiğimden yapamıyorum bu tarihten sonra tarafım hakkında hiç bir bilgi yada resmin vikipedi de yayınlanmasını istemiyorum ömrüm boyunca vikipedi ye tek bir harf bile yazıp katkıda bulunmayacağımdan emin olabilirsiniz
+.Madem tarafınızca engellendim Danışma masası inceleme masasında ki inceleme talebimi ve yüklediğim resim ile tüm bilgileri silmenizi istiyorum. Ben engellendiğimden yapamıyorum bu tarihten sonra tarafım hakkında hiç bir bilgi yada resmin vikipedi de yayınlanmasını istemiyorum ömrüm boyunca vikipedi ye tek bir harf bile yazıp katkıda bulunmayacağımdan emin olabilirsiniz
+
+Cemal Deniz – Silinen sayfanın geri getirilmesi talebi
+Cemal Deniz hakkında hazırladığım biyografi maddesinin kayda değerlik gerekçesiyle silinmesine ilişkin kararın yeniden değerlendirilmesini rica ediyorum.
+Cemal Deniz, 2020-2022 yılları arasında AK Parti Adıyaman Gerger İlçe Başkanlığı görevini yürütmüş, siyasi faaliyetleri ve ilçenin gelişimine yönelik çalışmaları çeşitli basın kuruluşlarının haberlerine konu olmuş bir siyasetçidir.
+Kendisi hakkında İhlas Haber Ajansı, Sabah, Gerger Postası, Haberler.com ve Adıyaman Güne Bakış Gazetesi gibi yayınlarda haberler bulunmaktadır. Özellikle Gerger-Nissibi yol projesine ilişkin faaliyetlerinin de değerlendirilmesini rica ediyorum.
+Vikipedi’nin tarafsızlık, doğrulanabilirlik ve kayda değerlik ilkelerine uygun hareket etmek istiyorum. Maddenin eksik görülen bölümlerini düzenlemeye ve gerekli ek kaynakları sunmaya hazırım.
+Mevcut kaynakların yeniden incelenerek silme kararının gözden geçirilmesini, uygun bulunması halinde maddenin geri yüklenmesini ve Cemal Deniz başlığıyla ana madde alanında yayımlanmasını rica ediyorum.
+İlginiz ve değerlendirmeniz için teşekkür ederim.
+
+Kemal Can Yurttaş – Türk mutfak şefi ve televizyon programcısı. Alancha İstanbul ve Fairmont Quasar İstanbul bünyesindeki Aila restoranlarında mutfak şefliği yapmıştır. Gault&Millau Türkiye 2024 En Genç Şef Ödülü sahibidir. Türk mutfağı, yerel ürünler ve sürdürülebilir gastronomi üzerine çalışmalar yürütmüştür. Önerilen biyografinin konusu benim. Kayda değerlik açısından bağımsız editörlerin değerlendirmesine sunuyorum. Kaynaklar: Gault&Millau Türkiye 2024, Dünya Gazetesi, İncili Gastronomi Rehberi, T24, Tivibu.
+
+Selamlar. Şunu duymuş muydun daha önce? :) .
+, bu kavramın tercümesi maalesef bizde yok ancak bizde olanlar eksik kalmış. Diyarbakır DİSKİ'nin Amed olması nasıl eklenmemiş şaşırdım. Biraz araştırsak Türkiye kısmı çok daha genişler. Ancak phonenix'in kitabını Türkler olarak biz yazdık. Hey yavrum hey... 1967'de başlayan Afyonspor macerasına bakarsanız 4. phoenix kulüp kuruldu 2013'te Afjet Afyonspor olarak bildiğimiz. Bir bakın 4 kulübün de sayfasına. Ötesi yok bence :))
+Evet evet, Afyon'u Uşak'ı falan var bayağı. Böyle bir konunun maddesinin olmasına şaşırdım @Sabri76 :) İtalya'da da var olduğunu biliyordum ama onlar devamı gibi faaliyet gösteriyormuş, reset atıyorlarmış gördüğüm kadarıyla. Dolayısıyla ayrı madde açmıyoruz. Neyse, bu maddeyi açalım mutlaka. Diğer dillerde de benzer ada sahip olmasına da ekstra şaşırdım, dilden dile de aktarılmış (ya da karşılık bulamadıklarından birebir almışlar). "Ardıl spor kulübü" desek? Şurası diyor mesela.
+
+, , düzeltmeler sonrası yeniden görüş bildirebilirseniz sevinirim. Adaylıklara ilgi gösterebilecek , , , sizler de görüş bildirebilirseniz sevinirim.
+Düzenlemeler için teşekkürler fakat ilk görüşümde belirttiğim üzere ilgili başlıklar hâlen liste havası veriyor. Ayrıca 2021 yılına ait nüfus verileri tabloda farklı demografi bölümünde farklı. Bu nedenle görüşümü koruyorum.
+Benim de görüşlerimde bir değişiklik gerektirecek kadar değişiklik yok.
+
+Selamlar. Şu değişikliklerinizde bilgi ve kaynak çıkardığınızı, kesme işaretini (') başka bir işaretle değiştirdiğnizi, var olan kategorileri kaldırıp olmayan kategorileri eklediğiniz görüyorum. Nedenini sorabilir miyim?
+
+25px|alt=Bilgilendirme simgesi Lütfen işleyişi aksatıcı değişikliklerinize son veriniz. Vikipedi'ye uygunsuz sayfalar eklemeye devam ederseniz değişiklik yapmanız engellenebilir. Uygun sayfaların nasıl oluşturulacağı konusunda yardıma ihtiyacınız varsa Madde Sihirbazı'na göz atınız.
+Merhaba Lidya Ve Kırkkavak, Vikipedi'ye hoş geldiniz ve katkılarınız için teşekkürler. Değişiklikleriniz birden fazla hesap kullanıyor olduğunuzu veya Vikipedi dışındaki kişilerle-örneğin gibi kullanıcılarla- koordine değişiklik yaptığınızı işaret etmektedir. Birden fazla hesapla ilgili politikamız genellikle buna izin vermez ve kötüye kullanımında kullanıcıların değişiklik yapması engellenebilir. Doğrudan veya başka bir kişinin yardımıyla birden fazla hesabı kullanıyorsanız, lütfen bu hesapları açıklayın. Teşekkürler.
+
+Türkiye Kürdü yazılması sizce de kulağa biraz anlamsız gelmiyor mu? O zaman diğer makalelerde de farklı ünlülere örnek verecek olursak 'Türkiye Gürcüsü' diyelim ya da 'Türkiye Lazı' veya 'Türkiye Arnavutu'.
+'Kürt sanatçı' yazmak yerine niye bu terimi kullanıyoruz?
+
+25px|alt=Information icon Merhaba, Bertan02. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+Ayrıca; reklam, tanıtım veya benzeri çalışmaların Vikipedi'de yapılmasına izin verilmemektedir. Lütfen inceleyiniz: VP:ÇÇTEKAMAÇ—
+
+Vikipedi, insanlığın tüm bilgi birikimini tarafsız, özgür ve doğrulanabilir bir biçimde sunmayı amaçlayan bir ansiklopedidir. Projenin temel esaslarını 5 temel taş ve Vikipedi ne değildir? sayfasından öğrenebilirsin. Politika özetlerini okuman da yararlı olacaktır.
+İlk maddeni hemen yazabilirsin! Hata yapmaktan korkma ve cesur ol!
+Vikipedi'de metin biçimlendirme kurallarını hızla öğrenerek deneme tahtanda deneyebilirsin. Biçem El Kitabı ise maddelerin yapısına ilişkin kapsamlı bilgiler verir.
+Vikipedi'de yapacak çok iş var! Bunların listesini Topluluk Portali sayfamızda bulabilirsin.
+Vikipedi'nin lisans politikası uyarınca, bazı istisnalar dışında Vikipedi'ye kendi yazmadığın bir metni eklememen, her şeyi kendi ifadelerinle yazman gerekir. Aynı şekilde lisans durumunu bilmediğin resim ve ortam dosyalarını Vikipedi'ye yüklememen gerekir.
+Tüm soruların için Yardım ve Sıkça Sorulan Sorular sayfaları seni bekliyor. Burada yanıtlanmayan bir sorun varsa Danışma Masası sayfasına başvurabilirsin.
+Kendinle ilgili bilgiler vermek istersen kullanıcı sayfana Babil kutuları koyabilirsin.
+18 yaşının altındaysan mutlaka çocuk koruma politikasını okumalısın.
+Diğer kullanıcıların "Mesaj" sayfalarına yazarak onlarla iletişime geçebilirsin. Yazdıklarının sonuna ~~~~ koyarak imza atman gerekir. Ayrıca lütfen diğer kullanıcılarla iletişimde nezaketi elden bırakmaman ve kişiye değil içeriğe odaklanman gerektiğini unutma!
+50px|left|alt=|link= Oluşturduğunuz :Kategorik Önerme sayfası hızlı silme kriterlerinden "Genel 13: İnsan kontrolü olmaksızın yapay zekâ (YZ) ile oluşturulan sayfa gerekçesiyle sayfanın hızlı silinmesi talep ediliyor." kriteriyle silinmesi için işaretlendi. Lütfen ilgili politika ve yönergeleri okumadan sayfayı tekrardan oluşturmayınız. Eğer bir hata yaptığımı düşünüyorsanız ya da herhangi bir sorunuz varsa
+
+[https://tr.wikipedia.org/wiki/%C3%96zel:Katk%C4%B1lar/~2026-64585-19] Ben kukla hesap olabilirim zararlı bir değişiklik yapmadım buralardaki paylaşımlarda o zaman benim yaptığım değişikliklere şablon koyan İP üzerinden değişilik yapan kişide aynı muameleyi görsün sayın yetkili lütfen o zaman en üstte yazdığım gibi sizden son ricam budur mademki yararlıda olsa değişiklikler yada eklenen maddeler silinecekse Kostantin hesabındaki en baştan en sona tüm katkılarımıda silin efendim rica ediyorum başka diyeceğim birşey yok saygılar sunarım sayın Vito Genovese kimseyle kişisel sorunum yok bir yorum yuzunden müebbet engeli yedim başka birisi yorum yaptığında kendisine 6 ay süre veriliyor sistemsel bir sorundan oraya İP düştüyse yorumu yapan kısmına bunda benim hatam yoktu yorum kaba olabilir özür diledim zaten silinmeye aday sayfalarla ilgilenmiyorum çoğu madde oylanıp siliniyor buradaki asıl mevzu engel süresidir ve silinen maddelerdir Truvalı Trutos hesabından girilen yada İP üzerinden sadece madde eklendi kimseye sövülmedi tamam Silinmeye Aday Sayfalarda Winston22 adlı şahısa biraz kaba olabilir mesaj ama süre hakkaniyetsiz bunu dikkate almanızı rica ediyorum ayrıca Truvalı Trutos hesabindaki silinen maddeler kaydadeğerlik taşıyordu geri getirilmesini rica ediyorum hiç birisi olmuyorsa Kostantin hesabındaki tüm katkilarımıda en baştan en sona silinmesini rica ediyorum hepsi bu saygıyla efendim
+Her engellendiğinde yapmaman gerektiğini çok iyi bildiğin aynı yola başvuruyorsun ve aynı konuşmayı gerçekleştiriyoruz. İşe yaramadığını ve engellenmene neden olacağını bildiğin şeyi defalarca deneyip farklı sonuç almaya çalışmanı nasıl değerlendireyim bilemiyorum artık. ve 'un takdirine kalmış değerlendirme.
+Kimseyle şahsi bir durumum yok efendim burası için çalışmaya devam etmek isterim efendim burası benim tek hayat kaynağım onuda benden almayın engel verileceksede makul bir süre olsun o sürede hiç birşey yapmam efendim dönüştede kimseyle sıkıntı yaşamam efendim şu anki durumu yukarıda izah ettim durum bundan ibaret kayıplarım oldu o esnada moralim iyi değildi normalde oraya birşey yazmıyordu o esnada denk geldi kimseyle uğraşmıyorum bilginin buraya ulaşması için verilen çabalara destek sağlamaya devam etmek isterim lütfen beni ipe göndermeyin belli bir uzak durma cezası verin müebbet vermeyin çok rica ediyorum hepsi anlattığım gibi yanlışım olan geçmişte kötü olaylar yaşadığım kullanıcılardan hepsinden özür dilerim tekrar saygılar herkese
+Seslenme bildirimin bana gelmemiş. Az önce güçlü, hazır, cesur anlayışıyla yürüttüğüm; kuklacılıkla kararlı, tavizsiz, müzakeresiz mücadele operasyonu sırasında tesadüfen gördüm. Senin de söylediğin gibi yıllardır aynı tablo: Kullanıcının kendi hesabıyla pırıl pırıl değişiklik yapabiliyorken geçici hesaplarla suistimale tevessül ettiği açık. Bunca yılın ardından artık konuşmaya, anlatmaya, açıklamaya çalışmanın bir anlamı olmadığı da tartışmasız.
+Politikamız belli: Kukla kullanımı yasak. "Kukla kullanımı yasak ama aslında katkılarına bakılırsa arada bir başka hesaplardan girip bir şeyler yapabilir..." gibi bir açık kapı da yok, zira o zaman kukla kullanımı yasak olmaz. Yani "Ben kuklacılık yapacağım ama siz oluşturduğum her hesabı katkılarına göre değerlendireceksiniz!" dayatmasını kabul etmedim, etmiyorum, etmeyeceğim. Kullanıcının da buraya her gelişinde, hiç gelmemiş kılınmasını savunuyorum. "Bunu siliyorsanız şunu da silin, onu yapıyorsanız bunu da yapın." ve sair dayatmalarının benim nezdimde hiçbir anlamı, önemi, değeri veya etkisi yok.
+Kullanıcı, benim her fark edişimde aynı duvara toslayacak. Beğenmezse, zaten yapması gerekeni yapıp başka uğraşlar, başka mecralar arayabilir kendisine. Bugün itibariyle uygulattığı geniş aralık engellemelerinden etkilenenlerin sebebi de ben değilim artık, kendisi. Şimdi long-term abuse açıklamasıyla kilitlenmesi gerekirken bunları da koşarak gidip meta'ya anlatsın.
+Bana da bildirim gelmemiş. İlgili kullanıcı iyi niyeti kaçıncı defa suistimal etti. Yapacak bir şey yok, görüldüğü yerde geniş IP aralık engelleri de dahil olmak üzere engellenecek. Naçizane tavsiyem diğer hizmetlilerin de aynı yönde davranması.
+
+Silme gerekçesi, böyle önemli bir konu için eksik kaynak ve gösterilen kaynakların yetersiz olmasıdır.
+Sunulan tek kaynaklar 2018 tarihli bir gazete yazısı ve 2020 tarihli Kürt Dili ve Edebiyatı ders kitabı. Gazete kaynağı, Azerbaycan'da bulunan Barzani taraflı bir online gazetede paylaşılmış bir makale. Makale yazarı hakkında bilgi verilmediği, yazarın iddiaları için de kaynak geçmemektedir. Gazete yazısında, bu konuya değinen yazar, 1950 yılında İngilizlerin Iran Kurdistan'ında milattan önce kalma bir mezar taşında Kürtçe şiirler bulduklarını ve bu mezar taşının bir müzede sergilediğin iddia etmektedir. Böyle bir iddia hiç bir başka kaynakta bulunmamaktadır ve hiç bir başka kaynak tarafından doğrulanamamaktadır. Milattan önceden kalma bir Kürt şair ve kürtçe şiir ile ilgili hiç bir uluslararası araştırmada ve hiç bir modern Kürt tarihi eserinde bilgi verilmemektedir. Bundan başka gazete yazısında bu taşın hangi müzede tutulduğu, hangi araştırmada kimin tarafından bulunduğu da belirtilmemiştir. Madde bu açıdan düpedüz hiç bir kaynağı, belgesi ve ya dayanağı olmayan bir iddiaya dayanmaktadır. Verilen ikinci kaynak da yine kaynaksız ve belgesizdir ve bir kitapta hakkında hiç bir bilgi verilmeden İslam öncesi Kürt destanı olarak tanıtılmıştır. Bundan dolayı bu madde bu madde hiç bir akademik değere sahip değildir.
+
+[İngilizce / Almanca / Kürtçe] dillerinden Türkçe Vikipedi'ye ansiklopedik standartlara uygun ve nitelikli maddeler kazandırmak istiyorum. Bu dillere iyi düzeyde hakimim; çevirilerimde makine çevirisi hatalarına yer vermeden, Türkçe dil bilgisi ve Vikipedi'nin biçem ile kaynak gösterme kurallarına titizlikle uyacağım.
+Çeviri süreçlerimi hızlandırmak ve daha düzenli katkı sunabilmek adına İçerik Çevirmeni (Content Translation) aracını kullanmak için tarafıma çevirmenlik yetkisi verilmesini rica ederim.
+
+Sayin @Kullanıcı:Vincent Vega ve @Kullanıcı:Dr. Coal bu kadar bitirici olmayın tamam ben hatasızım demiyorum oraya SAS'ta Winston22'ye yorum yaptim İP uzerinden bunu sistemin okuması benim hatam değildi hesabım açıktı o esnada sistemsel bir hata oldu sanırım arafa oluyordu ben bunu daha önce sayın Vikiçizerede aktardım geçmiş aylarda sistemin hesap açıkken otomatik kapanıp değişikliklerde bazen İP ile gerçekleştiğinini belirttim SAS'ta attığım mesaj adına kırdığım kimse varsa özür dilerim ben yazdıklarınızı okudum kimseyi META'ya şahsen bildirmedim ayrica sayin yetkili Dr. Coal ben durumu izah ettim oraya silinen maddeler oldu onun icin onuda geri çektim biliyorum hesap engelliyken İP üstünden iyi yafa kötü calisma yapmak yasak kukla oluyor saygı duyuyorum lütfen engel süresini bari süreli yapın ben hatam varsa herkesten özür dilerim istediğiniz kadar ceza verin o sürede aktif olmam burada sorun yok efendim lütfen direkt idam etmeyin beni mezara göndermeyin eğerki sonuç kabristansa ilelebet o zaman beni yaşarken öldürmüş olursunuz bununda sonucu ilelebet yokolmamsa buradan en baştan en sona katkılarımı silin sayin @Kullanıcı:Vito Genovese'nin mesaj yerinde aktardığım gibi hatalarım var ama mesaja sistemsel düşen bir İP mesaji üzerinden buralara geldi durum bu benim kimseyle şahsi sorunum yok uğraşamam kayıplarım oldu geçmiş adına tekrar herkesten özür dilerim eğerki engel süresi ay yada sene olarak düzeltilirse saygi duyarim ama ilelebet beni idama yolluyorsanız bu hesabımdaki tüm katkılarıda silin efendim durum bu herkese saygılar sevgiler selamlar diyeceğim bu kadar ben Bizanslı Kostantin
+Siz benim kıymet verdiğim, inandığım ve katkılarını gerçekten esasta beğendiğim bir kullanıcıydınız. Size ikinci bir şansı verirken bir çok tepkiyi göze aldım ve uyguladım. Samimiyetimle söylüyorum bu işin sonunun buraya geleceğini bilerek bunu yaptım. Şu anda kelimenin tam anlamıyla mahcubum, üzgünüm.
+Asgari 6 ay demiştim, mayıs ayına kadar inceleme yapmayacağım.
+
+50px|left|alt=|link= Oluşturduğunuz :Ali Rıza Efendi (Biga mebusu) sayfası hızlı silme kriterlerinden "Genel 13: İnsan kontrolü olmaksızın yapay zekâ (YZ) ile oluşturulan sayfa gerekçesiyle sayfanın hızlı silinmesi talep ediliyor." kriteriyle silinmesi için işaretlendi. Lütfen ilgili politika ve yönergeleri okumadan sayfayı tekrardan oluşturmayınız. Eğer bir hata yaptığımı düşünüyorsanız ya da herhangi bir sorunuz varsa
+
+Maddenin bütün kaynagı bir online gazetenin yazısı. O malum yazının kaynağı ise kim olduğu belli olmayan bir yazarın bir iddiası. İddiaya göre nerede olduğu bilinmeyen bir müzede, milattan önce kalma bir mezarda bir Kürtçe şiir bulunmaktadır. Bu müzenin hangi müze olduğu belli değil, o mezarın nerede olduğu belli değil ve böyle bir mezar ve şiir hakkında tek bir uluslararası çalışma ve ya yabancı dilde herhangi bir kaynak bulunmamakta. Allah aşkına, böyle maddeye nasıl izin verilir? Bu ne biçim rezalet? Bu sitede onlarca kaynak bulunduran maddeler bile gereksiz bulundukları için silindi.
+
+50px|left|alt=|link= Oluşturduğunuz :Sofya Alağaş sayfası hızlı silme kriterlerinden "Genel 13: İnsan kontrolü olmaksızın yapay zekâ (YZ) ile oluşturulan sayfa gerekçesiyle sayfanın hızlı silinmesi talep ediliyor." kriteriyle silinmesi için işaretlendi. Lütfen ilgili politika ve yönergeleri okumadan sayfayı tekrardan oluşturmayınız. Eğer bir hata yaptığımı düşünüyorsanız ya da herhangi bir sorunuz varsa
+
+25px|alt=Information icon Merhaba, Selman Ecirli. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+
+50px|left|alt=|link= Oluşturduğunuz :Fena Halde Fiorella sayfası hızlı silme kriterlerinden "VP:HS#M6 ve VP:HS#G11" kriteriyle silinmesi için işaretlendi. Lütfen ilgili politika ve yönergeleri okumadan sayfayı tekrardan oluşturmayınız. Eğer bir hata yaptığımı düşünüyorsanız ya da herhangi bir sorunuz varsa
+Merhaba. Madde üzerindeki tanıtım üslubu temizlenmiş, teknik kaynakça hataları giderilmiş ve filmin vizyon/künye bilgilerini doğrulayan bağımsız ikincil kaynaklar (Box Office Türkiye, Beyazperde, Evrensel, Asanatlar) eklenmiştir. Vikipedi'nin film kayda değerlik ve tarafsızlık ilkelerine uygun hale getirilen maddedeki hızlı silme talebinin geri çekilmesini rica ederim.
+
+Türkî cumhuriyetler ile özel ad olarak kullanılan "Türk Cumhuriyeti" farklı ifadeler. Ayrıca bahsi geçen diğer Türk devletleri hangi güvenilir kaynaklarda ve akademik çalışmalarda "Türk Cumhuriyeti" olarak anılmakta? "Türk Cumhuriyeti" ifadesindeki "Türk" sözcüğünün karşılığı, TDK'nin dünyanın çeşitli bölgelerinde yaşayan, Türkçenin değişik lehçelerini konuşan soy ve bu soydan olan kimse tanımı değil, Türkiye Cumhuriyeti sınırları içinde yaşayan halk ve bu halktan olan kimsedir. Bu iki kullanımın birbirine karıştırılmaması gerek .
+
+'nun mesaj sayfasında "geniş aralık engellemeleri"nden bahsettim (Özel:Fark/38811099, son paragraf), günlüğümden göreceksindir. Geçmiş yıllarda da aralığın genişliği dolayısıyla tereddüt ettiğim görülüyor kayıtlarda fakat bu kez "belli ki gerekli artık" diye düşünmüş olduğumu anlayacaksındır. Yine de, daha çok teknik bilgi ve imkan sahibi olduğunu dikkate alarak engellemeyi gözden geçirmeni, uygunluğuna göre gerekli görüyorsan, gerekli gördüğün değişikliği serbestçe yapmanı senden talep etmek üzere haber vermek istedim.
+/16 gayet iyi, 65k adres engelden etkileniyor. Ayarda sadece anonim ve hesap oluşturma da bloke edilmiş bence bir sorun gözükmüyor .
+
+Rus general Vasili Aleksandroviç Geyman'in bazı kaynaklarda Kars'da yazsada bunun teyide muhtaç bilgi olarak değerlendiriyorum. Çünkü 2017 yılında Ardahan'da yapılan inşaatta çıkan mezar ve içindeki naşın kendisine ait olduğu değerlendiriliyor. Kars müzesi yatkilelerinden yada Rusya'dan hala bir cevap ve açıklama gelmediğinden genaralin ölüm yeri bilgisi hala soru işaretidir. Birde Rus savaşı sırasında ki ülkemiz illerinin kapsadığı sınırlarıda bilmiyoruz. Vilayetlerin kapsadığı alanlar ve general hakkında son bilgi bilinmediğinden bu konuyu netleştirmek daha da zorlaşıyor. Saygılarımla.
+
+Güller ve Günahlar dizisinin düzenlemeleri baya zamandır kontrol edilmemiş müsait olduğun zaman bakıp onaylayabilir misin iyi çalışmalar @
+@Muratcan6769, Güller ve Günahlar dizisi maddesinin iyice kontrol edilip öyle onaylanması gerekiyor. 70'e yakın bekleyen değişiklik var. Ben bölüm sayısını 45 olarak güncelledim bugün. Dizinin 1 ve 2. sezonlarının maddeside var.
+
+Adaylıklara ilgi gösterebilecek , , , sizler de görüş bildirebilirseniz sevinirim.
+Bu aralar çok yoğunum fakat ilk fırsatta inceleyip görüş bildireceğim.
+
+Önemli sayıda maddeyi TSS tartışmasına gönderimde bulunarak ve telif hakkı ihlali gerekçesiyle hızlı silinmesi için etiketlediğini gördüm, ancak görebildiğim kadarıyla burada sorun özgün araştırma, yetersizlik, kişisel tanıtım gibi konular. İçerik lisans olarak serbest bırakılmış, bu geri alınamaz ve dolayısıyla telif hakkı ihlali değil sorunumuz. Dolayısıyla bu maddeleri SAS üzerinden ÖA gerekçesiyle incelemek daha mantıklı olabilir diye düşünüyorum. Ne dersin?
+merhaba. geri dönüş için teşekkür ederim. yazarın eserindeki giriş sayfasında yazdığı koşul mutlaka kaynak belirtilmesidir. buna da hakkı olduğu muhakkak. köy çeşmesi sayfasında tartışma açtım ama daha önce pek çok sayfayı ve kitabı kaynakçalar arasından silen hiç kimseden yanıt gelmedi. öyle görülüyor ki, eseri açıp kontrol dahi edilmeden yapılmış bu işlemler. çünkü bu sayfalar eserden doğrudan alıntılarla oluşturulmuş durumda. kitap kontrol edilerek vikipedi sayfaları ile karşılaştırılsa idi bu durum hemen görülürdü. dolayısıyla kaynakçalar arasından çıkarınca birebir alınmış cümleler dayanaksız kalmış. bu da telif sorunu oluşturur. ayrıca ilk yazarı bilinen herhangi bir yerden birebir alınmış cümlelerde açık kaynak söz konusu olamaz, iyi-niyete aykırıdır; kaldı ki en önemlisi söylediğim üzere kitapta kaynak gösterme şartı açıkça yazılı. üstelik hem kaynağa güvenmiyoruz diyerek vikipediden tamamen kazımaya çalışmak ama o eserden alınan cümleleri de tutmak büyük bir çelişki olur. güvenilmiyorsa tamamen silinir. aksi bir durum hem mantıksızdır hem de etik değildir. zaten pek çok maddeyi silmişler. geri kalanları kurtarmaya çalışmak yerine, tamamını temizlemek daha mantıklı. atıf yapılmadan kullanım durumunu ben e-posta atarak yazara ilettim. muhtemelen kendisi de telif nedeniyle vikipediye atıfsız maddelerin kaldırılması için başvuruda bulunacaktır. bu tür sıkıntılarla daha fazla uğraşmaya gerek yok.
+Lisansın atıf koşulunun yerine getirilmiyor olduğu konusunda kesinlikle hemfikirim. Bunu çözmemiz gerektiği açık. Teknik olarak atıfta bulunmadığımız an itibarıyla ihlal içerisinde olduğumuz teknik olarak doğru olsa da, atfı yerine geri koyma ve maddeyi toptan silme seçenekleri arasında değerlendirme yaptığımızda, makul olan seçeneği hâlen silme işlemi olarak göremiyorum.
+Bugünlerde Köy Çeşmesi'ndeki tartışmalara pek katılım olmuyor, ama yine de usul gereği bir not bırakayım, sonrasında bir yol bulalım.
+Kalacak olursa sayfalar için kaynakçalar geri yüklenmeli. ama Türk mitolojisine dair maddelerin yarıdan çoğu silinmiş zaten. Bu sorun bütünüyle aşılmadığı takdirde sürekli tartışılmaya devam edecek. Enerji ve zaman kaybı. Ben itiraz edilemeyecek bir biçimde hepsini yeniden baştan oluşturacağım. O yüzden şu an için doğru olan tartışmalı maddelerin tamamının silinmesi. Teşekkür ederim.
+
+FIFA u20 Dünya Kupası bölümü altında bulunan stadın özellikleri bölümü başka bir alt başlığa alınabilir mi?
+
+Maddenin KM seçildiği adaylıkta yer alan , , incelemeye ilgi gösterebileceğini düşündüğüm , , görüş bildirebilirseniz sevinirim.
+
+Lise okuyorum yurtda kalıyoruz aylık450 TL yatıyo bir öğrenci için az uzaktan gelen öğrenciler bilet alıyor ona bile yetmiyor her şeye zam yapılırken buna da yapılması grekiyor
+
+Ben şunu anlamadım. Burada bir yığın birer paragraflık biyografide "kayda değerlik şüphesi" yok da Metin Solmaz'da niye var? 7 tane kitabı var. Türkiye'nin en önemli internet şirketlerini kurmuş. Çok ilginç bir hayatı var çeşit çeşit işler yapmış. Kayda değer olması için daha ne yapması gerekiyordu?
+
+"de" bağlacının ve "-de" ekinin yazılışları
+1. Bağlaç olan "da / de", her zaman ayrı yazılır:
+Atina'daki yarışmalara Türkiye de katıldı.
+2. Bulunma hâl (durum) eki olan "-da / -de / -ta / -te", her zaman birleşik yazılır:
+NOT: Da / denin ayrı yazılıp yazılmadığını kontrol etmenin en kolay yolu, da / deyi çıkarıp cümleyi okumaktır. Eğer cümlenin anlamı "hemen hemen" aynı kalıyorsa cümledeki da / de bağlaçtır ve ayrı yazılmalıdır. Eğer cümlede ciddi bir anlam bozukluğu veya anlam değişmesi yaşanıyorsa hâl ekidir ve birleşik yazılmalıdır. Örneğin "Ankarada havalar çok soğukmuş." cümlesi, -da hâl eki çıkarıldığında anlamsız hâle gelir. Oysaki "Kızım da geldi." cümlesindeki da bağlacının çıkarılması anlamı "pek" değiştirmez.
+NOT: Da / de bağlacı, konuşma dilinde bazen te veya ta olarak kullanılsa da her zaman de veya da olarak yazılır. Aynı kural, hâl eki olarak kullanılan -ta ve -te için geçerli değildir.
+Dolap da koltuk da orada kalsın (bağlaç).
+"ki" bağlacının ve "-ki" ekinin yazılışları
+Türk dili, dillerin en zenginlerindendir; yeter ki bu dil, şuurla işlensin. (Atatürk)
+NOT: Birkaç örnekteki "ki" bağlacı, kalıplaşmış olduğu için bitişik yazılır: oysaki, belki, hâlbuki, çünkü ('den sonra gelir. Dün, bugün, yarın sözlerine doğrudan eklenir. Dün ve bugün kelimelerinde küçük ünlü uyumuna girer.
+kapıdaki kol, evdeki ses, baştaki şapka, dişteki renk
+NOT: Bazen sıfat, tek başına kullanılabilir. Bu sırada "-ki" eki, ismin yerini tutar.
+Evdeki sesi duydun mu? / Evdekini duydun mu?
+3. Zamir yapan "-ki" eki, her zaman bitişik yazılır. İlgi durumu ekleri olan -ım / -im / -ın / -in / -un / -ün / -nın / -nin / -nun / -nünden sonra gelir. Bu sayede ismin yerini tutar. Bazı kaynaklarda ilgi zamiri olarak anılır.
+benim evim / benimki, senin evin / seninki, onun evi / onunki, bizim evimiz / bizimki, sizin eviniz / sizinki, onların evi / onlarınki
+bilgisayarın ekranı / bilgisayarınki, armudun sapı / armudunki, üzümün çekirdeği / üzümünki, arabanın camı / arabanınki, silginin rengi / silgininki, Ordu'nun dereleri / Ordu'nunki, örgünün modeli / örgününki
+
+Merhaba 11 aydır Vikipedi'de aktifim ve geçmişte bazı hatalarım oldu ve haklılarda 11 aydır Vikipedi'yi kavradım ve Vikipedi'de devriyelere ek yük olmamak için beyaz liste adaylığımı koyuyorum.
+
+Merhaba. Bu maddeyi genişletmek için kaynaklı bir taslak hazırladım: Kullanıcı:Drsertac/Oral implantoloji
+Taslakta tarihçe, tanı ve planlama, uzun dönem sonuçlar, peri-implant hastalıklar ve Türkiye'deki durum bölümleri var. Ayrı bir madde açmak yerine uygun bölümlerin bu maddeye aktarılmasını öneriyorum. Açıklama: Diş hekimiyim; taslağı yapay zekâ desteğiyle hazırladım. Aktarılmadan önce metnin ve kaynakların deneyimli bir kullanıcı tarafından incelenmesini rica ederim. Teşekkürler.
+
+Merhaba. Taslak durumundaki bu maddeyi genel tıbbi implantları kapsayacak şekilde genişletmek istedim; ancak büyük içerik eklemesi süzgece takıldı. Kaynaklı taslak: Kullanıcı:Drsertac/Deneme tahtası
+Açıklama: Diş hekimiyim ve implantoloji alanında çalışıyorum. Taslağı yapay zekâ desteğiyle hazırladım. Devriye yetkisi olan bir kullanıcı inceleyip uygun bulduğu kısımları maddeye aktarabilir mi? Teşekkürler.
+
+"Nairi" sözcüğü, bölgede yaşayan Ermeni kabilelerini tanımlamak için de kullanılamaz
+Çünkü Ermeni etnogenezi henüz tamamlanmamıştır, daha doğrusu arkeogenetik araştırmaların verileri bize İ.Ö.8.-6. yylarda Kafkasya'dan Urartu ülkesine zorunlu tehcir ve iskan politikasıyla getirilenlerin günümüz Ermenilerinin atasoyunu oluşturan genomun kaynağını getirdiğini gösteriyor. Dolayısıyla bundan beş yüz yıl önce Nairi konfederasyonu Anadolu'da meydana getirildiğinde bu genom, gen havuzunda olmadığı gibi bugünkü Ermeni dilinin ve kültürünün temelini oluşturan unsurlar da (Hurri dili izole bir dildir ve Ermenice ile ilgisi yoktur) Anadolu'da yoktu. O halde Nairiler, Ermeni etnogenezini Anadolu'ya getiren unsurların Anadolu'ya ilk gelişinden 500 yıl öncesinde Ermeni olamazlar. Son 20 yılda Ermeni etnogenezi odaklı yapılan arkeogenetik araştırmalar bu bulguları sağlamaktadır.
+
+Depremde vefatı haber olmuş ancak zamana yayılı kaynaklar göremiyorum. Kayda değerliğin ispatlanamadığı kanaatindeyim.
+
+'in de belirttiği gibi 'ın ilk adaylıktaki gerekçesini doğru buluyorum. İlk adaylıkta olduğu gibi, mevcut halinde de maddenin kayda değer olduğunu ortaya koyabilecek bağımsız ve güvenilir kaynaklar bulunmuyor.
+Önceki adaylıklarda yazdığım gerekçeler doğrultusunda...
+
+Merhaba Dr. Coal, oluşturduğum Ahmet Batırbiyeviç Dudarov maddesi Genel 13 gerekçesiyle silinmiş. Konu tarihsel bir şahsiyettir ve Rusça Vikipedi'de (ru:Дударов, Ахмет Батырбиевич) karşılığı bulunmaktadır. Bilginize sunarım. ~~~~
+Bu söylediğinizin silme gerekçesiyle hiçbir ilgisi yok... Lütfen yukarıdaki mesajı okuyunuz ve yapay zeka aracılığıyla kontrolsüz biçimde içerik oluşturmayınız.
+
+Ölü SciPlore kaynağı ve çıkar ilişkisi açıklaması
+Merhaba. Önce çıkar ilişkimi açıklayayım: 444 SEO ile bağlantılıyım; bu nedenle maddeyi kendim düzenlemiyorum ve kararı bağımsız editörlere bırakıyorum. Maddedeki 3 numaralı kaynakta kullanılan https://www.sciplore.org/publications/2010-ASEO--preprint.pdf bağlantısı artık açılmıyor; kaynakçadaki kaynağından bağlantısı da aynı adrese gidiyor. Aynı çalışmanın arşiv kopyası mevcut: https://web.archive.org/web/20171118043054/http://www.sciplore.org/publications/2010-ASEO--preprint.pdf — kaynağın bu arşiv bağlantısıyla düzeltilmesini öneririm. Ayrıca https://www.444seo.com/seo sayfasının, akademik SEO iddiasının kaynağı olarak değil, yalnızca genel SEO tanımı ve teknik/sayfa içi/sayfa dışı/yerel SEO alt dalları bakımından değerlendirilip değerlendirilemeyeceğini sormak istiyorum. Sayfa ticari bir ajansa aittir; uygun bulmazsanız eklenmemesini tamamen anlayışla karşılarım. Teşekkürler.
+
+Taskinkocak ve Taşkın777 hesaplarının ikisi de bana, Taşkın Koçak'a aittir. Bunu açıkça kabul ediyorum.
+Kasım 2024'te kendimle ilgili bir madde oluşturdum. O zaman Vikipedi'nin otobiyografi, çıkar çatışması ve telif kurallarını bilmiyordum. Maddeye başka bir kaynaktan metin kopyalamam da hataydı. Mart 2025'te ikinci bir hesap açmam ise kuralları yine bilmediğim için yaptığım ciddi bir hataydı. Bunun kuklacılık sayıldığını ve neden yasak olduğunu artık anlıyorum.
+Engelim kaldırılırsa şu kurallara uyacağım:
+Yalnızca bu hesabı (Taskinkocak) kullanacağım. Taşkın777 hesabını bir daha kullanmayacağım.
+Kendimle ve yönettiğim kuruluşlarla (Türkiye Düşünce Platformu, Âdem ve Havva Derneği) ilgili madde oluşturmayacağım ve bu maddelerde doğrudan değişiklik yapmayacağım. Kullanıcı sayfamda çıkar çatışmamı açıkça beyan edeceğim.
+Bir öneri yapmam gerekirse yalnızca tartışma sayfalarında, güvenilir kaynak göstererek yapacağım.
+Başka kaynaklardan metin kopyalamayacağım. Yazacaklarımı kendi cümlelerimle yazıp kaynak göstereceğim.
+Yapay zekâ ve metaverse konularında birikimim var. Bu alanlardaki maddelere tarafsız ve kaynaklı katkı yapmak istiyorum.
+
+yine aynı tip IP olayı yüzünden değişiklik yapamıyorum IP muafını tekrar verebilirmisin? 2 aylık değişiklik yapmanız engellenmiştir diyor fakat engellenme uyarısı kullanıcı sayfamda çıkmıyor.
+
+25px|alt=Information icon Merhaba, Wikdesert. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+
+Türkiye yerleşim maddelerindeki nüfus tablolarına "Değişim" sütunu eklenmesi
+Türkiye'deki köy ve mahalle maddelerinin çoğunda nüfus tabloları yalnızca "Yıl" ve "Nüfus" sütunlarından oluşuyor. Bu tablolara bir önceki sayım dönemine göre yüzdelik farkı gösteren "Değişim" sütununun standart olarak eklenmesini öneriyorum. Halihazırda "Türkiye nüfus" şablonunda da "Değişim" sütunu mevcut. Deneme amaçlı bir örneği Pirli maddesinde uyguladım. Uygun görülürse ve uzlaşma sağlanırsa çalışmalara başlayacağım.
+Süreci kolaylaştırmak ve maddelerde standart bir görünüm sağlamak amacıyla, değişim oranlarını otomatik olarak hesaplayan yeni bir şablon hazırladım: Şablon:Türkiye yerleşim nüfus. Şablonu inceleyip tasarımı ve işleyişi hakkında görüşlerinizi paylaşabilirseniz sevinirim. Uygun görülürse maddelere uygulamaya başlayabilirim.
+
+50px|left|alt=|link= Oluşturduğunuz :, Britanya Kuzey Amerika Kolonileri sayfası hızlı silme kriterlerinden "Genel 13: İnsan kontrolü olmaksızın yapay zekâ (YZ) ile oluşturulan sayfa gerekçesiyle sayfanın hızlı silinmesi talep ediliyor." kriteriyle silinmesi için işaretlendi. Lütfen ilgili politika ve yönergeleri okumadan sayfayı tekrardan oluşturmayınız. Eğer bir hata yaptığımı düşünüyorsanız ya da herhangi bir sorunuz varsa
+
+25px|alt=Information icon Merhaba, Cihadstrgl. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+
+Önceki adaylıkta görüş bildiren , müsait olduğunda yeni adaylık için de görüş bildirebilirsen sevinirim.
+
+==Antroposofia Steineriana & Pedagogia Steine-Waldorf Village Forest School ViaPezzere6 15020 Montaldo di Cerrina == Village Forest School è una comunità parentale bilingue di Antroposofia Steineriana & Pedagogia Steiner-Waldorf fondata nel 2020 sulle colline del Monferrato in Piemonte. Storia e atmosfera: • Origini: Nata nel 2020 in Val Cerrina, sui terreni di una fattoria biodinamica storica tra vigneti, prati e boschi, con spazi all'aperto, ed edifici. • Ambiente: Immersa nella natura incontaminata del Monferrato, promuove un'educazione olistica che unisce gioco libero, creatività, vita all'aria aperta e feste stagionali, in un contesto privo di Wi-Fi, cellulari e sostanze chimiche. #Specialità e #programmi: • Pedagogia e percorsi: Integra i principi della pedagogia Steiner -Waldorf con l'apprendimento nella natura (Head, Heart, Hands) per bambini e ragazzi, con l'obiettivo di ampliare progressivamente l'offerta fino alle scuole superiori. • Attività pratiche: Include orto scolastico, permacultura, agricoltura rigenerativa, espressione artistica, artigianato e alimentazione biologica e naturale. • Campo estivo e comunità: Organizza il Village Forest Summer Camp bilingue con laboratori, avventure all'aperto e attività coinvolgenti per le famiglie, oltre a offrire opportunità di collaborazione e volontariato. Via Pezzere 6 15020 Montaldo di Cerrina Antroposofia Steineriana & Pedagogia Steiner-Waldorf Village Forest School Via Pezzere 6 15020 Montaldo di Cerrina Kategori:Alessandria ili belediyeleri
+
+==Antroposofia Steineriana & Pedagogia Steiner-Waldorf Village Forest School Via Pezzere 6 15020 Montaldo di Cerrina == Village Forest School è una comunità parentale bilingue di Antroposofia Steineriana & Pedagogia Steiner-Waldorf fondata nel 2020 sulle colline del Monferrato in Piemonte. Storia e atmosfera: • Origini: Nata nel 2020 in Val Cerrina, sui terreni di una fattoria biodinamica storica tra vigneti, prati e boschi, con spazi all'aperto, ed edifici. • Ambiente: Immersa nella natura incontaminata del Monferrato, promuove un'educazione olistica che unisce gioco libero, creatività, vita all'aria aperta e feste stagionali, in un contesto privo di Wi-Fi, cellulari e sostanze chimiche. #Specialità e #programmi: • Pedagogia e percorsi: Integra i principi della pedagogia Steiner -Waldorf con l'apprendimento nella natura (Head, Heart, Hands) per bambini e ragazzi, con l'obiettivo di ampliare progressivamente l'offerta fino alle scuole superiori. • Attività pratiche: Include orto scolastico, permacultura, agricoltura rigenerativa, espressione artistica, artigianato e alimentazione biologica e naturale. • Campo estivo e comunità: Organizza il Village Forest Summer Camp bilingue con laboratori, avventure all'aperto e attività coinvolgenti per le famiglie, oltre a offrire opportunità di collaborazione e volontariato. Via Pezzere 6 15020 Montaldo di Cerrina Antroposofia Steineriana & Pedagogia Steiner-Waldorf Village Forest School Via Pezzere 6 15020 Montaldo di Cerrina Kategori:Alessandria ili belediyeleri
+
+==Antroposofia Steineriana & Pedagogia Steiner-Waldorf Village Forest School Via Pezzere 6 15020 Montaldo di Cerrina == Village Forest School è una comunità parentale bilingue di Antroposofia Steineriana & Pedagogia Steiner-Waldorf fondata nel 2020 sulle colline del Monferrato in Piemonte. Storia e atmosfera: • Origini: Nata nel 2020 in Val Cerrina, sui terreni di una fattoria biodinamica storica tra vigneti, prati e boschi, con spazi all'aperto, ed edifici. • Ambiente: Immersa nella natura incontaminata del Monferrato, promuove un'educazione olistica che unisce gioco libero, creatività, vita all'aria aperta e feste stagionali, in un contesto privo di Wi-Fi, cellulari e sostanze chimiche. #Specialità e #programmi: • Pedagogia e percorsi: Integra i principi della pedagogia Steiner -Waldorf con l'apprendimento nella natura (Head, Heart, Hands) per bambini e ragazzi, con l'obiettivo di ampliare progressivamente l'offerta fino alle scuole superiori. • Attività pratiche: Include orto scolastico, permacultura, agricoltura rigenerativa, espressione artistica, artigianato e alimentazione biologica e naturale. • Campo estivo e comunità: Organizza il Village Forest Summer Camp bilingue con laboratori, avventure all'aperto e attività coinvolgenti per le famiglie, oltre a offrire opportunità di collaborazione e volontariato. Via Pezzere 6 15020 Montaldo di Cerrina Antroposofia Steineriana & Pedagogia Steiner-Waldorf Village Forest School Via Pezzere 6 15020 Montaldo di Cerrina
+
+25px|alt=Bilgi simgesi Lütfen tanıtım amaçlı içerik eklemeyin. Vikipedi maddelerinde nesnel bir dil amaçlanmakta, reklam ve tanıtım amaçlı içerik uygun görülmemektedir. Teşekkürler.
+25px|alt=Information icon Merhaba, Samet bakır. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+Chef's Table Mutfak Akademisi silinmeye aday gösterildi
+40px|alt=|link=Chef's Table Mutfak Akademisi isimli maddeye, bekletmeli sil prosedürünün uygulanabileceğini ifade eden bekletmeli sil şablonu eklenmiştir. Her türlü katkı için minettar olsak da, bu madde Vikipedi'nin içerik politikalarıyla uyumsuz olabilir ve ilgili silme uyarısı tam olarak hangi açıdan uygunsuz olduğunu açıklamaktadır (ayrıca Vikipedi ne değildir? ve silme politikası sayfalarına bakarak daha fazla bilgi edinebilirsiniz). İlgili bekletmeli sil etiketini kaldırarak, silme önerisine itiraz edebilirsiniz; fakat lütfen niçin ilgili silme önerisine itiraz ettiğinizi ya değişiklik özetinizde ya da maddenin tartışma sayfasında belirtiniz. Ek olarak, lütfen maddeyi belirtilen sorunlardan yola çıkarak geliştirmeye çalışınız. Her ne kadar bir bekletmeli sil etiketini kaldırmak, silme önerisini geçersiz kılsa da, madde yine de silinebilir. Eğer herhangi bir hızlı silme kriterini karşılıyorsa hızlı silme yoluyla, veya silinmeye aday gösterilerek, topluluğun silinmeyi fikir birliği ile onaylaması sonucu silinebilir. Teşekkürler.
+yayınladığım madde reklam ve çıkar amaçlı değil sadece diğer aşçılık okulları gibi öneri yazısıdır ve kendim için oluşturduğum bir alandır.
+
+Bilgisayarım yaklaşık 1 yıldır kullanılmıyordu. Bugün uzun aradan sonra ilk kez çalıştırmayı denedim ve ilginç bir şekilde açıldı. Ancak monitöre/TV'ye görüntü gelmedi, ekranda sinyal yok yazıyordu. Anakartta CPU ve DRAM hata ışıkları yanıyordu ve bilgisayar tekrarlayan bip sesleri çıkarıyordu.
+Daha sonra RAM'leri yeniden oturtmaya çalıştım. RAM'leri taktıktan sonra bilgisayarı açma düğmesine bastığımda hiçbir tepki vermemeye başladı. Fanlar dönmüyor, ışıklar yanmıyor ve hiçbir ses gelmiyor.
+Anakartın kasanın içinde hareket ettiğini fark ettim. Vida deliklerinden birinin boş olduğunu gördüm. Diğer anakart vidalarını sıktım ve anakart artık hareket etmiyor ama bilgisayar hâlâ açılmıyor.
+Güç kaynağının arkasındaki anahtarı ve güç kablosunu kontrol ettim. Bilgisayara güç sıfırlaması da yaptım ama sonuç değişmedi.
+Merak ettiğim şey, RAM'i takarken bir bağlantının gevşemiş, anakartın kısa devre yapmış veya güç kaynağında başka bir sorun oluşmuş olabilir mi? Bilgisayar ilk başta çalıştığı için anakartın tamamen bozuk olup olmadığını da anlamaya çalışıyorum.
+
+25px|alt=Information icon Merhaba, KemalKeskin. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+
+25px|alt=Information icon Merhaba, Ada Mutlu. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+
+25px|alt=Information icon Merhaba, Dentistryking. Vikipedi'ye katkı sağladığınız için teşekkür ederiz, ancak katkıda bulunduğunuz kişi, yer veya konularda çıkar çatışması yaşayabilirsiniz. Ayrıntılı bilgi için çıkar çatışması kılavuzuna ve SSS sayfalarına göz atabilirsiniz. Sizden beklenen şunlardır:
+
+Merhaba, Hasan Kaygusuz hakkındaki madde önerisi için paylaşılan kaynakları bir gönüllü inceleyebilir mi? Değerlendirme için öngörülen bir süre varsa paylaşmanızı rica ederim. Ek kaynak gerekiyorsa veya taslağı başka bir sayfada incelemeye sunmamız daha uygunsa yönlendirmeniz yardımcı olur. Teşekkürler.
+
+madde fazla uzun, bazı kaynak şablonları görüntülenemiyor, belki alt başlıklar farklı maddelere taşınarak makul bir boyuta indirilebilir. hatalı kaynak kategorilerindeki hataları düzeltmeye çalışırken denk geldim, önizleme yaparken Uyarı: Şablon içeriği çok büyük. Bazı şablonlar eklenemeyecek. şeklinde uyarı çıkıyor.
+kendim bazı başlıkları yeni madde olarak eklemeye çalıştım ancak beyaz liste olmayanların büyük değişiklik yapmasına izin verilmediği için yapamadım. yetkisi olan biri yapabilirse iyi olur.
+
+Ümraniyespor maddesi için kaynaklı güncelleme önerisi
+Merhaba. Ümraniyespor’da çalışıyorum ve maddede yer alan bazı bilgilerin güncellenmesini önermek istiyorum.
+Teknik direktörün Bülent Bölükbaşı olarak güncellenmesini rica ederim. Bölükbaşı 10 Kasım 2026'da yeniden göreve getirildi. Aynı güncelleme Ümraniyespor 2026-27 sezonu maddesi için de geçerli. Cumhuriyet · Kulübün takım sayfası
+Ümraniye Belediyesi Şehir Stadyumu'nun kapasitesi TFF kaydında 3.425, kulübün resmî internet adresi ise umraniyespor.com.tr olarak belirtiliyor. TFF stat kaydı · TFF kulüp kaydı
+Başarılar bölümündeki 2021-22 1. Lig şampiyonluğu kaydının “1. Lig ikinciliği ve Süper Lig'e yükseliş (2021-22)” olarak düzeltilmesini öneriyorum. TFF'nin sezon sonu cetvelinde Ümraniyespor 70 puanla ikinci sırada. TFF sezon arşivi
+Önceki talebime ek olarak, maddenin “Kadro” bölümünde 17 Ekim 2025 tarihli liste yer alıyor. Kulübün yayımladığı 2026-27 A takım listesine göre bu bölümün aşağıdaki kadroyla güncellenmesini rica ederim. Liste 11 Aralık 2026 tarihinde kontrol edilmiştir.
+Kaleciler: 13 Özgün Ali Köklü, 35 Cihan Topaloğlu, Emir Yusuf Uygun, Kerem Yusuf Ersunar.
+Defans: 4 Mustafa Eser, 12 Toheeb Adeola Kosoko, 26 Batuhan Çakır, 44 Tomislav Glumac, 51 Yiğit Yasin Yüksel, 53 Burak Öksüz, 58 Mustafa Arda Kartal, 59 Yunus Emre Yılmaz, 66 Ali Yaşar, 70 Oğuz Yıldırım, 88 Yunus Emre Gedik, Yağız Can.
+Orta saha: 6 David Chisom Otugo, 8 Serkan Göksu, 10 Andrej Đokanović, 16 Kerem Şen, 17 Berat Yılmaz, 20 Atalay Babacan, 29 Servet Berat Fidan, 30 Yusuf Deniz Şaş, 61 Abdulkadir Parmak.
+Forvet ve kanatlar: 7 Santeri Hostikka, 9 Melih Bostan, 11 Álex Blanco (Alejandro Blanco Sánchez), 19 Talha Bartu Özdemir, 27 Cebio Soukou, 31 Deniz Aksoy, 55 Fodé Koita, 77 Tunahan Taşçı.
+Özellikle mevcut tabloda 88 numarayla gösterilen Andrej Đokanović’in numarası 10 olarak düzeltilmeli. 88 numara Yunus Emre Gedik’e ait. Toheeb Adeola Kosoko sağ bek, Cebio Soukou sağ kanat olarak listeleniyor.
+Kaynaklar: Ümraniyespor A takım sayfası ve Maçkolik kadro sayfası.

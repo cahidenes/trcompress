@@ -20,16 +20,19 @@ class Entry:
     where: str = "local"
     causal: bool = True            # False: tokenizer-only reference (no LM statistics)
     tiktoken: str | None = None    # tiktoken encoding name instead of an HF tokenizer
+    nf4_skip: tuple[str, ...] = ()  # modules kept in bf16 under nf4 (see trcompress.model.LM.load)
 
 
 # Current lineup (re-selected 2026-12-02: newest base checkpoints that fit a 16 GB GPU in 4-bit).
-# No new Turkish base LLM appeared in 2026, so the Turkish anchors are the 2024-25 ones.
+# Bilge-9B (2026-07) added 2026-12-11; the other Turkish anchors are from 2024-25.
 MODELS = [
     # --- Turkish-specific
     Entry("TR-GPT2-124M", "ytu-ce-cosmos/turkish-gpt2", "turkish", 124),
     Entry("Kumru-2B", "vngrs/Kumru-2B-Base", "turkish", 2375, "big"),
     Entry("TR-Llama-8B", "ytu-ce-cosmos/Turkish-Llama-8b-v0.1", "turkish", 8030, "big"),
     Entry("TR-Gemma-9B", "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1", "turkish", 9242, "big"),
+    # TÜBİTAK BİLGEM, released 2026-07 (gated: accept the terms on the HF page first).
+    Entry("Bilge-9B", "BILGEM-AI/Bilge-9B-base", "turkish", 9032, "big"),
     # --- multilingual (2025-26 base models)
     Entry("LFM2.5-230M", "LiquidAI/LFM2.5-230M-Base", "multilingual", 230),
     Entry("LFM2.5-350M", "LiquidAI/LFM2.5-350M-Base", "multilingual", 354),
@@ -52,6 +55,11 @@ MODELS = [
     Entry("Ministral3-8B", "mistralai/Ministral-3-8B-Base-2512", "multilingual", 8918, "big"),
     Entry("EuroLLM1.5-9B", "utter-project/EuroLLM1.5-9B-Base", "multilingual", 9152, "big"),
     Entry("Qwen3.5-9B", "Qwen/Qwen3.5-9B-Base", "multilingual", 9653, "big"),
+    # --- bases of the two continually pre-trained Turkish models (added 2026-12-14), to measure
+    #     what the Turkish training adds: TR-Llama-8B = Llama-3-8B fully fine-tuned on 30 GB of
+    #     Turkish; TR-Gemma-9B = Gemma-2-9B + Turkish continual pre-training + SFT + DPO.
+    Entry("Llama3-8B", "unsloth/llama-3-8b", "multilingual", 8030, "big"),
+    Entry("Gemma2-9B", "unsloth/gemma-2-9b", "multilingual", 9242, "big"),
     # --- English-centric controls
     Entry("GPT2-124M", "openai-community/gpt2", "english", 124),
     Entry("SmolLM3-3B", "HuggingFaceTB/SmolLM3-3B-Base", "english", 3075, "big"),
@@ -103,6 +111,10 @@ TOKENIZER_ONLY = [
 ]
 
 ALL_TOKENIZERS = MODELS + [e for e in PREVIOUS_GEN if e.label not in {m.label for m in MODELS}] + TOKENIZER_ONLY
+
+
+# Turkish model -> the base model it was trained from (both in MODELS).
+ADAPTED_FROM = {"TR-Llama-8B": "Llama3-8B", "TR-Gemma-9B": "Gemma2-9B"}
 
 
 def by_label(label: str) -> Entry:

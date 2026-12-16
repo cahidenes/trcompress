@@ -2,41 +2,55 @@
 
 ### Layer 1 - tokenizers on FLORES (Turkish unless noted)
 
-| tokenizer      | also used by                                   | group        |   vocab |   % vocab w/ TR chars |   TR tok/1k words |   EN tok/1k words |   TR/EN |   fertility |   % words split |   bytes/token | lossless   |
-|:---------------|:-----------------------------------------------|:-------------|--------:|----------------------:|------------------:|------------------:|--------:|------------:|----------------:|--------------:|:-----------|
-| BERTurk        |                                                | turkish      |   32000 |                 39.60 |           1508.00 |           2113.00 |    0.58 |        1.33 |           25.40 |          5.41 | False      |
-| TR-GPT2-124M   | TR-GPT2-355M, TR-GPT2-774M                     | turkish      |   50257 |                 42.10 |           1512.00 |           1948.00 |    0.63 |        1.29 |           22.50 |          5.40 | True       |
-| Kumru-2B       |                                                | turkish      |   50176 |                 45.00 |           1520.00 |           1940.00 |    0.64 |        1.47 |           35.80 |          5.37 | True       |
-| XLM-R          |                                                | multilingual |  250002 |                  2.40 |           1744.00 |           1368.00 |    1.04 |        1.58 |           42.20 |          4.68 | False      |
-| XGLM-564M      |                                                | multilingual |  256008 |                  2.30 |           1759.00 |           1283.00 |    1.12 |        1.58 |           44.60 |          4.64 | False      |
-| Trendyol-7B    |                                                | turkish      |   44222 |                 13.60 |           2006.00 |           1410.00 |    1.16 |        1.78 |           42.80 |          4.07 | True       |
-| mT5            |                                                | multilingual |  250100 |                  1.60 |           2067.00 |           1507.00 |    1.12 |        1.90 |           67.40 |          3.95 | False      |
-| TR-Llama-8B    |                                                | turkish      |  128256 |                  1.40 |           2085.00 |           1215.00 |    1.40 |        1.92 |           52.90 |          3.91 | True       |
-| Llama3.2-1B    | Llama3.2-3B, Llama3.1-8B                       | multilingual |  128256 |                  1.40 |           2085.00 |           1215.00 |    1.40 |        1.92 |           52.90 |          3.91 | True       |
-| Gemma3-270M    | Gemma3-1B, Gemma3-4B                           | multilingual |  262145 |                  0.90 |           2089.00 |           1261.00 |    1.35 |        1.84 |           54.10 |          3.91 | True       |
-| GPT-4o (o200k) |                                                | multilingual |  200019 |                  1.10 |           2103.00 |           1202.00 |    1.43 |        1.94 |           58.40 |          3.88 | True       |
-| TR-Gemma-9B    | Gemma2-2B                                      | turkish      |  256000 |                  1.10 |           2134.00 |           1258.00 |    1.38 |        1.89 |           55.90 |          3.82 | True       |
-| mGPT-1.3B      |                                                | multilingual |  100000 |                  2.00 |           2315.00 |           1327.00 |    1.42 |        2.09 |           62.80 |          3.53 | True       |
-| Qwen2.5-0.5B   | Qwen2.5-1.5B, Qwen2.5-3B, Qwen2.5-7B           | multilingual |  151665 |                  1.00 |           2454.00 |           1236.00 |    1.62 |        2.29 |           67.20 |          3.33 | True       |
-| Qwen3-0.6B     | Qwen3-1.7B, Qwen3-4B, Qwen3-8B, Trendyol-8B-T1 | multilingual |  151669 |                  1.00 |           2454.00 |           1236.00 |    1.62 |        2.29 |           67.20 |          3.33 | True       |
-| GPT-4 (cl100k) |                                                | english      |  100277 |                  0.30 |           2857.00 |           1215.00 |    1.92 |        2.69 |           76.80 |          2.86 | True       |
-| GPT2-124M      |                                                | english      |   50257 |                  0.10 |           3665.00 |           1256.00 |    2.38 |        3.43 |           82.70 |          2.23 | True       |
-| SmolLM2-135M   | SmolLM2-360M                                   | english      |   49152 |                  0.10 |           3702.00 |           1288.00 |    2.34 |        3.45 |           84.30 |          2.20 | True       |
+| tokenizer       | also used by                                   | group        |   vocab |   % vocab w/ TR chars |   TR tok/1k words |   EN tok/1k words |   TR/EN |   fertility |   % words split |   bytes/token | lossless   |
+|:----------------|:-----------------------------------------------|:-------------|--------:|----------------------:|------------------:|------------------:|--------:|------------:|----------------:|--------------:|:-----------|
+| Bilge-9B        |                                                | turkish      |  144000 |                 22.50 |           1359.00 |           1199.00 |    0.92 |        1.20 |           16.70 |          6.01 | True       |
+| BERTurk         |                                                | turkish      |   32000 |                 39.60 |           1508.00 |           2113.00 |    0.58 |        1.33 |           25.40 |          5.41 | False      |
+| TR-GPT2-124M    | TR-GPT2-355M, TR-GPT2-774M                     | turkish      |   50257 |                 42.10 |           1512.00 |           1948.00 |    0.63 |        1.29 |           22.50 |          5.40 | True       |
+| Kumru-2B        |                                                | turkish      |   50176 |                 45.00 |           1520.00 |           1940.00 |    0.64 |        1.47 |           35.80 |          5.37 | True       |
+| XLM-R           |                                                | multilingual |  250002 |                  2.40 |           1744.00 |           1368.00 |    1.04 |        1.58 |           42.20 |          4.68 | False      |
+| XGLM-564M       |                                                | multilingual |  256008 |                  2.30 |           1759.00 |           1283.00 |    1.12 |        1.58 |           44.60 |          4.64 | False      |
+| Trendyol-7B     |                                                | turkish      |   44222 |                 13.60 |           2006.00 |           1410.00 |    1.16 |        1.78 |           42.80 |          4.07 | True       |
+| mT5             |                                                | multilingual |  250100 |                  1.60 |           2067.00 |           1507.00 |    1.12 |        1.90 |           67.40 |          3.95 | False      |
+| SmolLM3-3B      |                                                | english      |  128256 |                  1.40 |           2085.00 |           1215.00 |    1.40 |        1.92 |           52.90 |          3.91 | True       |
+| TR-Llama-8B     |                                                | turkish      |  128256 |                  1.40 |           2085.00 |           1215.00 |    1.40 |        1.92 |           52.90 |          3.91 | True       |
+| Llama3.2-1B     | Llama3.2-3B, Llama3.1-8B                       | multilingual |  128256 |                  1.40 |           2085.00 |           1215.00 |    1.40 |        1.92 |           52.90 |          3.91 | True       |
+| Gemma3-270M     | Gemma3-1B, Gemma3-4B                           | multilingual |  262145 |                  0.90 |           2089.00 |           1261.00 |    1.35 |        1.84 |           54.10 |          3.91 | True       |
+| Gemma4-E4B      |                                                | multilingual |  262144 |                  0.90 |           2089.00 |           1261.00 |    1.35 |        1.84 |           54.10 |          3.91 | True       |
+| Gemma4-E2B      |                                                | multilingual |  262144 |                  0.90 |           2089.00 |           1261.00 |    1.35 |        1.84 |           54.10 |          3.91 | True       |
+| GPT-4o (o200k)  |                                                | multilingual |  200019 |                  1.10 |           2103.00 |           1202.00 |    1.43 |        1.94 |           58.40 |          3.88 | True       |
+| TR-Gemma-9B     | Gemma2-2B                                      | turkish      |  256000 |                  1.10 |           2134.00 |           1258.00 |    1.38 |        1.89 |           55.90 |          3.82 | True       |
+| Qwen3.5-0.8B    | Qwen3.5-2B, Qwen3.5-4B, Qwen3.5-9B             | multilingual |  248077 |                  1.00 |           2210.00 |           1277.00 |    1.41 |        1.99 |           58.80 |          3.69 | True       |
+| Ministral3-3B   | Ministral3-8B                                  | multilingual |  131072 |                  1.30 |           2271.00 |           1245.00 |    1.49 |        2.11 |           63.00 |          3.59 | True       |
+| LFM3-1.7B       |                                                | multilingual |  125033 |                  1.40 |           2284.00 |           1233.00 |    1.51 |        2.12 |           61.40 |          3.57 | True       |
+| LFM2.5-2.6B     |                                                | multilingual |  125017 |                  1.40 |           2284.00 |           1233.00 |    1.51 |        2.12 |           61.40 |          3.57 | True       |
+| mGPT-1.3B       |                                                | multilingual |  100000 |                  2.00 |           2315.00 |           1327.00 |    1.42 |        2.09 |           62.80 |          3.53 | True       |
+| Qwen2.5-0.5B    | Qwen2.5-1.5B, Qwen2.5-3B, Qwen2.5-7B           | multilingual |  151665 |                  1.00 |           2454.00 |           1236.00 |    1.62 |        2.29 |           67.20 |          3.33 | True       |
+| Qwen3-0.6B      | Qwen3-1.7B, Qwen3-4B, Qwen3-8B, Trendyol-8B-T1 | multilingual |  151669 |                  1.00 |           2454.00 |           1236.00 |    1.62 |        2.29 |           67.20 |          3.33 | True       |
+| Granite4.0-350M | Granite4.0-1B, Granite4.1-3B, Granite4.1-8B    | multilingual |  100352 |                  0.30 |           2857.00 |           1215.00 |    1.92 |        2.69 |           76.80 |          2.86 | True       |
+| GPT-4 (cl100k)  |                                                | english      |  100277 |                  0.30 |           2857.00 |           1215.00 |    1.92 |        2.69 |           76.80 |          2.86 | True       |
+| Olmo3-7B        |                                                | english      |  100278 |                  0.30 |           2857.00 |           1215.00 |    1.92 |        2.69 |           76.80 |          2.86 | True       |
+| LFM2.5-230M     |                                                | multilingual |   64402 |                  0.80 |           3404.00 |           1239.00 |    2.24 |        3.23 |           83.00 |          2.40 | True       |
+| LFM2.5-350M     | LFM2.5-1.2B                                    | multilingual |   64400 |                  0.80 |           3404.00 |           1239.00 |    2.24 |        3.23 |           83.00 |          2.40 | True       |
+| GPT2-124M       |                                                | english      |   50257 |                  0.10 |           3665.00 |           1256.00 |    2.38 |        3.43 |           82.70 |          2.23 | True       |
+| SmolLM2-135M    | SmolLM2-360M                                   | english      |   49152 |                  0.10 |           3702.00 |           1288.00 |    2.34 |        3.45 |           84.30 |          2.20 | True       |
 
 ### Layer 2 - model statistics (chunk 512)
 
 | model           | group        |   params_m | dtype    | dataset   |   bits_per_byte |   bits_per_char |   bits_per_token |   perplexity |   top1_pct |   top10_pct |   initial_bits_per_tok |   cont_bits_per_tok |   cont_bits_pct | lossless_tokenizer   |   tokens_per_sec |
 |:----------------|:-------------|-----------:|:---------|:----------|----------------:|----------------:|-----------------:|-------------:|-----------:|------------:|-----------------------:|--------------------:|----------------:|:---------------------|-----------------:|
-| EuroLLM1.5-9B   | multilingual |       9152 | nf4      | flores_tr |            0.87 |            0.95 |             3.36 |        10.23 |      54.09 |       81.69 |                   5.24 |                1.62 |           19.87 | True                 |          4145.64 |
-| Gemma4-E4B      | multilingual |       7996 | bfloat16 | flores_tr |            0.88 |            0.96 |             3.45 |        10.90 |      51.72 |       80.26 |                   5.43 |                1.59 |           18.66 | True                 |          2801.21 |
-| Kumru-2B        | turkish      |       2375 | nf4      | flores_tr |            0.90 |            0.98 |             4.83 |        28.46 |      37.02 |       68.03 |                   6.61 |                2.78 |           17.93 | True                 |         15304.23 |
-| TR-Gemma-9B     | turkish      |       9242 | nf4      | flores_tr |            0.92 |            1.00 |             3.50 |        11.32 |      52.52 |       80.97 |                   5.62 |                1.60 |           18.96 | True                 |          3088.04 |
-| Ministral3-8B   | multilingual |       8918 | nf4      | flores_tr |            0.94 |            1.02 |             3.37 |        10.33 |      51.41 |       80.75 |                   5.54 |                1.58 |           22.83 | True                 |          4492.15 |
-| Qwen3.5-9B      | multilingual |       9653 | nf4      | flores_tr |            0.94 |            1.02 |             3.47 |        11.11 |      51.24 |       79.71 |                   5.70 |                1.66 |           21.35 | True                 |          3237.86 |
+| Bilge-9B        | turkish      |       9032 | nf4      | flores_tr |            0.84 |            0.92 |             5.05 |        33.22 |      42.53 |       71.46 |                   6.11 |                2.42 |            7.05 | True                 |          4012.17 |
+| EuroLLM1.5-9B   | multilingual |       9152 | nf4      | flores_tr |            0.87 |            0.95 |             3.36 |        10.23 |      54.09 |       81.69 |                   5.24 |                1.62 |           19.87 | True                 |          4142.77 |
+| Kumru-2B        | turkish      |       2375 | nf4      | flores_tr |            0.90 |            0.98 |             4.83 |        28.46 |      37.02 |       68.03 |                   6.61 |                2.78 |           17.93 | True                 |         15324.14 |
+| TR-Gemma-9B     | turkish      |       9242 | nf4      | flores_tr |            0.92 |            1.00 |             3.50 |        11.32 |      52.52 |       80.97 |                   5.62 |                1.60 |           18.96 | True                 |          3088.30 |
+| Gemma2-9B       | multilingual |       9242 | nf4      | flores_tr |            0.93 |            1.01 |             3.54 |        11.65 |      51.66 |       80.11 |                   5.71 |                1.63 |           19.12 | True                 |          2970.68 |
+| Ministral3-8B   | multilingual |       8918 | nf4      | flores_tr |            0.94 |            1.02 |             3.37 |        10.33 |      51.41 |       80.75 |                   5.54 |                1.58 |           22.83 | True                 |          4427.81 |
+| Qwen3.5-9B      | multilingual |       9653 | nf4      | flores_tr |            0.94 |            1.02 |             3.47 |        11.11 |      51.24 |       79.71 |                   5.70 |                1.66 |           21.35 | True                 |          3217.92 |
 | TR-GPT2-774M    | turkish      |        774 | bfloat16 | flores_tr |            0.96 |            1.04 |             5.18 |        36.22 |      37.09 |       64.84 |                   6.70 |                2.76 |           10.07 | True                 |         30961.11 |
-| TR-Llama-8B     | turkish      |       8030 | nf4      | flores_tr |            0.98 |            1.07 |             3.83 |        14.23 |      48.69 |       77.68 |                   6.14 |                1.66 |           19.17 | True                 |          4774.46 |
+| TR-Llama-8B     | turkish      |       8030 | nf4      | flores_tr |            0.98 |            1.07 |             3.83 |        14.23 |      48.69 |       77.68 |                   6.14 |                1.66 |           19.17 | True                 |          4611.54 |
 | Gemma4-E2B      | multilingual |       5123 | nf4      | flores_tr |            0.98 |            1.07 |             3.83 |        14.17 |      48.21 |       77.29 |                   6.01 |                1.84 |           19.37 | True                 |          9658.95 |
 | TR-GPT2-355M    | turkish      |        355 | bfloat16 | flores_tr |            0.98 |            1.07 |             5.29 |        39.15 |      36.49 |       63.98 |                   6.82 |                2.88 |           10.30 | True                 |         60794.89 |
+| Llama3-8B       | multilingual |       8030 | nf4      | flores_tr |            0.99 |            1.08 |             3.88 |        14.77 |      46.65 |       76.60 |                   6.09 |                1.83 |           20.83 | True                 |          4322.82 |
 | Qwen3.5-4B      | multilingual |       4660 | nf4      | flores_tr |            1.01 |            1.10 |             3.75 |        13.41 |      48.75 |       77.54 |                   6.07 |                1.86 |           22.24 | True                 |          4633.24 |
 | Ministral3-3B   | multilingual |       3849 | nf4      | flores_tr |            1.02 |            1.11 |             3.67 |        12.76 |      48.17 |       78.19 |                   5.96 |                1.81 |           24.07 | True                 |          9202.02 |
 | Gemma3-1B       | multilingual |       1000 | bfloat16 | flores_tr |            1.03 |            1.12 |             4.02 |        16.20 |      46.53 |       75.53 |                   6.32 |                1.95 |           19.61 | True                 |         18183.20 |
@@ -62,15 +76,17 @@
 | LFM2.5-350M     | multilingual |        354 | nf4      | flores_tr |            2.50 |            2.72 |             5.99 |        63.39 |      27.60 |       57.86 |                   8.93 |                4.73 |           51.47 | True                 |         63862.86 |
 | LFM2.5-230M     | multilingual |        230 | nf4      | flores_tr |            2.62 |            2.86 |             6.29 |        78.24 |      27.26 |       55.14 |                   9.35 |                4.92 |           50.99 | True                 |         83422.14 |
 | GPT2-124M       | english      |        124 | nf4      | flores_tr |            3.26 |            3.54 |             7.25 |       151.92 |      23.28 |       48.81 |                   9.43 |                6.52 |           58.06 | True                 |        115243.42 |
-| EuroLLM1.5-9B   | multilingual |       9152 | nf4      | wiki_tr   |            0.78 |            0.84 |             2.50 |         5.64 |      65.21 |       87.68 |                   4.16 |                1.34 |           21.42 | True                 |          4156.94 |
-| Gemma4-E4B      | multilingual |       7996 | bfloat16 | wiki_tr   |            0.83 |            0.89 |             2.71 |         6.53 |      61.41 |       85.73 |                   4.52 |                1.44 |           20.96 | True                 |          2852.43 |
-| TR-Gemma-9B     | turkish      |       9242 | nf4      | wiki_tr   |            0.86 |            0.93 |             2.79 |         6.91 |      61.29 |       85.95 |                   4.70 |                1.47 |           21.18 | True                 |          3097.86 |
-| Ministral3-8B   | multilingual |       8918 | nf4      | wiki_tr   |            0.87 |            0.94 |             2.73 |         6.64 |      60.34 |       85.34 |                   4.61 |                1.47 |           24.27 | True                 |          4496.93 |
-| Qwen3.5-9B      | multilingual |       9653 | nf4      | wiki_tr   |            0.89 |            0.96 |             2.76 |         6.77 |      60.55 |       85.06 |                   4.78 |                1.52 |           23.99 | True                 |          3236.42 |
-| Kumru-2B        | turkish      |       2375 | nf4      | wiki_tr   |            0.93 |            1.01 |             3.47 |        11.07 |      52.03 |       79.50 |                   5.31 |                2.30 |           24.11 | True                 |         15354.00 |
+| EuroLLM1.5-9B   | multilingual |       9152 | nf4      | wiki_tr   |            0.78 |            0.84 |             2.50 |         5.64 |      65.21 |       87.68 |                   4.16 |                1.34 |           21.42 | True                 |          4156.97 |
+| TR-Gemma-9B     | turkish      |       9242 | nf4      | wiki_tr   |            0.86 |            0.93 |             2.79 |         6.91 |      61.29 |       85.95 |                   4.70 |                1.47 |           21.18 | True                 |          3098.98 |
+| Bilge-9B        | turkish      |       9032 | nf4      | wiki_tr   |            0.86 |            0.93 |             3.94 |        15.39 |      54.96 |       79.72 |                   5.38 |                2.44 |           12.56 | True                 |          4071.33 |
+| Ministral3-8B   | multilingual |       8918 | nf4      | wiki_tr   |            0.87 |            0.94 |             2.73 |         6.64 |      60.34 |       85.34 |                   4.61 |                1.47 |           24.27 | True                 |          4464.45 |
+| Gemma2-9B       | multilingual |       9242 | nf4      | wiki_tr   |            0.88 |            0.95 |             2.85 |         7.20 |      60.67 |       85.37 |                   4.80 |                1.53 |           21.55 | True                 |          2982.67 |
+| Qwen3.5-9B      | multilingual |       9653 | nf4      | wiki_tr   |            0.89 |            0.96 |             2.76 |         6.77 |      60.55 |       85.06 |                   4.78 |                1.52 |           23.99 | True                 |          3221.83 |
+| Llama3-8B       | multilingual |       8030 | nf4      | wiki_tr   |            0.90 |            0.97 |             3.06 |         8.35 |      57.10 |       82.77 |                   5.00 |                1.64 |           21.80 | True                 |          4386.19 |
+| Kumru-2B        | turkish      |       2375 | nf4      | wiki_tr   |            0.93 |            1.01 |             3.47 |        11.07 |      52.03 |       79.50 |                   5.31 |                2.30 |           24.11 | True                 |         15401.37 |
 | Gemma4-E2B      | multilingual |       5123 | nf4      | wiki_tr   |            0.96 |            1.03 |             3.13 |         8.73 |      56.95 |       82.57 |                   5.19 |                1.76 |           22.21 | True                 |          9657.68 |
 | Ministral3-3B   | multilingual |       3849 | nf4      | wiki_tr   |            0.97 |            1.05 |             3.05 |         8.28 |      56.82 |       82.75 |                   5.07 |                1.74 |           25.65 | True                 |          9219.85 |
-| TR-Llama-8B     | turkish      |       8030 | nf4      | wiki_tr   |            0.97 |            1.05 |             3.30 |         9.83 |      55.40 |       81.47 |                   5.37 |                1.75 |           21.69 | True                 |          4774.14 |
+| TR-Llama-8B     | turkish      |       8030 | nf4      | wiki_tr   |            0.97 |            1.05 |             3.30 |         9.83 |      55.40 |       81.47 |                   5.37 |                1.75 |           21.69 | True                 |          4619.40 |
 | Qwen3.5-4B      | multilingual |       4660 | nf4      | wiki_tr   |            0.97 |            1.05 |             3.02 |         8.13 |      57.91 |       83.03 |                   5.15 |                1.74 |           25.12 | True                 |          4631.83 |
 | TR-GPT2-774M    | turkish      |        774 | bfloat16 | wiki_tr   |            1.01 |            1.09 |             4.25 |        19.02 |      46.57 |       71.99 |                   6.02 |                2.86 |           15.97 | True                 |         30813.12 |
 | Gemma3-1B       | multilingual |       1000 | bfloat16 | wiki_tr   |            1.03 |            1.11 |             3.37 |        10.34 |      54.71 |       80.70 |                   5.55 |                1.93 |           22.62 | True                 |         18186.85 |
@@ -103,10 +119,12 @@
 | model           | group        | dtype    |   wiki_tr |   wiki_tr_new |   gap_pct |
 |:----------------|:-------------|:---------|----------:|--------------:|----------:|
 | EuroLLM1.5-9B   | multilingual | nf4      |     0.780 |         0.855 |     9.542 |
-| Gemma4-E4B      | multilingual | bfloat16 |     0.828 |         0.866 |     4.550 |
 | TR-Gemma-9B     | turkish      | nf4      |     0.862 |         0.902 |     4.658 |
+| Bilge-9B        | turkish      | nf4      |     0.863 |         0.854 |    -1.033 |
 | Ministral3-8B   | multilingual | nf4      |     0.868 |         0.910 |     4.925 |
+| Gemma2-9B       | multilingual | nf4      |     0.881 |         0.929 |     5.482 |
 | Qwen3.5-9B      | multilingual | nf4      |     0.887 |         0.911 |     2.759 |
+| Llama3-8B       | multilingual | nf4      |     0.901 |         0.972 |     7.890 |
 | Kumru-2B        | turkish      | nf4      |     0.935 |         0.974 |     4.208 |
 | Gemma4-E2B      | multilingual | nf4      |     0.956 |         1.012 |     5.881 |
 | Ministral3-3B   | multilingual | nf4      |     0.969 |         1.013 |     4.506 |
@@ -142,25 +160,31 @@
 
 | label                       | group        |   bpb |   compress KB/s |   decompress KB/s |
 |:----------------------------|:-------------|------:|----------------:|------------------:|
+| Bilge-9B [ac]               | turkish      | 0.868 |           1.392 |             1.392 |
 | EuroLLM1.5-9B [ac]          | multilingual | 0.900 |           2.057 |             2.057 |
 | TR-Gemma-9B [ac]            | turkish      | 0.930 |           0.586 |             0.588 |
 | Kumru-2B [ac]               | turkish      | 0.932 |           7.752 |             7.765 |
+| Gemma2-9B [ac]              | multilingual | 0.952 |           0.571 |             0.570 |
 | Ministral3-8B [ac]          | multilingual | 0.965 |           2.189 |             2.191 |
 | Qwen3.5-9B [ac]             | multilingual | 0.979 |           0.737 |             0.737 |
 | TR-GPT2-774M [ac]           | turkish      | 0.999 |           7.833 |             7.915 |
 | TR-Llama-8B [ac]            | turkish      | 1.001 |           2.617 |             2.616 |
 | Gemma4-E2B [ac]             | multilingual | 1.011 |           1.838 |             1.837 |
 | TR-GPT2-355M [ac]           | turkish      | 1.024 |          12.610 |            12.788 |
+| Llama3-8B [ac]              | multilingual | 1.024 |           0.913 |             0.954 |
 | Gemma3-1B [ac]              | multilingual | 1.060 |           2.782 |             2.794 |
 | Ministral3-3B [ac]          | multilingual | 1.060 |           2.672 |             2.672 |
 | Qwen3.5-4B [ac]             | multilingual | 1.060 |           1.305 |             1.140 |
 | TR-GPT2-124M [ac]           | turkish      | 1.122 |          22.010 |            22.207 |
+| Bilge-9B [rank-xz]          | turkish      | 1.133 |           1.402 |             1.385 |
 | Granite4.1-8B [ac]          | multilingual | 1.160 |           1.791 |             1.792 |
 | Llama3.2-1B [ac]            | multilingual | 1.167 |           6.528 |             6.706 |
 | Qwen3.5-2B [ac]             | multilingual | 1.181 |           2.523 |             2.517 |
 | TR-Gemma-9B [rank-xz]       | turkish      | 1.200 |           0.612 |             0.607 |
 | EuroLLM1.5-9B [rank-xz]     | multilingual | 1.209 |           1.999 |             1.973 |
 | Kumru-2B [rank-xz]          | turkish      | 1.241 |           7.506 |             7.413 |
+| Bilge-9B [rank-zlib]        | turkish      | 1.246 |           1.403 |             1.387 |
+| Gemma2-9B [rank-xz]         | multilingual | 1.247 |           0.562 |             0.558 |
 | Gemma3-270M [ac]            | multilingual | 1.280 |           3.392 |             3.425 |
 | Ministral3-8B [rank-xz]     | multilingual | 1.296 |           2.117 |             2.102 |
 | TR-GPT2-774M [rank-xz]      | turkish      | 1.297 |           7.709 |             7.413 |
@@ -173,8 +197,10 @@
 | LFM2.5-2.6B [ac]            | multilingual | 1.335 |           3.772 |             3.781 |
 | Gemma4-E2B [rank-xz]        | multilingual | 1.343 |           1.703 |             1.678 |
 | EuroLLM1.5-9B [rank-zlib]   | multilingual | 1.350 |           2.007 |             1.974 |
+| Llama3-8B [rank-xz]         | multilingual | 1.355 |           0.946 |             0.940 |
 | Kumru-2B [rank-zlib]        | turkish      | 1.365 |           7.561 |             7.421 |
 | Qwen3.5-0.8B [ac]           | multilingual | 1.369 |           2.554 |             2.559 |
+| Gemma2-9B [rank-zlib]       | multilingual | 1.386 |           0.561 |             0.558 |
 | Gemma3-1B [rank-xz]         | multilingual | 1.393 |           2.621 |             2.465 |
 | Qwen3-0.6B [ac]             | multilingual | 1.402 |           4.072 |             4.043 |
 | Qwen3.5-4B [rank-xz]        | multilingual | 1.405 |           1.295 |             1.302 |
@@ -187,6 +213,7 @@
 | Qwen3.5-9B [rank-zlib]      | multilingual | 1.452 |           0.720 |             0.713 |
 | TR-GPT2-355M [rank-zlib]    | turkish      | 1.467 |          12.191 |            11.553 |
 | Gemma4-E2B [rank-zlib]      | multilingual | 1.489 |           1.703 |             1.676 |
+| Llama3-8B [rank-zlib]       | multilingual | 1.501 |           0.967 |             0.955 |
 | Llama3.2-1B [rank-xz]       | multilingual | 1.529 |           6.120 |             6.111 |
 | Gemma3-1B [rank-zlib]       | multilingual | 1.549 |           2.608 |             2.533 |
 | Qwen3.5-2B [rank-xz]        | multilingual | 1.550 |           2.280 |             2.242 |
@@ -209,6 +236,7 @@
 | Gemma3-270M [rank-zlib]     | multilingual | 1.850 |           3.261 |             0.259 |
 | LFM3-1.7B [rank-zlib]       | multilingual | 1.874 |           3.610 |             3.504 |
 | Olmo3-7B [rank-xz]          | english      | 1.875 |           0.702 |             0.688 |
+| ts_zip (CPU)                | classic      | 1.892 |           0.608 |             0.595 |
 | LFM2.5-2.6B [rank-zlib]     | multilingual | 1.897 |           3.614 |             3.473 |
 | Granite4.1-3B [rank-zlib]   | multilingual | 1.939 |           2.295 |             2.184 |
 | SmolLM3-3B [rank-xz]        | english      | 1.959 |           2.579 |             2.650 |
@@ -224,6 +252,8 @@
 | Granite4.0-1B [rank-zlib]   | multilingual | 2.263 |           2.725 |             2.677 |
 | Qwen2.5-0.5B [rank-zlib]    | multilingual | 2.275 |           4.712 |             4.586 |
 | SmolLM2-135M [ac]           | english      | 2.321 |           5.410 |             5.401 |
+| paq8px -9L                  | classic      | 2.352 |           4.149 |             4.183 |
+| cmix v21                    | classic      | 2.382 |           1.382 |             1.345 |
 | LFM2.5-350M [ac]            | multilingual | 2.574 |           6.562 |             6.663 |
 | SmolLM2-360M [rank-xz]      | english      | 2.593 |           4.703 |             4.531 |
 | ppmd o6                     | classic      | 2.605 |       11272.438 |          9701.685 |
@@ -245,6 +275,7 @@
 | LFM2.5-230M [rank-xz]       | multilingual | 3.355 |           6.781 |             6.091 |
 | LFM2.5-350M [rank-zlib]     | multilingual | 3.531 |           6.153 |             5.741 |
 | LFM2.5-230M [rank-zlib]     | multilingual | 3.671 |           6.796 |             6.089 |
+| nncp (CPU)                  | classic      | 3.969 |           5.952 |             5.800 |
 | GPT2-124M [rank-xz]         | english      | 4.032 |           9.120 |             8.355 |
 | GPT2-124M [rank-zlib]       | english      | 4.415 |           9.130 |             8.398 |
 
@@ -253,13 +284,16 @@
 | label                | group        |   bpb |   compress KB/s |   decompress KB/s |
 |:---------------------|:-------------|------:|----------------:|------------------:|
 | Kumru-2B [ac]        | turkish      | 1.149 |           7.541 |             7.561 |
+| Bilge-9B [ac]        | turkish      | 1.217 |           1.048 |             1.048 |
 | TR-GPT2-774M [ac]    | turkish      | 1.225 |           7.127 |             7.137 |
 | EuroLLM1.5-9B [ac]   | multilingual | 1.233 |           1.704 |             1.705 |
 | TR-Gemma-9B [ac]     | turkish      | 1.249 |           0.587 |             0.582 |
 | TR-GPT2-355M [ac]    | turkish      | 1.284 |          11.681 |            11.652 |
 | Qwen3.5-9B [ac]      | multilingual | 1.315 |           0.611 |             0.611 |
+| Gemma2-9B [ac]       | multilingual | 1.322 |           0.555 |             0.554 |
 | Ministral3-8B [ac]   | multilingual | 1.356 |           1.952 |             1.953 |
 | Gemma4-E2B [ac]      | multilingual | 1.360 |           1.802 |             1.800 |
+| Llama3-8B [ac]       | multilingual | 1.385 |           0.916 |             0.907 |
 | Gemma3-1B [ac]       | multilingual | 1.429 |           2.653 |             2.667 |
 | Qwen3.5-4B [ac]      | multilingual | 1.433 |           1.259 |             1.259 |
 | TR-GPT2-124M [ac]    | turkish      | 1.479 |          19.082 |            19.238 |
@@ -278,6 +312,9 @@
 | LFM2.5-2.6B [ac]     | multilingual | 1.941 |           3.193 |             3.194 |
 | Qwen2.5-0.5B [ac]    | multilingual | 2.004 |           5.384 |             5.563 |
 | Granite4.0-1B [ac]   | multilingual | 2.049 |           2.861 |             2.814 |
+| ts_zip (CPU)         | classic      | 2.214 |           0.696 |             0.703 |
+| paq8px -9L           | classic      | 2.226 |           4.275 |             4.274 |
+| cmix v21             | classic      | 2.254 |           1.354 |             1.356 |
 | SmolLM2-360M [ac]    | english      | 2.264 |           5.254 |             5.203 |
 | Granite4.0-350M [ac] | multilingual | 2.464 |           4.016 |             4.010 |
 | ppmd o6              | classic      | 2.493 |       12246.939 |         10383.849 |
@@ -291,6 +328,7 @@
 | zstd -22             | classic      | 3.081 |        7546.699 |       1302354.948 |
 | gzip -9              | classic      | 3.231 |       37205.533 |        317461.770 |
 | GPT2-124M [ac]       | english      | 3.317 |          10.171 |             9.884 |
+| nncp (CPU)           | classic      | 3.880 |           6.139 |             6.069 |
 
 ### Layer 3 - real codec on talk_tr (first 64 KB) vs. classic compressors
 
@@ -298,12 +336,15 @@
 |:---------------------|:-------------|------:|----------------:|------------------:|
 | EuroLLM1.5-9B [ac]   | multilingual | 1.037 |           1.732 |             1.734 |
 | Kumru-2B [ac]        | turkish      | 1.047 |           7.603 |             7.614 |
+| Bilge-9B [ac]        | turkish      | 1.047 |           1.142 |             1.143 |
 | TR-GPT2-774M [ac]    | turkish      | 1.073 |           7.491 |             7.506 |
 | TR-Gemma-9B [ac]     | turkish      | 1.075 |           0.595 |             0.586 |
 | TR-GPT2-355M [ac]    | turkish      | 1.099 |          11.918 |            12.088 |
+| Gemma2-9B [ac]       | multilingual | 1.114 |           0.559 |             0.558 |
 | Qwen3.5-9B [ac]      | multilingual | 1.119 |           0.704 |             0.703 |
 | Gemma4-E2B [ac]      | multilingual | 1.145 |           1.815 |             1.813 |
 | Ministral3-8B [ac]   | multilingual | 1.151 |           1.965 |             1.966 |
+| Llama3-8B [ac]       | multilingual | 1.168 |           0.910 |             0.907 |
 | Qwen3.5-4B [ac]      | multilingual | 1.196 |           1.308 |             1.322 |
 | Gemma3-1B [ac]       | multilingual | 1.206 |           2.776 |             2.749 |
 | Ministral3-3B [ac]   | multilingual | 1.247 |           2.363 |             2.364 |
@@ -323,7 +364,10 @@
 | Granite4.0-1B [ac]   | multilingual | 1.670 |           2.895 |             2.896 |
 | Qwen2.5-0.5B [ac]    | multilingual | 1.750 |           5.217 |             5.176 |
 | SmolLM2-360M [ac]    | english      | 1.951 |           5.249 |             5.169 |
+| ts_zip (CPU)         | classic      | 2.030 |           0.621 |             0.736 |
 | Granite4.0-350M [ac] | multilingual | 2.122 |           4.123 |             4.044 |
+| paq8px -9L           | classic      | 2.142 |           4.370 |             4.361 |
+| cmix v21             | classic      | 2.166 |           1.461 |             1.470 |
 | LFM2.5-1.2B [ac]     | multilingual | 2.194 |           6.362 |             6.378 |
 | SmolLM2-135M [ac]    | english      | 2.267 |           5.406 |             5.337 |
 | ppmd o6              | classic      | 2.446 |       12737.667 |         10256.954 |
@@ -335,11 +379,14 @@
 | zstd -22             | classic      | 2.960 |        6864.495 |       1361615.243 |
 | gzip -9              | classic      | 3.106 |       40020.761 |        352757.016 |
 | GPT2-124M [ac]       | english      | 3.192 |           9.914 |            10.005 |
+| nncp (CPU)           | classic      | 4.037 |           6.086 |             6.092 |
 
 ### Layer 3 - real codec on wiki_en (first 64 KB) vs. classic compressors
 
 | label                | group        |   bpb |   compress KB/s |   decompress KB/s |
 |:---------------------|:-------------|------:|----------------:|------------------:|
+| Llama3-8B [ac]       | multilingual | 0.790 |           0.964 |             0.983 |
+| Gemma2-9B [ac]       | multilingual | 0.823 |           0.587 |             0.587 |
 | EuroLLM1.5-9B [ac]   | multilingual | 0.824 |           1.947 |             1.946 |
 | TR-Llama-8B [ac]     | turkish      | 0.825 |           3.242 |             3.259 |
 | TR-Gemma-9B [ac]     | turkish      | 0.840 |           0.631 |             0.631 |
@@ -356,6 +403,7 @@
 | Granite4.1-3B [ac]   | multilingual | 0.926 |           2.462 |             2.454 |
 | LFM3-1.7B [ac]       | multilingual | 0.952 |           3.754 |             3.757 |
 | Gemma3-1B [ac]       | multilingual | 0.956 |           3.230 |             3.151 |
+| Bilge-9B [ac]        | turkish      | 0.964 |           0.920 |             0.915 |
 | Qwen3.5-2B [ac]      | multilingual | 0.978 |           2.580 |             2.580 |
 | Granite4.0-1B [ac]   | multilingual | 1.008 |           3.193 |             3.124 |
 | LFM2.5-1.2B [ac]     | multilingual | 1.019 |           7.223 |             7.275 |
@@ -368,26 +416,33 @@
 | LFM2.5-350M [ac]     | multilingual | 1.174 |           7.326 |             7.355 |
 | Granite4.0-350M [ac] | multilingual | 1.184 |           4.244 |             4.202 |
 | LFM2.5-230M [ac]     | multilingual | 1.230 |           7.927 |             8.017 |
+| ts_zip (CPU)         | classic      | 1.233 |           1.300 |             1.400 |
 | Kumru-2B [ac]        | turkish      | 1.268 |           3.863 |             3.865 |
 | GPT2-124M [ac]       | english      | 1.305 |          11.582 |            11.711 |
 | TR-GPT2-774M [ac]    | turkish      | 1.675 |           4.027 |             4.037 |
 | TR-GPT2-355M [ac]    | turkish      | 1.743 |           6.495 |             6.405 |
 | TR-GPT2-124M [ac]    | turkish      | 1.975 |          10.990 |            10.696 |
+| paq8px -9L           | classic      | 2.137 |           4.270 |             4.285 |
+| cmix v21             | classic      | 2.153 |           1.475 |             1.492 |
 | ppmd o6              | classic      | 2.532 |       12495.053 |         10507.663 |
 | brotli -11           | classic      | 2.598 |        1374.197 |        350145.801 |
 | bzip2 -9             | classic      | 2.837 |       22307.525 |         48121.712 |
 | xz -9e               | classic      | 2.930 |        1804.805 |         76292.381 |
 | zstd -22             | classic      | 3.024 |        7841.031 |       1480179.464 |
 | gzip -9              | classic      | 3.182 |       36983.595 |        350209.036 |
+| nncp (CPU)           | classic      | 4.186 |           3.768 |             3.769 |
 
 ### Layer 3 - real codec on wiki_tr (first 64 KB) vs. classic compressors
 
 | label                       | group        |   bpb |   compress KB/s |   decompress KB/s |
 |:----------------------------|:-------------|------:|----------------:|------------------:|
 | EuroLLM1.5-9B [ac]          | multilingual | 0.746 |           1.830 |             1.833 |
+| Bilge-9B [ac]               | turkish      | 0.776 |           1.141 |             1.142 |
 | TR-Gemma-9B [ac]            | turkish      | 0.804 |           0.591 |             0.592 |
 | Ministral3-8B [ac]          | multilingual | 0.811 |           2.058 |             2.063 |
+| Gemma2-9B [ac]              | multilingual | 0.816 |           0.555 |             0.558 |
 | Qwen3.5-9B [ac]             | multilingual | 0.828 |           0.705 |             0.704 |
+| Llama3-8B [ac]              | multilingual | 0.856 |           0.954 |             0.923 |
 | Kumru-2B [ac]               | turkish      | 0.858 |           7.371 |             7.380 |
 | Gemma4-E2B [ac]             | multilingual | 0.893 |           1.815 |             1.810 |
 | Ministral3-3B [ac]          | multilingual | 0.900 |           2.675 |             2.673 |
@@ -399,13 +454,17 @@
 | Granite4.1-8B [ac]          | multilingual | 0.992 |           1.759 |             1.760 |
 | EuroLLM1.5-9B [rank-xz]     | multilingual | 1.016 |           1.786 |             1.784 |
 | Llama3.2-1B [ac]            | multilingual | 1.025 |           6.178 |             6.413 |
+| Bilge-9B [rank-xz]          | turkish      | 1.036 |           1.124 |             1.123 |
 | Qwen3.5-2B [ac]             | multilingual | 1.039 |           2.489 |             2.478 |
 | TR-Gemma-9B [rank-xz]       | turkish      | 1.056 |           0.548 |             0.551 |
+| Gemma2-9B [rank-xz]         | multilingual | 1.092 |           0.549 |             0.548 |
 | Ministral3-8B [rank-xz]     | multilingual | 1.098 |           1.993 |             1.998 |
 | LFM3-1.7B [ac]              | multilingual | 1.098 |           3.689 |             3.682 |
 | Qwen3.5-9B [rank-xz]        | multilingual | 1.116 |           0.690 |             0.689 |
 | LFM2.5-2.6B [ac]            | multilingual | 1.123 |           3.543 |             3.548 |
 | EuroLLM1.5-9B [rank-zlib]   | multilingual | 1.139 |           1.790 |             1.784 |
+| Bilge-9B [rank-zlib]        | turkish      | 1.140 |           1.126 |             1.123 |
+| Llama3-8B [rank-xz]         | multilingual | 1.143 |           0.948 |             0.947 |
 | TR-GPT2-124M [ac]           | turkish      | 1.151 |          19.610 |            20.389 |
 | Granite4.1-3B [ac]          | multilingual | 1.152 |           2.370 |             2.320 |
 | Kumru-2B [rank-xz]          | turkish      | 1.152 |           6.967 |             6.991 |
@@ -415,6 +474,7 @@
 | TR-Llama-8B [rank-xz]       | turkish      | 1.205 |           2.287 |             2.304 |
 | Ministral3-3B [rank-xz]     | multilingual | 1.207 |           2.535 |             2.529 |
 | Qwen3.5-4B [rank-xz]        | multilingual | 1.210 |           1.230 |             1.236 |
+| Gemma2-9B [rank-zlib]       | multilingual | 1.224 |           0.548 |             0.548 |
 | TR-GPT2-774M [rank-xz]      | turkish      | 1.228 |           7.070 |             6.938 |
 | Ministral3-8B [rank-zlib]   | multilingual | 1.231 |           1.993 |             2.000 |
 | Qwen3.5-0.8B [ac]           | multilingual | 1.232 |           2.545 |             2.530 |
@@ -423,6 +483,7 @@
 | Gemma3-1B [rank-xz]         | multilingual | 1.269 |           2.517 |             2.475 |
 | TR-GPT2-355M [rank-xz]      | turkish      | 1.271 |          11.119 |            11.045 |
 | Kumru-2B [rank-zlib]        | turkish      | 1.280 |           7.041 |             6.992 |
+| Llama3-8B [rank-zlib]       | multilingual | 1.282 |           0.928 |             0.931 |
 | Qwen3-0.6B [ac]             | multilingual | 1.292 |           4.030 |             4.061 |
 | TR-Llama-8B [rank-zlib]     | turkish      | 1.339 |           2.290 |             2.303 |
 | Gemma4-E2B [rank-zlib]      | multilingual | 1.341 |           1.665 |             1.676 |
@@ -462,10 +523,13 @@
 | Qwen2.5-0.5B [rank-xz]      | multilingual | 1.915 |           4.676 |             4.496 |
 | Granite4.0-350M [ac]        | multilingual | 1.925 |           4.037 |             4.067 |
 | LFM2.5-1.2B [ac]            | multilingual | 1.932 |           6.420 |             6.421 |
+| ts_zip (CPU)                | classic      | 1.935 |           0.923 |             0.947 |
 | SmolLM3-3B [rank-zlib]      | english      | 1.943 |           2.579 |             2.537 |
 | Granite4.0-1B [rank-zlib]   | multilingual | 2.071 |           2.698 |             2.668 |
 | Qwen2.5-0.5B [rank-zlib]    | multilingual | 2.123 |           4.709 |             4.538 |
+| paq8px -9L                  | classic      | 2.129 |           4.286 |             4.140 |
 | SmolLM2-135M [ac]           | english      | 2.142 |           5.485 |             5.566 |
+| cmix v21                    | classic      | 2.153 |           1.187 |             1.295 |
 | LFM2.5-350M [ac]            | multilingual | 2.354 |           6.657 |             6.606 |
 | SmolLM2-360M [rank-xz]      | english      | 2.413 |           4.886 |             4.718 |
 | Granite4.0-350M [rank-xz]   | multilingual | 2.465 |           3.822 |             3.614 |
@@ -489,17 +553,21 @@
 | LFM2.5-230M [rank-zlib]     | multilingual | 3.412 |           6.845 |             6.315 |
 | GPT2-124M [rank-xz]         | english      | 3.665 |           9.173 |             8.651 |
 | GPT2-124M [rank-zlib]       | english      | 4.032 |           9.328 |             8.533 |
+| nncp (CPU)                  | classic      | 4.134 |           3.489 |             3.674 |
 
 ### Layer 3 - real codec on wiki_tr_new (first 64 KB) vs. classic compressors
 
 | label                | group        |   bpb |   compress KB/s |   decompress KB/s |
 |:---------------------|:-------------|------:|----------------:|------------------:|
+| Bilge-9B [ac]        | turkish      | 0.881 |           1.385 |             1.387 |
 | EuroLLM1.5-9B [ac]   | multilingual | 0.912 |           2.057 |             2.057 |
 | Qwen3.5-9B [ac]      | multilingual | 0.938 |           0.736 |             0.736 |
 | TR-Gemma-9B [ac]     | turkish      | 0.946 |           0.603 |             0.607 |
 | Ministral3-8B [ac]   | multilingual | 0.950 |           2.062 |             2.063 |
+| Gemma2-9B [ac]       | multilingual | 0.968 |           0.571 |             0.572 |
 | Kumru-2B [ac]        | turkish      | 1.005 |           7.750 |             7.745 |
 | Qwen3.5-4B [ac]      | multilingual | 1.031 |           1.379 |             1.381 |
+| Llama3-8B [ac]       | multilingual | 1.037 |           0.934 |             0.922 |
 | Ministral3-3B [ac]   | multilingual | 1.050 |           2.670 |             2.672 |
 | Gemma4-E2B [ac]      | multilingual | 1.056 |           1.840 |             1.834 |
 | TR-Llama-8B [ac]     | turkish      | 1.062 |           2.617 |             2.616 |
@@ -520,8 +588,11 @@
 | Granite4.0-1B [ac]   | multilingual | 1.448 |           2.883 |             2.892 |
 | SmolLM3-3B [ac]      | english      | 1.479 |           2.615 |             2.685 |
 | Qwen2.5-0.5B [ac]    | multilingual | 1.562 |           5.353 |             5.324 |
+| paq8px -9L           | classic      | 1.741 |           4.242 |             4.318 |
+| cmix v21             | classic      | 1.761 |           1.395 |             1.489 |
 | SmolLM2-360M [ac]    | english      | 1.839 |           5.154 |             5.199 |
 | Granite4.0-350M [ac] | multilingual | 1.871 |           4.058 |             4.084 |
+| ts_zip (CPU)         | classic      | 1.918 |           0.933 |             0.956 |
 | ppmd o6              | classic      | 1.964 |       14072.921 |         10943.370 |
 | LFM2.5-1.2B [ac]     | multilingual | 2.062 |           6.443 |             6.483 |
 | SmolLM2-135M [ac]    | english      | 2.125 |           5.422 |             5.460 |
@@ -533,3 +604,4 @@
 | LFM2.5-230M [ac]     | multilingual | 2.501 |           7.324 |             7.466 |
 | gzip -9              | classic      | 2.655 |       39615.188 |        404930.023 |
 | GPT2-124M [ac]       | english      | 3.108 |           9.997 |            10.069 |
+| nncp (CPU)           | classic      | 3.798 |           3.450 |             3.418 |

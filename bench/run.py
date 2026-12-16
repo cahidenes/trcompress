@@ -9,9 +9,11 @@ Usage:
   python bench/run.py --models TR-GPT2-124M Qwen2.5-0.5B --datasets wiki_tr flores_tr --kb 16
   python bench/run.py --models TR-GPT2-124M --chunks 64 128 256 512 --coders ac     # ablation
   python bench/run.py --models Qwen3-4B --device cuda --dtype bfloat16             # on a GPU
+  python bench/run.py --models Bilge-9B --device cuda --dtype nf4 --contexts 0 256 512  # context
 """
 
 import argparse
+import itertools
 import json
 import platform
 import resource
@@ -40,34 +42,38 @@ def single(args) -> None:
     import torch
 
     from bench.registry import by_label
-    from trcompress.codec import RoundTripError, Stats, compress, decompress
-    from trcompress.model import LM, split_chunks, tokenize
+    from trcompress.codec import RoundTripError, Stats, compress, decompress, plan
+    from trcompress.model import LM, tokenize
 
     e = by_label(args.models[0])
     t0 = time.perf_counter()
     cuda = args.device != "cpu"
     lm = LM.load(e.hf_id, threads=args.threads, dtype=args.dtype, device=args.device,
-                 gpu_mem_gb=args.gpu_mem_gb)
+                 gpu_mem_gb=args.gpu_mem_gb, nf4_skip=e.nf4_skip)
     load_s = time.perf_counter() - t0
     hw = torch.cuda.get_device_name(0) if cuda else (platform.processor() or platform.machine())
     for ds in args.datasets:
         text = load_text(ds, args.kb)
         ids = tokenize(lm.tok, text)
-        for L in args.chunks:
-            if L >= lm.max_context:
+        for L, K in itertools.product(args.chunks, args.contexts):
+            if len(lm.prefix) + K + L > lm.max_context:
                 continue
-            chunks = split_chunks(ids, L)
-            # In batches like the coder itself: all chunks in one forward pass OOMs 7-9B models.
-            sb = min(args.batches)
-            ideal_bits = float(sum(b.sum() for i in range(0, len(chunks), sb)
-                                   for b, _ in lm.chunk_logprobs(chunks[i : i + sb])))
             for B in args.batches:
+                # ideal size = cross-entropy on exactly the codec's layout (streams + context),
+                # computed teacher-forced round by round (one round at a time fits 7-9B models)
+                ideal_bits = 0.0
+                for rnd in plan(len(ids), L, B, K):
+                    for i in range(0, len(rnd), min(args.batches)):
+                        part = rnd[i : i + min(args.batches)]
+                        ideal_bits += float(sum(b.sum() for b, _ in lm.chunk_logprobs(
+                            [ids[p.start : p.start + p.length] for p in part],
+                            contexts=[ids[p.start - p.ctx : p.start] for p in part])))
                 for coder in args.coders:
                     if cuda:
                         torch.cuda.reset_peak_memory_stats()
                     st = Stats()
                     try:
-                        blob = compress(lm, text, coder=coder, chunk_len=L, batch=B, stats=st)
+                        blob = compress(lm, text, coder=coder, chunk_len=L, batch=B, context=K, stats=st)
                     except RoundTripError:
                         print(json.dumps({"model": e.label, "dataset": ds, "error": "tokenizer not lossless"}))
                         break
@@ -77,9 +83,9 @@ def single(args) -> None:
                     n = st.n_bytes
                     row = {
                         "model": e.label, "group": e.group, "params_m": e.params_m, "dataset": ds,
-                        "device": "cuda" if cuda else "cpu", "dtype": args.dtype, "hardware": hw,
+                        "device": "cuda" if cuda else "cpu", "dtype": args.dtype + ("-skip" if args.dtype == "nf4" and e.nf4_skip else ""), "hardware": hw,
                         "threads": torch.get_num_threads(), "gpu_mem_gb": args.gpu_mem_gb or 0,
-                        "coder": coder, "chunk_len": L, "batch": B, "bytes": n, "tokens": st.n_tokens,
+                        "coder": coder, "chunk_len": L, "batch": B, "context": K, "bytes": n, "tokens": st.n_tokens,
                         "compressed": st.total_bytes, "payload": st.payload_bytes, "header": st.header_bytes,
                         "bits_per_byte": 8 * st.total_bytes / n,
                         "payload_bits_per_byte": 8 * st.payload_bytes / n,
@@ -104,6 +110,8 @@ def main():
     ap.add_argument("--coders", nargs="+", default=["ac", "rank-zlib", "rank-xz"])
     ap.add_argument("--chunks", type=int, nargs="+", default=[512])
     ap.add_argument("--batches", type=int, nargs="+", default=[8])
+    ap.add_argument("--contexts", type=int, nargs="+", default=[0],
+                    help="tokens of preceding text each chunk is conditioned on")
     ap.add_argument("--kb", type=int, default=16, help="KB of each dataset to compress (0 = all)")
     ap.add_argument("--threads", type=int)
     ap.add_argument("--device", default="cpu")
@@ -120,7 +128,8 @@ def main():
     for m in args.models:
         cmd = [sys.executable, __file__, "--single", "--models", m, "--datasets", *args.datasets,
                "--coders", *args.coders, "--chunks", *map(str, args.chunks),
-               "--batches", *map(str, args.batches), "--kb", str(args.kb),
+               "--batches", *map(str, args.batches), "--contexts", *map(str, args.contexts),
+               "--kb", str(args.kb),
                "--device", args.device, "--dtype", args.dtype]
         if args.gpu_mem_gb:
             cmd += ["--gpu-mem-gb", str(args.gpu_mem_gb)]
@@ -134,14 +143,15 @@ def main():
                 failed.append(m)
                 continue
             print(f"{row['model']:14s} {row['device']:4s} {row['dataset']:11s} {row['coder']:9s} L={row['chunk_len']:4d} "
-                  f"B={row['batch']:2d}  {row['bits_per_byte']:.3f} bpb (ideal {row['ideal_bits_per_byte']:.3f}, "
+                  f"B={row['batch']:2d} K={row['context']:4d}  {row['bits_per_byte']:.3f} bpb (ideal {row['ideal_bits_per_byte']:.3f}, "
                   f"overhead {row['coding_overhead_pct']:+.2f}%)  enc {row['compress_kBps']:.2f} KB/s  "
                   f"dec {row['decompress_kBps']:.2f} KB/s  ok={row['roundtrip_ok']}  "
                   f"{row['peak_rss_mb']:.0f} MB", flush=True)
             df = pd.DataFrame([row])
             if out.exists():
                 df = pd.concat([pd.read_csv(out), df], ignore_index=True)
-                keys = ["model", "dataset", "coder", "chunk_len", "batch", "device", "dtype"]
+                df["context"] = df["context"].fillna(0).astype(int)  # rows from before `context`
+                keys = ["model", "dataset", "bytes", "coder", "chunk_len", "batch", "context", "device", "dtype"]
                 df = df.drop_duplicates(subset=[k for k in keys if k in df.columns], keep="last")
             df.to_csv(out, index=False)
         err = proc.stderr.read()

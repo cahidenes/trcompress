@@ -19,6 +19,7 @@ Usage:
 
 import argparse
 import gc
+import itertools
 import platform
 import re
 import sys
@@ -63,7 +64,8 @@ def bootstrap_bpb(chunk_bits: np.ndarray, chunk_bytes: np.ndarray, n: int = 2000
     return float(lo), float(hi), float(est.std(ddof=1))
 
 
-def run_one(lm: LM, text: str, chunk_len: int, batch: int = 4) -> dict:
+def run_one(lm: LM, text: str, chunk_len: int, batch: int = 4, context: int = 0,
+            dump: Path | None = None) -> dict:
     tok = lm.tok
     enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
     ids, spans = enc["input_ids"], enc["offset_mapping"]
@@ -74,13 +76,20 @@ def run_one(lm: LM, text: str, chunk_len: int, batch: int = 4) -> dict:
     bits_l, ranks_l = [], []
     t0 = time.perf_counter()
     for i in range(0, len(chunks), batch):
-        for bits, ranks in lm.chunk_logprobs(chunks[i : i + batch], want_rank=True):
+        # sliding window: chunk k also sees up to `context` tokens before it (not scored)
+        ctx = [ids[max(0, k * chunk_len - context) : k * chunk_len] for k in range(i, min(i + batch, len(chunks)))]
+        for bits, ranks in lm.chunk_logprobs(chunks[i : i + batch], want_rank=True, contexts=ctx):
             bits_l.append(bits)
             ranks_l.append(ranks)
     secs = time.perf_counter() - t0
     bits = np.concatenate(bits_l)
     ranks = np.concatenate(ranks_l)
     pos = np.concatenate([np.arange(len(c)) for c in chunks])
+    if dump is not None:  # per-token bits + character spans, for paired tests / word-level analysis
+        dump.parent.mkdir(parents=True, exist_ok=True)
+        sp = np.asarray(spans, dtype=np.int32).reshape(-1, 2)
+        np.savez_compressed(dump, bits=bits.astype(np.float32), ranks=ranks.astype(np.int32),
+                            start=sp[:, 0], end=sp[:, 1], kind=kinds, pos=pos.astype(np.int32))
     # bytes covered by each chunk: from its first token's start offset to the next chunk's
     starts = [0] + [spans[i][0] for i in range(chunk_len, len(ids), chunk_len)] + [len(text)]
     chunk_bytes = np.array([len(text[a:b].encode("utf-8")) for a, b in zip(starts[:-1], starts[1:])], float)
@@ -138,7 +147,9 @@ def append_csv(path: Path, rows: list[dict]) -> None:
     df = pd.DataFrame(rows)
     if path.exists():
         df = pd.concat([pd.read_csv(path), df], ignore_index=True)
-        keys = [c for c in ["model", "dataset", "chunk_len", "dtype", "pos_lo"] if c in df.columns]
+        if "context" in df.columns:
+            df["context"] = df["context"].fillna(0).astype(int)  # rows from before `context`
+        keys = [c for c in ["model", "dataset", "chunk_len", "context", "dtype", "pos_lo"] if c in df.columns]
         df = df.drop_duplicates(subset=keys, keep="last")
     df.to_csv(path, index=False)
 
@@ -154,6 +165,10 @@ def main():
     ap.add_argument("--gpu-mem-gb", type=float, help="GPU weight budget; the rest is CPU-offloaded")
     ap.add_argument("--batch", type=int, help="chunks per forward pass (default: 4096 // chunk_len)")
     ap.add_argument("--max-kb", type=int, default=0, help="truncate each dataset (0 = full)")
+    ap.add_argument("--context", type=int, nargs="*", default=[0],
+                    help="sliding window: tokens before each chunk it is conditioned on (not scored)")
+    ap.add_argument("--dump", action="store_true",
+                    help="save per-token bits to results/tokbits/<model>__<dataset>__L<chunk>_K<context>_<dtype>.npz")
     ap.add_argument("--threads", type=int)
     args = ap.parse_args()
 
@@ -180,12 +195,13 @@ def main():
             torch.cuda.reset_peak_memory_stats()
         try:
             lm = LM.load(e.hf_id, threads=args.threads, dtype=args.dtype,
-                         device=args.device, gpu_mem_gb=args.gpu_mem_gb)
+                         device=args.device, gpu_mem_gb=args.gpu_mem_gb, nf4_skip=e.nf4_skip)
         except Exception as ex:
             print(f"!! {e.label}: {type(ex).__name__}: {ex}"[:300], flush=True)
             failed.append(e.label)
             continue
         load_s = time.time() - t0
+        dt = args.dtype + ("-skip" if args.dtype == "nf4" and e.nf4_skip else "")  # recorded dtype
         dmap = getattr(lm.model, "hf_device_map", None) or {}
         offloaded = sum(1 for d in dmap.values() if d in ("cpu", "disk"))
         diff = lm.check_sliced_head()
@@ -197,22 +213,24 @@ def main():
             failed.append(e.label)
             continue
         for name, text in texts.items():
-            for L in args.chunk:
-                if L >= lm.max_context:
+            for L, K in itertools.product(args.chunk, args.context):
+                if len(lm.prefix) + K + L > lm.max_context:
                     continue
-                bs = args.batch or max(1, 4096 // L)
-                row, pos_rows = run_one(lm, text, L, bs)
+                bs = args.batch or max(1, 4096 // (L + K))
+                dump = RESULTS / "tokbits" / f"{e.label}__{name}__L{L}_K{K}_{dt}.npz" if args.dump else None
+                row, pos_rows = run_one(lm, text, L, bs, K, dump)
                 meta = {"model": e.label, "hf_id": e.hf_id, "group": e.group, "params_m": e.params_m,
-                        "dataset": name, "chunk_len": L, "dtype": args.dtype,
+                        "dataset": name, "chunk_len": L, "context": K, "dtype": dt,
                         "device": "cuda" if cuda else "cpu", "hardware": hw, "batch": bs,
                         "offloaded_modules": offloaded, "sliced_head_diff": diff, "load_s": load_s,
                         "peak_vram_gb": torch.cuda.max_memory_allocated() / 2**30 if cuda else 0.0,
                         "torch": torch.__version__, "date": time.strftime("%Y-%m-%d")}
                 append_csv(RESULTS / "entropy.csv", [{**meta, **row}])
                 append_csv(RESULTS / "entropy_positions.csv",
-                           [{"model": e.label, "dataset": name, "chunk_len": L, "dtype": args.dtype, **p}
+                           [{"model": e.label, "dataset": name, "chunk_len": L, "context": K,
+                             "dtype": dt, **p}
                             for p in pos_rows])
-                print(f"   {name:12s} L={L:5d}  {row['bits_per_byte']:.3f} bpb "
+                print(f"   {name:12s} L={L:5d} K={K:5d}  {row['bits_per_byte']:.3f} bpb "
                       f"[{row['bpb_ci95_lo']:.3f}, {row['bpb_ci95_hi']:.3f}]  "
                       f"{row['bits_per_char']:.3f} bpc  top1={row['top1_pct']:.1f}%  "
                       f"cont-bits={row['cont_bits_pct']:.0f}%  ({row['tokens_per_sec']:.0f} tok/s)",

@@ -1,0 +1,11 @@
+model,variant,skip,dataset,kb,bits_per_byte,top1_pct,linear4bit_modules,peak_vram_gb
+Gemma4-E4B,all linear (default),,wiki_tr,48,1.2993170402618779,43.33568406205924,592,9.487775325775146
+Gemma4-E4B,all linear (default),,wiki_en,48,1.2955199950426108,39.03324259671698,592,9.490216732025146
+Gemma4-E4B,per-layer projections,per_layer_input_gate per_layer_projection per_layer_model_projection,wiki_tr,48,1.016950308879322,51.5867418899859,507,9.601473808288574
+Gemma4-E4B,per-layer projections,per_layer_input_gate per_layer_projection per_layer_model_projection,wiki_en,48,0.9730485171091751,47.00981605213231,507,9.603915214538574
+Gemma4-E4B,per-layer + k/v,per_layer_input_gate per_layer_projection per_layer_model_projection k_proj v_proj,wiki_tr,48,0.9179329340129516,55.211565585331456,447,9.719365119934082
+Gemma4-E4B,per-layer + k/v,per_layer_input_gate per_layer_projection per_layer_model_projection k_proj v_proj,wiki_en,48,0.9040980016897892,49.36896807720861,447,9.720829963684082
+Gemma4-E4B,per-layer + attention,per_layer_input_gate per_layer_projection per_layer_model_projection q_proj k_proj v_proj o_proj,wiki_tr,48,0.8511066558147146,57.7574047954866,363,10.411280632019043
+Gemma4-E4B,per-layer + attention,per_layer_input_gate per_layer_projection per_layer_model_projection q_proj k_proj v_proj o_proj,wiki_en,48,0.8521584431442298,50.969232038274356,363,10.413722038269043
+Gemma4-E4B,per-layer + mlp,per_layer_input_gate per_layer_projection per_layer_model_projection gate_proj up_proj down_proj,wiki_tr,48,0.8716593432365797,57.1509167842031,381,14.01303482055664
+Gemma4-E4B,per-layer + mlp,per_layer_input_gate per_layer_projection per_layer_model_projection gate_proj up_proj down_proj,wiki_en,48,0.8618319022490711,51.08471500453683,381,14.01547622680664

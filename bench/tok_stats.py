@@ -172,8 +172,14 @@ def main():
     if {"flores_tr", "flores_en"} <= set(texts):
         piv = df.pivot(index="tokenizer", columns="dataset", values="tokens")
         vdf["flores_tr_en_token_ratio"] = vdf["tokenizer"].map(piv["flores_tr"] / piv["flores_en"])
-    df.to_csv(RESULTS / "tokenizers.csv", index=False)
-    vdf.to_csv(RESULTS / "tokenizer_vocab.csv", index=False)
+    out = RESULTS / "tokenizers.csv"
+    if out.exists():  # keep rows of datasets / tokenizers not measured now
+        old = pd.read_csv(out)
+        redone = old.dataset.isin(df.dataset) & old.tokenizer.isin(df.tokenizer)
+        df = pd.concat([old[~redone], df], ignore_index=True)
+    df.to_csv(out, index=False)
+    if "flores_tr_en_token_ratio" in vdf:  # a full run; partial ones leave the vocab table alone
+        vdf.to_csv(RESULTS / "tokenizer_vocab.csv", index=False)
     print(f"wrote {RESULTS / 'tokenizers.csv'} and {RESULTS / 'tokenizer_vocab.csv'}")
 
 

@@ -55,12 +55,13 @@ class LM:
 
     @classmethod
     def load(cls, name: str, threads: int | None = None, dtype=torch.float32, device: str = "cpu",
-             gpu_mem_gb: float | None = None) -> "LM":
+             gpu_mem_gb: float | None = None, nf4_skip: tuple[str, ...] = ()) -> "LM":
         """`device="cuda"` puts the whole model on the GPU. With `gpu_mem_gb`, layers that do not
         fit in that budget are kept in CPU RAM and streamed in by accelerate (same weights, same
         dtype: slower, but numerically the same model - used for 7-9B models on a 16 GB card).
         `dtype` is a torch dtype or its name; "nf4" loads 4-bit NF4 weights (bitsandbytes, bf16
-        compute, CUDA only). bitsandbytes keeps the LM head in bf16."""
+        compute, CUDA only). bitsandbytes keeps the LM head in bf16; `nf4_skip` lists more module
+        name patterns (transformers' skip-module syntax) to keep in bf16."""
         if threads:
             torch.set_num_threads(threads)
         torch.use_deterministic_algorithms(True)
@@ -72,7 +73,8 @@ class LM:
             from transformers import BitsAndBytesConfig
             kw = {"quantization_config": BitsAndBytesConfig(
                       load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                      bnb_4bit_compute_dtype=torch.bfloat16),
+                      bnb_4bit_compute_dtype=torch.bfloat16,
+                      llm_int8_skip_modules=["lm_head", *nf4_skip] if nf4_skip else None),
                   "device_map": {"": device}}
             dtype = torch.bfloat16
         elif isinstance(dtype, str):
@@ -127,6 +129,7 @@ class LM:
         self,
         lengths: Sequence[int],
         callback: Callable[[int, np.ndarray, np.ndarray], np.ndarray],
+        contexts: Sequence[Sequence[int]] | None = None,
     ) -> None:
         """Run a batch of chunks token by token.
 
@@ -135,15 +138,22 @@ class LM:
         must return the true tokens for those chunks (the encoder knows them; the decoder decodes
         them). Finished chunks are fed the start token so the batch shape stays constant, which
         keeps the floating-point computation identical between encoder and decoder.
+
+        `contexts` (one per chunk, all the same length) are already-known tokens fed after the
+        prefix and before the chunk: they condition the first predictions but are not coded.
         """
         B, T = len(lengths), max(lengths) if lengths else 0
         lengths_np = np.asarray(lengths)
         V = self.vocab_size
         past = None
         dev = self.device
-        inp = torch.tensor([self.prefix] * B, dtype=torch.long, device=dev) if self.prefix else None
+        ctx = [list(c) for c in contexts] if contexts is not None else [[] for _ in range(B)]
+        if len(ctx) != B or len({len(c) for c in ctx}) > 1:
+            raise ValueError("need one context per chunk, all of the same length")
+        first = [self.prefix + c for c in ctx]
+        inp = torch.tensor(first, dtype=torch.long, device=dev) if B and first[0] else None
         for t in range(T):
-            if inp is None:  # no prefix: first token of every chunk uses a uniform distribution
+            if inp is None:  # no prefix/context: first token of every chunk is coded uniformly
                 probs = np.full((B, V), 1.0 / V, dtype=np.float32)
             else:
                 out = self.model(input_ids=inp, past_key_values=past, use_cache=True)
@@ -188,15 +198,18 @@ class LM:
         return float((torch.log_softmax(ref, -1) - torch.log_softmax(got, -1)).abs().max())
 
     @torch.no_grad()
-    def chunk_logprobs(self, chunks: Sequence[Sequence[int]], want_rank: bool = False):
+    def chunk_logprobs(self, chunks: Sequence[Sequence[int]], want_rank: bool = False,
+                       contexts: Sequence[Sequence[int]] | None = None):
         """Teacher-forced log2-probabilities of every token in each chunk (statistics only).
 
         Returns a list of (bits[np.float64], ranks[np.int64] or None) per chunk, where
-        bits[i] = -log2 p(chunk[i] | start, chunk[:i]).
+        bits[i] = -log2 p(chunk[i] | start, context, chunk[:i]). `contexts` (optional, one per
+        chunk, lengths may differ) are known tokens placed before the chunk and not scored.
         """
-        P = len(self.prefix)
         V = self.vocab_size
-        seqs = [self.prefix + list(c[:-1]) for c in chunks]  # model inputs
+        ctx = [list(c) for c in contexts] if contexts is not None else [[] for _ in chunks]
+        pres = [self.prefix + c for c in ctx]
+        seqs = [pre + list(c[:-1]) for pre, c in zip(pres, chunks)]  # model inputs
         L = max(len(x) for x in seqs)
         res = []
         logp = None
@@ -209,9 +222,10 @@ class LM:
                     mask[b, : len(x)] = 1
             hidden = self._hidden(inp, mask)  # [B, L, d] - full-vocab logits are built in slices below
         for b, c in enumerate(chunks):
+            P = len(pres[b])
             tgt = torch.tensor(list(c))
-            # position j of the input predicts input token j+1; with a prefix of length P the
-            # chunk's token i is predicted at position P-1+i. Without a prefix token 0 is uniform.
+            # position j of the input predicts input token j+1; with a prefix (+ context) of length
+            # P the chunk's token i is predicted at position P-1+i. With P = 0 token 0 is uniform.
             first = 0 if P else 1
             bits = np.empty(len(c), dtype=np.float64)
             ranks = np.empty(len(c), dtype=np.int64) if want_rank else None

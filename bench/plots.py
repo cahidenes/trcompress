@@ -36,21 +36,29 @@ tables: list[str] = []
 
 # One precision per model, so figures/tables never mix or average dtypes: the 4-bit run where
 # there is one (the current lineup), else bf16, else fp32 (the previous lineup).
-DTYPE_PREF = ["nf4", "bfloat16", "float32"]
-# nf4 measurably breaks these (Gemma4-E4B: 1.30 vs 0.77 bits/byte on wiki_tr in bf16), so their
-# bf16 rows are the ones reported; their nf4 rows stay in the CSVs for the record.
+# "nf4-skip" = nf4 with a few sensitive modules kept in bf16 (registry Entry.nf4_skip).
+DTYPE_PREF = ["nf4-skip", "nf4", "bfloat16", "float32"]
+# nf4 measurably breaks these (Gemma4-E4B: 1.30 vs 0.77 bits/byte on wiki_tr in bf16; no partial
+# 4-bit setup gets within 10%, results/nf4_probe.csv). The study is about 4-bit models, so they
+# are left out of figures and tables; their rows stay in the CSVs for the record.
 NF4_BROKEN = {"Gemma4-E4B"}
 
 
+# Published after the last weight upload of every model (bench/fetch_unseen.py): cannot be memorized.
+UNSEEN_TR = ["wiki_tr_dec", "news_tr_dec", "parl_tr_dec", "law_tr_dec", "talk_tr_dec"]
+
+
 def primary(df: pd.DataFrame) -> pd.DataFrame:
-    """Keep each model's rows in its reported dtype only."""
+    """Keep each model's rows in its reported dtype only, and only cold-start chunks (context 0:
+    the context-carrying runs are analysed separately in bench/context_report.py)."""
+    if "context" in df:
+        df = df[df.context.fillna(0) == 0]
     if df.empty or "dtype" not in df:
         return df
     have = df.groupby("model").dtype.agg(set)
     pick = {}
     for model, ds in have.items():
-        order = [d for d in DTYPE_PREF if not (d == "nf4" and model in NF4_BROKEN)]
-        pick[model] = next((d for d in order if d in ds), None)
+        pick[model] = None if model in NF4_BROKEN else next((d for d in DTYPE_PREF if d in ds), None)
     return df[df.dtype == df.model.map(pick)]
 
 
@@ -146,8 +154,11 @@ def entropy_figs():
     e512 = e[e.chunk_len == 512]
 
     # scaling: bits/byte vs parameters, one panel per Turkish dataset present
-    dsets = [x for x in ["flores_tr", "wiki_tr", "wiki_tr_new", "lit_tr", "talk_tr"] if x in set(e512.dataset)]
-    if dsets:
+    for fig_name, want in [("lm_scaling", ["flores_tr", "wiki_tr", "wiki_tr_new", "lit_tr", "talk_tr"]),
+                           ("lm_scaling_unseen", UNSEEN_TR)]:
+        dsets = [x for x in want if x in set(e512.dataset)]
+        if not dsets:
+            continue
         fig, axes = plt.subplots(1, len(dsets), figsize=(4.2 * len(dsets), 3.6), sharey=True, squeeze=False)
         for ax, ds in zip(axes[0], dsets):
             sub = e512[e512.dataset == ds]
@@ -163,7 +174,16 @@ def entropy_figs():
             ax.set_title(ds, loc="left")
         axes[0][0].set_ylabel("bits per byte (lower is better)")
         legend_groups(axes[0][-1], ["turkish", "multilingual", "english"], loc="upper right")
-        save(fig, "lm_scaling")
+        save(fig, fig_name)
+
+    # leaderboard on text no model can have seen
+    have = [x for x in UNSEEN_TR if x in set(e512.dataset)]
+    if have:
+        piv = e512[e512.dataset.isin(have)].pivot_table(index=["model", "group", "params_m"], columns="dataset",
+                                                        values="bits_per_byte")[have].dropna()
+        piv["mean"] = piv.mean(axis=1)
+        md_table("Unseen Turkish text (published after 2026-12-11), bits/byte, chunk 512",
+                 piv.sort_values("mean").reset_index(), ".3f")
 
     # same content in TR vs EN: total bits for FLORES
     if {"flores_tr", "flores_en"} <= set(e512.dataset):
@@ -275,7 +295,9 @@ def codec_figs():
 
     for ds in sorted(set(c.dataset)) if len(c) else []:
         cc = c[(c.dataset == ds)]
-        kb = int(round(cc.bytes.iloc[0] / 1024))
+        kbs = (cc.bytes / 1024).round().astype(int)
+        kb = int(kbs.mode().iloc[0])  # the common sample size (64 KB); drops whole-file runs
+        cc = cc[kbs == kb]
         bb = b[(b.dataset == ds) & (b.size_kb == kb)]
         if bb.empty:
             continue
@@ -289,7 +311,7 @@ def codec_figs():
         hbar(ax, df.label, df.bpb, df.group, fmt="{:.2f}")
         ax.set_xlabel("bits per byte (lower is better)")
         ax.set_title(f"{ds}, first {kb} KB: LLM codecs vs. classic compressors", loc="left")
-        legend_groups(ax, ["turkish", "multilingual", "english", "classic"], loc="lower right")
+        legend_groups(ax, ["turkish", "multilingual", "english", "classic"], loc="upper right")
         save(fig, f"codec_vs_baselines_{ds}")
 
         fig, ax = plt.subplots(figsize=(6, 4))

@@ -53,6 +53,49 @@ def test_long_text_multiple_batches(lm):
     assert st.bits_per_byte < 8
 
 
+@pytest.mark.parametrize("coder", CODERS)
+@pytest.mark.parametrize("chunk,batch,context", [(16, 3, 8), (16, 2, 40), (32, 1, 32), (8, 5, 8)])
+def test_context_roundtrip(lm, coder, chunk, batch, context):
+    text = ("Türkiye Cumhuriyeti, Anadolu ve Doğu Trakya'da yer alan bir ülkedir. Başkenti "
+            "Ankara, en kalabalık şehri İstanbul'dur. " * 6).strip()
+    assert decompress(lm, compress(lm, text, coder=coder, chunk_len=chunk, batch=batch,
+                                   context=context)) == text
+
+
+def test_context_saves_bits(lm):
+    text = ("Türkiye Cumhuriyeti, Anadolu ve Doğu Trakya'da yer alan bir ülkedir. " * 20).strip()
+    cold, warm = Stats(), Stats()
+    compress(lm, text, chunk_len=16, batch=2, context=0, stats=cold)
+    compress(lm, text, chunk_len=16, batch=2, context=32, stats=warm)
+    assert warm.payload_bytes < cold.payload_bytes
+
+
+def test_v1_file_still_decodes(lm):
+    """A TRC1 file (no context field, old chunk grouping) must still decompress."""
+    import zlib
+
+    from trcompress.codec import MAGIC_V1, _groups, _varint
+    from trcompress.coders import make_encoder
+    from trcompress.model import split_chunks, tokenize
+    text = "Merhaba dünya, bu eski biçimde sıkıştırılmış bir denemedir. " * 4
+    ids = tokenize(lm.tok, text)
+    chunks, enc, ci = split_chunks(ids, 16), make_encoder("ac"), 0
+    for lengths in _groups(len(ids), 16, 3):
+        group = chunks[ci : ci + len(lengths)]
+        ci += len(lengths)
+
+        def cb(t, active, probs, group=group):
+            toks = np.array([group[b][t] for b in active], dtype=np.int64)
+            enc.encode_step(toks, probs)
+            return toks
+        lm.step_chunks(lengths, cb)
+    data, mb = text.encode(), lm.name.encode()
+    blob = (MAGIC_V1 + _varint(len(mb)) + mb + bytes([CODERS.index("ac")]) + _varint(16) + _varint(3)
+            + _varint(len(ids)) + _varint(len(data)) + zlib.crc32(data).to_bytes(4, "little")
+            + enc.finish())
+    assert decompress(lm, blob) == text
+
+
 def test_corrupted_file_detected(lm):
     text = "Merhaba dünya, bu bir denemedir."
     blob = bytearray(compress(lm, text, coder="rank-zlib"))

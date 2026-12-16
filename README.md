@@ -15,11 +15,17 @@ uv run pytest -q             # lossless round-trip tests (turkish-gpt2 124M)
 
 ```bash
 uv run trcompress compress   -m ytu-ce-cosmos/turkish-gpt2 input.txt out.trc   # -c ac|rank-zlib|rank-xz
+uv run trcompress compress   -m ytu-ce-cosmos/turkish-gpt2 --context 0 input.txt out.trc    # no context (default 512)
 uv run trcompress decompress out.trc restored.txt                              # model read from header
 ```
 
-- **How it works.** The text is tokenized once and split into chunks of `--chunk` tokens.
-  Chunks are stepped through the model `--batch` at a time, using KV-caching.
+- **How it works.** The text is tokenized once and split into chunks of `--chunk` tokens, laid
+  out as `--batch` contiguous streams that are stepped through the model side by side, using
+  KV-caching. Inside a stream each chunk is conditioned on up to `--context` tokens of the text
+  before it (already decoded, so not coded again); only the first chunk of each stream starts
+  cold. Context of 512 tokens (the default, lowered automatically for models with a shorter window) saves
+  about 10% on long files for 5-16% more time (`results/analysis.md`). Files are
+  format TRC2; older TRC1 files (no context) still decode.
 - **Coders.**
   - `ac` range-codes each token with the model's full distribution (via `constriction`).
   - `rank-*` stores the rank of the true token (zero-run RLE + zlib/xz), like LLMZip.
@@ -41,6 +47,17 @@ uv run trcompress decompress out.trc restored.txt                              #
 | `run.py` | 3: real codec, timed | `results/codec.csv` |
 | `baselines.py` | classic compressors | `results/baselines.csv` |
 | `plots.py` | figures + tables | `results/fig/*.png`, `results/tables.md` |
+| `entropy.py --context K --dump` | 2: sliding-window context; per-token bits | `results/entropy.csv` (`context` column), `results/tokbits/*.npz` |
+| `word_analysis.py [--context K]` | paired tests between models; bits by word category (from dumps made with that context) | `results/paired_tests.csv`, `results/word_categories.csv`, `results/word_diffs.md` (`*_K<K>` with context) |
+| `context_report.py` | context tables (ideal + real codec) | `results/context.md` |
+| `analysis_runs.sh` | GPU driver for the three above, one model at a time | `logs/analysis_*.log` |
+| `gap_runs.sh STEP:MODEL ...` | GPU driver (full / dump / ctx / probe steps), waits until the GPU is free | `logs/gap_*.log` |
+| `baselines_ext.py` | cmix, paq8px, NNCP, ts_zip (built by `build_tools.sh` into `tools/`, not in git) | `results/baselines.csv` |
+| `adaptation.py` | Turkish-adapted model vs its own base (TR-Llama-8B / Llama3-8B, TR-Gemma-9B / Gemma2-9B) | `results/adaptation.md`, `results/adaptation*.csv` |
+| `report_data.py` | The JSON files behind the online report (`python bench/report_data.py OUTDIR`) | `OUTDIR/*.json` |
+| `fetch_unseen.py` | corpora published after every model's upload (`*_dec`, `mfa_*`) | `data/*_dec.txt`, `data/unseen_docs.jsonl` |
+| `unseen_runs.sh`, `unseen_report.py` | GPU driver for those corpora; do the rankings hold on them? | `results/unseen.md`, `results/unseen_shift.csv` |
+| `nf4_probe.py` | which modules NF4 breaks (Gemma4-E4B) | `results/nf4_probe.csv` |
 
 Models are listed in `bench/registry.py`, where `where="local"` marks laptop-sized models and
 `where="big"` marks statistics-only ones. FLORES-101 (`data/flores_tr.txt`, `data/flores_en.txt`,

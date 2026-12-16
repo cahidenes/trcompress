@@ -70,7 +70,12 @@ def main():
         full_rows = [r for r in rows if r["dataset"] == f.stem and r["full"]]
         print(f.stem, "  ".join(f"{r['method']}={r['bits_per_byte']:.3f}" for r in full_rows), flush=True)
     RESULTS.mkdir(exist_ok=True)
-    pd.DataFrame(rows).to_csv(RESULTS / "baselines.csv", index=False)
+    out, new = RESULTS / "baselines.csv", pd.DataFrame(rows)
+    if out.exists():  # keep other datasets and the baselines_ext.py methods
+        old = pd.read_csv(out)
+        redone = old.method.isin(new.method) & old.dataset.isin(new.dataset)
+        new = pd.concat([old[~redone], new], ignore_index=True)
+    new.to_csv(out, index=False)
 
 
 if __name__ == "__main__":

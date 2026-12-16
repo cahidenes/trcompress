@@ -5,3 +5,11 @@ data/raw/
 results/*.trc
 .pytest_cache/
 *.log
+tools/
+results/*.lock
+
+# bianet articles are copyrighted: fetched locally by bench/fetch_unseen.py, never committed
+data/news_tr_dec.txt
+# token ranks + the model would reconstruct the article text
+results/tokbits/*__news_tr_dec__*
+logs/
