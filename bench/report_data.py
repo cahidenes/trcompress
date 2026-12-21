@@ -137,6 +137,22 @@ u["gpu_times"] = u.gpu_kBps / u.cpu_kBps
 put("cpu", u.sort_values("cpu_kBps", ascending=False), "results/codec_cpu1.csv (fp32, one core), codec.csv (4-bit, GPU)")
 put("probe", pd.read_csv(RES / "nf4_probe.csv")[["variant", "dataset", "bits_per_byte", "top1_pct"]], "results/nf4_probe.csv")
 
+# The two presets on whole files (bench/preset_runs.sh). TR-Gemma-9B has no room for 32 streams.
+w = c[(c["dtype"] == "nf4") & (c.coder == "ac") & (c.chunk_len == 512) & (c.bytes > 70000) & c.dataset.isin(TR + NEW)]
+fast = (w.context == 512) & (w.batch == w.model.map(lambda n: 16 if n == "TR-Gemma-9B" else 32))
+small = (w.context == 1536) & (w.batch == 8)
+w = pd.concat([w[fast].assign(preset="Fast"), w[small].assign(preset="Small")])
+assert len(w) == 80 and w.roundtrip_ok.all() and not w.duplicated(["model", "preset", "dataset"]).any()
+key = ["model", "group", "preset", "batch", "context"]
+ps = w.pivot_table(index=key, columns="dataset", values="bits_per_byte").reset_index()
+ps["tr_avg"], ps["new_avg"] = ps[TR].mean(axis=1), ps[NEW].mean(axis=1)
+ps = ps.merge(w.groupby(key).agg(compress_kBps=("compress_kBps", "mean"), decompress_kBps=("decompress_kBps", "mean"),
+    vram_gb=("peak_vram_mb", lambda v: v.max() / 1024), overhead_pct=("coding_overhead_pct", "median"),
+    overhead_max_pct=("coding_overhead_pct", "max")).reset_index(), on=key)
+ps["minutes_per_mb"] = 1024 / ps.compress_kBps / 60
+ps["id"] = ps.model + " " + ps.preset
+put("presets", ps.sort_values(["preset", "new_avg"]), "results/codec.csv, whole files")
+
 # Single numbers quoted in the report's text.
 mi, av = m.set_index("model"), avg.set_index("model")
 ctx = x[(x.context == 1536) & (x.dataset == "tr_avg")].set_index("model").bits_per_byte
@@ -183,5 +199,14 @@ b16 = pd.read_csv(RES / "entropy.csv")
 b16 = b16[(b16.model == "Gemma4-E4B") & (b16["dtype"] == "bfloat16") & (b16.chunk_len == 512) & (b16.context.fillna(0) == 0)]
 b16 = b16.drop_duplicates("dataset", keep="last").set_index("dataset").bits_per_byte
 F["e4b_bf16_old"], F["e4b_bf16_new"] = b16[TR].mean(), b16[NEW].mean()
+pi = ps.set_index(["preset", "model"])
+pf, pl = pi.loc["Fast"], pi.loc["Small"]
+both = lambda t: t[["tr_avg", "new_avg"]].mean(axis=1)
+save = 100 * (1 - both(pl) / both(pf))
+F["preset_save_min_pct"], F["preset_save_max_pct"] = save.min(), save.max()
+slow = (pf.compress_kBps / pl.compress_kBps)
+F["preset_speed_min"], F["preset_speed_max"] = slow.min(), slow.max()
+full = f.set_index("method").loc["paq8px -9L"]
+F["paq_over_small_old"], F["paq_over_small_new"] = full.tr_avg / pl.tr_avg.min(), full.new_avg / pl.new_avg.min()
 F["n_models"], F["n_roundtrips"] = len(m), len(every)
 put("facts", pd.DataFrame([{"key": k_, "value": float(v_)} for k_, v_ in F.items()]), "the rows of the other files")

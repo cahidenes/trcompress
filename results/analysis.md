@@ -466,3 +466,27 @@ Limits: the new texts span days and few sources, and the paired tests treat para
 independent, so p-values are optimistic. Three codec runs (wiki_en_dec; Gemma2-9B, TR-Gemma-9B, Olmo3-7B) ran
 out of GPU memory and passed on retry with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`; all 270 codec
 runs on the new text round-trip. Gemma4-E4B has no codec run.
+
+# Follow-up (2026-12-17): two presets on whole files
+
+Real codec, whole files, 4-bit, arithmetic coding, 512-token chunks (`bench/preset_runs.sh`): **Fast** = 32 streams,
+512 tokens of context; **Small** = 8 streams, 1536. TR-Gemma-9B runs Fast with 16 streams (32 would need an estimated
+17 GB), so its Fast speed is not directly comparable. All 80 runs round-trip. Bits per byte, mean of five files; speed is
+the mean over ten.
+
+| Model | Preset | original | unseen | KB/s | peak GPU GB |
+|---|---|---|---|---|---|
+| EuroLLM1.5-9B | Fast | 0.869 | 0.714 | 1.83 | 11.5 |
+| EuroLLM1.5-9B | Small | 0.839 | 0.678 | 0.62 | 8.9 |
+| Bilge-9B | Fast | 0.906 | 0.704 | 2.96 | 10.9 |
+| Bilge-9B | Small | 0.870 | 0.672 | 1.05 | 8.6 |
+| TR-Gemma-9B | Fast (16) | 0.894 | 0.718 | 0.60 | 11.6 |
+| TR-Gemma-9B | Small | 0.870 | 0.690 | 0.29 | 11.6 |
+| Kumru-2B | Fast | 0.924 | 0.723 | 6.25 | 3.5 |
+| Kumru-2B | Small | 0.901 | 0.692 | 2.64 | 2.4 |
+
+- Small saves 3.2-4.2% of the bits; Fast is 2.1-3.0x as fast.
+- Smallest: EuroLLM1.5-9B on the original sets, Bilge-9B on the unseen ones. paq8px on the same whole files needs 2.2x
+  and 2.4x as many bits.
+- Open: three Bilge-9B Fast files (wiki_tr_dec, wiki_tr_new, lit_tr) are 2.2-2.8% above their ideal size; all other
+  runs are within 1.2%. They decode correctly; the cause is unknown. It inflates Bilge's gain from Small.

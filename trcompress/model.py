@@ -20,6 +20,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # deterministic cuBLAS (codec needs it)
 SLICE = 64  # positions per LM-head slice in chunk_logprobs (bounds memory to SLICE x vocab floats)
+PREFILL = 512  # context tokens fed per forward pass; part of the format: encoder and decoder must agree
 
 
 def load_tokenizer(name: str):
@@ -156,8 +157,13 @@ class LM:
             if inp is None:  # no prefix/context: first token of every chunk is coded uniformly
                 probs = np.full((B, V), 1.0 / V, dtype=np.float32)
             else:
-                out = self.model(input_ids=inp, past_key_values=past, use_cache=True)
-                past = out.past_key_values
+                # A prefill needs only its last position: full logits are [B, context, V], which is
+                # 6+ GB for 8 x 1536 tokens and Gemma's 256k vocabulary.
+                # It is also fed in pieces: attention over a long prefill at once needs [B, heads, K, K].
+                keep = {"logits_to_keep": 1} if inp.shape[1] > 1 else {}
+                for piece in inp.split(PREFILL, dim=1):
+                    out = self.model(input_ids=piece, past_key_values=past, use_cache=True, **keep)
+                    past = out.past_key_values
                 probs = torch.softmax(out.logits[:, -1, :].float(), dim=-1).cpu().numpy()
             active = np.nonzero(lengths_np > t)[0]
             nxt = callback(t, active, probs[active])

@@ -63,8 +63,9 @@ def single(args) -> None:
                 # computed teacher-forced round by round (one round at a time fits 7-9B models)
                 ideal_bits = 0.0
                 for rnd in plan(len(ids), L, B, K):
-                    for i in range(0, len(rnd), min(args.batches)):
-                        part = rnd[i : i + min(args.batches)]
+                    step = args.ideal_batch or min(args.batches)
+                    for i in range(0, len(rnd), step):
+                        part = rnd[i : i + step]
                         ideal_bits += float(sum(b.sum() for b, _ in lm.chunk_logprobs(
                             [ids[p.start : p.start + p.length] for p in part],
                             contexts=[ids[p.start - p.ctx : p.start] for p in part])))
@@ -112,6 +113,8 @@ def main():
     ap.add_argument("--batches", type=int, nargs="+", default=[8])
     ap.add_argument("--contexts", type=int, nargs="+", default=[0],
                     help="tokens of preceding text each chunk is conditioned on")
+    ap.add_argument("--ideal-batch", type=int, default=0,
+                    help="sequences at once for the ideal size (0 = smallest of --batches); lower it on OOM")
     ap.add_argument("--kb", type=int, default=16, help="KB of each dataset to compress (0 = all)")
     ap.add_argument("--threads", type=int)
     ap.add_argument("--device", default="cpu")
@@ -129,7 +132,7 @@ def main():
         cmd = [sys.executable, __file__, "--single", "--models", m, "--datasets", *args.datasets,
                "--coders", *args.coders, "--chunks", *map(str, args.chunks),
                "--batches", *map(str, args.batches), "--contexts", *map(str, args.contexts),
-               "--kb", str(args.kb),
+               "--kb", str(args.kb), "--ideal-batch", str(args.ideal_batch),
                "--device", args.device, "--dtype", args.dtype]
         if args.gpu_mem_gb:
             cmd += ["--gpu-mem-gb", str(args.gpu_mem_gb)]

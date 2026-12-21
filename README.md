@@ -57,6 +57,7 @@ uv run trcompress decompress out.trc restored.txt                              #
 | `report_data.py` | The JSON files behind the online report (`python bench/report_data.py OUTDIR`) | `OUTDIR/*.json` |
 | `fetch_unseen.py` | corpora published after every model's upload (`*_dec`, `mfa_*`) | `data/*_dec.txt`, `data/unseen_docs.jsonl` |
 | `unseen_runs.sh`, `unseen_report.py` | GPU driver for those corpora; do the rankings hold on them? | `results/unseen.md`, `results/unseen_shift.csv` |
+| `preset_runs.sh` | GPU driver: Fast (32 streams, 512 context) and Small (8 streams, 1536) on whole files, four models | `results/codec.csv` |
 | `nf4_probe.py` | which modules NF4 breaks (Gemma4-E4B) | `results/nf4_probe.csv` |
 
 Models are listed in `bench/registry.py`, where `where="local"` marks laptop-sized models and
