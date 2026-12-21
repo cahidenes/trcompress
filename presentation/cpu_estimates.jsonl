@@ -1,0 +1,15 @@
+{"model": "TR-GPT2-124M", "layers": 12, "step_s": 0.10761767125222832, "tokens_per_s": 297.3489356130015}
+{"model": "GPT2-124M", "layers": 12, "step_s": 0.143214181647636, "tokens_per_s": 223.44155887251978}
+{"model": "LFM2.5-230M", "layers": 14, "step_s": 0.1690603296738118, "tokens_per_s": 189.28154264067393}
+{"model": "Granite4.0-350M", "layers": 28, "step_s": 0.29783951840363443, "tokens_per_s": 107.44041009572595}
+{"model": "LFM2.5-350M", "layers": 16, "step_s": 0.2357203686842695, "tokens_per_s": 135.75407241476745}
+{"model": "Qwen3.5-0.8B", "layers": 24, "step_s": 1.653100017691031, "tokens_per_s": 19.35757041772707}
+{"model": "LFM2.5-1.2B", "layers": 16, "step_s": 0.7356597275938839, "tokens_per_s": 43.49837132537095}
+{"model": "Granite4.0-1B", "layers": 40, "step_s": 1.159794872161001, "tokens_per_s": 27.591085948134637}
+{"model": "LFM3-1.7B", "layers": 24, "step_s": 1.09919214528054, "tokens_per_s": 29.112289545912684}
+{"model": "Kumru-2B", "layers": 18, "step_s": 1.3934969402034767, "tokens_per_s": 22.963810738850565}
+{"model": "EuroLLM1.5-9B", "layers": 42, "step_s": 6.5077192527242005, "tokens_per_s": 4.9172373234454545}
+{"model": "Bilge-9B", "layers": 36, "step_s": 6.201025570859201, "tokens_per_s": 5.160436710723989}
+{"model": "TR-Gemma-9B", "layers": 42, "step_s": 12.834642910340335, "tokens_per_s": 2.493252069694821}
+{"model": "Qwen3.5-9B", "layers": 32, "step_s": 7.803405872778967, "tokens_per_s": 4.100773498355031}
+{"model": "Gemma2-9B", "layers": 42, "step_s": 11.460664497979451, "tokens_per_s": 2.7921592160421147}

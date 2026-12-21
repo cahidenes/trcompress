@@ -1,0 +1,226 @@
+<main id="deck">
+
+<section class="frame" id="f-cover"><div class="slide dark" id="cover">
+  <h1>{{cover}}</h1>
+  <div class="tbits" aria-hidden="true">{{coverbits}}</div>
+  <p class="who">Cahid Enes Keleş</p>
+</div></section>
+
+<section class="frame"><div class="slide">
+  <h2>Agenda</h2>
+  <ol class="agenda">
+    <li><button data-go="f-video"><b>How LLMs compress text</b></button></li>
+    <li><button data-go="f-tok"><b>Why a Turkish model helps</b></button></li>
+    <li><button data-go="f-rank"><b>Results</b></button></li>
+    <li><button data-go="f-map"><b>Project details</b></button></li>
+    <li><button data-go="f-next"><b>What is next</b></button></li>
+  </ol>
+</div></section>
+
+<section class="frame" id="f-video"><div class="slide">
+  <h2>How LLMs compress text</h2>
+  <div class="video">
+    <div class="player" id="player" data-live></div>
+    <div>
+      <h3>This algorithm changed how I think about compression</h3>
+      <div class="channel"><img src="{{avatar}}" alt=""><p>3Blue1Brown</p></div>
+      <p class="small"><a href="https://www.youtube.com/watch?v=qbsb9DpdZ6s" target="_blank" rel="noopener">Open on YouTube</a></p>
+      {{pi}}
+    </div>
+  </div>
+</div></section>
+
+<section class="frame" id="f-guess"><div class="slide">
+  <h2>A good guess costs few bits</h2>
+  <div class="guesswrap">
+    <div class="panel">
+      <h3 style="margin-bottom:14px">Türkiye’nin başkenti <span class="mono" id="blank" data-live>____</span></h3>
+      <div id="guesses" data-live></div>
+      <p id="guesscost" data-live style="margin-top:18px;font-weight:600"></p>
+      <div class="boxes" id="guessbits" data-live></div>
+    </div>
+    <p class="formula">bits = −log<sub>2</sub>(probability)</p>
+  </div>
+  <p class="foot">Used model: TR-GPT2</p>
+</div></section>
+
+<section class="frame" id="f-ac"><div class="slide">
+  <h2>Arithmetic coding</h2>
+  <div class="ctl" style="margin-top:22px;justify-content:space-between"><div class="ctl"><span style="font-size:22px">Add a letter:</span><span id="toybtns" data-live class="ctl"></span></div>
+    <label class="check"><input type="checkbox" id="toyscale" checked>Scale the interval for the next letter</label></div>
+  <div class="readout"><div><p class="small">Sequence</p><p class="mono" id="toyseq" data-live></p></div><div><p class="small">Range</p><p class="mono" id="toyrange" data-live></p></div><div><p class="small">Code</p><p class="mono" id="toycode" data-live></p></div></div>
+  <div id="toy" data-live style="margin-top:20px"></div>
+</div></section>
+
+<section class="frame" id="f-comp"><div class="slide">
+  <h2>Demo Compression</h2>
+  <div style="margin-top:20px"><div class="lab"><span>1. Type any text</span></div>
+  <textarea id="ctext" rows="1" maxlength="150" spellcheck="false">The capital of Türkiye is Ankara, but the largest city is Istanbul.</textarea></div>
+  <div class="chipline" style="margin-top:14px;height:104px;overflow:hidden"><div class="lab"><span>2. The text is split into tokens</span><span id="ccount" data-live></span></div>
+  <div class="chips" id="cchips" data-live></div></div>
+  <div class="comp">
+    <div class="panel"><div class="lab"><span>3. The model predicts each token</span><span id="cpos" data-live></span></div>
+      <div class="ctl"><button class="btn alt" id="cprev" aria-label="Previous token">←</button><button class="btn" id="cnext">Next token</button><input type="range" id="cslide" min="1" max="1" value="1" aria-label="Token"></div>
+      <div class="pred" id="cpred" data-live></div><p class="verdict" id="cverdict" data-live></p></div>
+    <div class="panel"><div class="lab"><span>4. Arithmetic coding writes the bits</span></div>
+      <div class="bits" id="cbits" data-live></div><p class="sum" id="csum" data-live></p></div>
+  </div>
+  <p class="foot">GPT-2, running in this page</p>
+</div></section>
+
+<section class="frame" id="f-tok"><div class="slide">
+  <h2>Turkish vs Generic tokenizer</h2>
+  <div class="tk"><div>
+    <div class="lab"><span>Type any text</span></div>
+    <textarea id="ttext" rows="1" maxlength="95" spellcheck="false">Çalışmalarımızı kütüphanedeki arkadaşlarımızla değerlendirdik.</textarea>
+    <div class="panel"><div class="lab"><span class="multilingual"><i class="dot"></i>Gemma 3 tokenizer, multi-language</span><span id="tn0" data-live></span></div><div class="chips" id="tc0" data-live></div></div>
+    <div class="panel"><div class="lab"><span class="turkish"><i class="dot"></i>Bilge tokenizer, Turkish-specific</span><span id="tn1" data-live></span></div><div class="chips" id="tc1" data-live></div></div>
+  </div><div>
+    <h3>Average tokens per Turkish word</h3>
+    <table style="margin-top:6px"><tbody>{{tokrows}}</tbody></table>
+  </div></div>
+</div></section>
+
+<section class="frame" id="f-vs"><div class="slide">
+  <h2>GPT-2 vs TR-GPT2</h2>
+  <div class="ctl" style="margin-top:20px"><textarea id="vtext" rows="1" maxlength="150" spellcheck="false" aria-label="Text to compress">Yarın sabah erkenden kalkıp deniz kenarında yürüyüş yapacağız.</textarea>
+    <button class="btn alt" data-example="Yarın sabah erkenden kalkıp deniz kenarında yürüyüş yapacağız.">Turkish example</button><button class="btn alt" data-example="Tomorrow we will wake up early and go for a walk by the sea.">English example</button></div>
+  <div class="race" id="vrace" data-live></div>
+  <div class="vs">
+    <div class="panel"><div class="lab"><span class="english"><i class="dot"></i>GPT-2, trained on English</span><span id="vn0" data-live></span></div><div class="chips dense" id="vc0" data-live></div><div class="bits" id="vb0" data-live style="margin-top:16px"></div></div>
+    <div class="panel"><div class="lab"><span class="turkish"><i class="dot"></i>TR-GPT2, trained on Turkish</span><span id="vn1" data-live></span></div><div class="chips dense" id="vc1" data-live></div><div class="bits" id="vb1" data-live style="margin-top:16px"></div></div>
+  </div>
+</div></section>
+
+<section class="frame" id="f-rank"><div class="slide">
+  <h2>Results</h2>
+  <div style="display:flex;justify-content:space-between;margin-top:18px;align-items:center">
+    <div class="legend"><span class="turkish"><i class="dot"></i>Turkish-specific</span><span class="multilingual"><i class="dot"></i>Multi-language</span><span class="english"><i class="dot"></i>English-specific</span></div>
+    <span style="font-size:20px;color:var(--soft)">Bits per byte on Turkish text</span></div>
+  <div style="display:grid;grid-template-columns:1fr 330px;gap:40px"><div class="rank" id="rank" data-live></div>
+    <div style="padding-top:26px"><div class="note" id="euro"><b>Why is EuroLLM so good?</b><br>It is multi-language, but it was trained to be good at many other languages, Turkish included, as well as English.</div></div></div>
+</div></section>
+
+<section class="frame" id="f-speed"><div class="slide">
+  <h2>Compression vs Speed</h2>
+  <div style="display:flex;justify-content:space-between;margin-top:18px;align-items:center">
+    <div class="legend"><span class="turkish"><i class="dot"></i>Turkish-specific</span><span class="multilingual"><i class="dot"></i>Multi-language</span><span class="english"><i class="dot"></i>English-specific</span><span class="classic" id="lclassic" hidden><i class="dot dia"></i>Classical compressor</span></div>
+    <label class="check"><input type="checkbox" id="classic">Show classical compressors</label></div>
+  <div id="scatter" data-live style="margin-top:12px"></div>
+</div></section>
+
+<section class="frame" id="f-map"><div class="slide">
+  <div class="world" id="world">
+  <h2 class="maptitle">Project details</h2>
+
+  <div class="cell" id="d-data" style="--x:90px;--y:190px"><div class="page">
+    <h2 class="ptitle">Datasets</h2>
+    <p class="lead">A model may have memorized old text. So we also test on text published after every model was released, and use that average in the results.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:34px">
+      <div><h3>Original Turkish sets</h3><table style="margin-top:10px">{{old}}</table></div>
+      <div><h3>Unseen Turkish sets, December 2026</h3><table style="margin-top:10px">{{new}}</table></div>
+    </div>
+    <p class="foot">English Wikipedia and FLORES in English serve as controls. The ranking barely changes from the original to the unseen sets (Spearman correlation {{rho}}).</p>
+  </div></div>
+
+  <div class="cell" id="d-env" style="--x:576px;--y:190px"><div class="page">
+    <h2 class="ptitle">Running environment</h2>
+    <table style="margin-top:46px"><tbody>
+      <tr><th style="width:300px">GPU</th><td>NVIDIA GeForce RTX 5070 Ti, 16 GB</td></tr>
+      <tr><th>CPU</th><td>Intel Core Ultra 7 265K</td></tr>
+      <tr><th>Memory</th><td>64 GB</td></tr>
+      <tr><th>Software</th><td>Linux, Python 3.12, PyTorch 2.15, Hugging Face Transformers</td></tr>
+      <tr><th>Model precision</th><td>4-bit NF4 weights, 16-bit computation. This lets 9-billion-parameter models fit on one consumer GPU.</td></tr>
+      <tr><th>Entropy coder</th><td>Range coder from the constriction library</td></tr>
+      <tr><th>Check</th><td>Every compressed file was decompressed and compared: {{runs}} GPU runs, all identical</td></tr>
+    </tbody></table>
+  </div></div>
+
+  <div class="cell" id="d-cpu" style="--x:1062px;--y:190px"><div class="page">
+    <h2 class="ptitle">CPU vs GPU</h2>
+    <div class="legend" style="margin-top:24px"><span><i class="dot" style="--c:#8b95a1"></i>One CPU core, estimated</span><span><i class="dot" style="--c:var(--ink)"></i>GPU</span></div>
+    <div id="cpu" data-live style="margin-top:24px"></div>
+  </div></div>
+
+  <div class="cell" id="d-codec" style="--x:90px;--y:546px"><div class="page">
+    <h2 class="ptitle">Two presets</h2>
+    <div id="streams" data-live style="margin-top:30px"></div>
+    <div class="legend" style="margin-top:20px"><span><i class="dot" style="--c:var(--ink)"></i>Fast</span><span><i class="dot ring"></i>Small</span><span class="turkish" style="margin-left:40px"><i class="dot"></i>Turkish-specific</span><span class="multilingual"><i class="dot"></i>Multi-language</span></div>
+    <div id="presets" data-live style="margin-top:8px"></div>
+  </div></div>
+
+  <div class="cell" id="d-coder" style="--x:576px;--y:546px"><div class="page">
+    <h2 class="ptitle">Arithmetic Coding vs Rank Coding</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px">
+      <div><h3>Arithmetic coding</h3><p style="margin-top:8px">Uses the full probability of the real token. This typically gets within {{over}}% of the theoretical limit.</p></div>
+      <div><h3>Rank coding</h3><p style="margin-top:8px">Stores only the token’s place in the model’s list (0 = first guess), then compresses those numbers with xz or zlib.</p></div>
+    </div>
+    <table style="margin-top:36px"><thead><tr><th>The first guess was right, and the model was…</th><th class="num">Arithmetic coding pays</th><th class="num">Rank coding stores</th></tr></thead><tbody>
+      <tr><td>99% sure</td><td class="num">0.01 bits</td><td class="num">rank 0</td></tr><tr><td>30% sure</td><td class="num">1.74 bits</td><td class="num">rank 0, no difference</td></tr></tbody></table>
+    <h3 style="margin-top:44px">File size compared with arithmetic coding</h3>
+    <div class="race" style="grid-template-columns:240px 1fr">{{coders}}</div>
+    <p class="foot">Median over {{pairs}} model and text pairs</p>
+  </div></div>
+
+  <div class="cell" id="d-adapt" style="--x:1062px;--y:546px"><div class="page">
+    <h2 class="ptitle">Turkish Adaptations</h2>
+    <div class="legend" style="margin-top:24px"><span><i class="dot" style="--c:#1f8a70"></i>Smaller files than the base model</span><span><i class="dot" style="--c:#b4552d"></i>Larger files</span></div>
+    <div id="adapt" data-live style="margin-top:26px"></div>
+  </div></div>
+
+  </div>
+  <button class="btn alt back" id="unzoom" data-go="f-map">Back to the map</button>
+</div></section>
+
+<section class="frame" id="f-next"><div class="slide">
+  <h2>What is next</h2>
+  <div class="next">
+    <div>
+      <h3>More clever compression pipelines</h3>
+      <ul>
+        <li>Embed the text first, store the embedding in the file, and give it to the model as context.</li>
+        <li>Mix the predictions of two models, such as Bilge and Kumru.</li>
+        <li>Choose the best model for each kind of text.</li>
+      </ul>
+      <h3 style="margin-top:52px">Bilge-1B, once it is public</h3>
+      <p style="margin-top:12px">A Turkish-first model about nine times smaller than Bilge-9B. It could bring similar strengths at a much higher speed.</p>
+    </div>
+    <div>
+      <div class="site" id="site" data-live></div>
+      <p class="small" style="margin-top:12px"><a href="https://www.bilge.gov.tr/acik-modellerimiz/" target="_blank" rel="noopener">bilge.gov.tr/acik-modellerimiz</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="frame" id="f-thanks"><div class="slide" id="thanks">
+  <div class="bye">
+    <h1>Thank you</h1>
+    <p class="ask">Any questions?</p>
+    <a class="gh" href="https://github.com/cahidenes/trcompress" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>cahidenes/<b>trcompress</b></span></a>
+    <button id="refbtn" data-go="f-refs" aria-label="References"><span id="reftitle" data-live></span><span id="refbox"><span id="refmini" data-live></span></span></button>
+  </div>
+  <div class="dream" id="dream">
+    <div class="stage" id="dr0"><p id="drsent" data-live></p></div>
+    <div class="stage" id="dr1"><div class="bits" id="drout" data-live></div></div>
+  </div>
+</div></section>
+
+<section class="frame" id="f-refs" data-detail><div class="slide">
+  <h2>References</h2><button class="btn alt back" data-go="f-thanks">Back</button>
+  <table class="refs"><tbody>
+    <tr><th>Bilge</th><td>Built with Bilge. TÜBİTAK BİLGEM, Bilge-9B-base and its tokenizer</td><td><a href="https://bilge.gov.tr/license" target="_blank" rel="noopener">bilge.gov.tr/license</a></td></tr>
+    <tr><th>Video</th><td>3Blue1Brown, “This algorithm changed how I think about compression”</td><td><a href="https://www.youtube.com/watch?v=qbsb9DpdZ6s" target="_blank" rel="noopener">youtube.com</a></td></tr>
+    <tr><th>LLMZip</th><td>Valmeekam et al., 2023. Lossless text compression using large language models</td><td><a href="https://arxiv.org/abs/2306.04050" target="_blank" rel="noopener">arXiv:2306.04050</a></td></tr>
+    <tr><th>TR-GPT2</th><td>YTU COSMOS, turkish-gpt2, Turkish-Llama and Turkish-Gemma</td><td><a href="https://huggingface.co/ytu-ce-cosmos" target="_blank" rel="noopener">huggingface.co/ytu-ce-cosmos</a></td></tr>
+    <tr><th>Kumru</th><td>VNGRS, Kumru-2B-Base</td><td><a href="https://huggingface.co/vngrs/Kumru-2B-Base" target="_blank" rel="noopener">huggingface.co/vngrs</a></td></tr>
+    <tr><th>EuroLLM</th><td>UTTER project, EuroLLM1.5-9B-Base</td><td><a href="https://huggingface.co/utter-project" target="_blank" rel="noopener">huggingface.co/utter-project</a></td></tr>
+    <tr><th>GPT-2</th><td>OpenAI, 124M version</td><td><a href="https://huggingface.co/openai-community/gpt2" target="_blank" rel="noopener">huggingface.co/openai-community</a></td></tr>
+    <tr><th>Gemma</th><td>Google, Gemma 3 tokenizer</td><td><a href="https://huggingface.co/google/gemma-3-270m" target="_blank" rel="noopener">huggingface.co/google</a></td></tr>
+    <tr><th>FLORES-101</th><td>Goyal et al., 2021. Parallel sentences in 101 languages</td><td><a href="https://arxiv.org/abs/2106.03193" target="_blank" rel="noopener">arXiv:2106.03193</a></td></tr>
+    <tr><th>constriction</th><td>Entropy coding library used for arithmetic coding</td><td><a href="https://github.com/bamler-lab/constriction" target="_blank" rel="noopener">github.com/bamler-lab</a></td></tr>
+  </tbody></table>
+</div></section>
+
+<div class="sep">Detail slides</div>
+
+</main>
